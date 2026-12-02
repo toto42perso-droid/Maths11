@@ -35,6 +35,13 @@
  * the covered work.
  */
 
+/*
+ * Modified for Maths11 - Copyright (C) 2026 Les contributeurs de Maths11
+ * https://github.com/toto42perso-droid/Maths11
+ * The changes are distributed under the same license and additional terms
+ * as MathEOS (see above, LICENSE.TXT and LICENSE_FR.TXT). The history of the
+ * repository lists them.
+ */
 package matheos.graphic.composants;
 
 import matheos.graphic.Repere;
@@ -58,7 +65,6 @@ import java.io.Serializable;
 import java.util.LinkedList;
 import java.util.List;
 import javax.swing.BorderFactory;
-import matheos.utils.managers.CursorManager;
 
 /**
  *
@@ -265,8 +271,8 @@ public class Texte extends ComposantGraphique implements Serializable, Cloneable
         textField.setEditable(b);
         textField.getCaret().setSelectionVisible(b);
         setDispatcher(!b);
-        textField.getHTMLEditorKit().setDefaultCursor(CursorManager.getCursor(b ? Cursor.TEXT_CURSOR : Cursor.DEFAULT_CURSOR));
-        textField.setCursor(CursorManager.getCursor(b ? Cursor.TEXT_CURSOR : Cursor.DEFAULT_CURSOR));
+        textField.getHTMLEditorKit().setDefaultCursor(Cursor.getPredefinedCursor(b ? Cursor.TEXT_CURSOR : Cursor.DEFAULT_CURSOR));
+        textField.setCursor(Cursor.getPredefinedCursor(b ? Cursor.TEXT_CURSOR : Cursor.DEFAULT_CURSOR));
     }
 
 

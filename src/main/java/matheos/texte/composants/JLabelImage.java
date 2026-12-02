@@ -35,6 +35,13 @@
  * the covered work.
  */
 
+/*
+ * Modified for Maths11 - Copyright (C) 2026 Les contributeurs de Maths11
+ * https://github.com/toto42perso-droid/Maths11
+ * The changes are distributed under the same license and additional terms
+ * as MathEOS (see above, LICENSE.TXT and LICENSE_FR.TXT). The history of the
+ * repository lists them.
+ */
 package matheos.texte.composants;
 
 import java.awt.BasicStroke;
@@ -43,7 +50,6 @@ import matheos.texte.Editeur;
 import matheos.utils.librairies.ImageTools;
 import matheos.utils.librairies.JsoupTools;
 import matheos.utils.managers.ColorManager;
-import matheos.utils.managers.CursorManager;
 import matheos.utils.objets.Icone;
 import java.awt.Color;
 import java.awt.Cursor;
@@ -128,7 +134,7 @@ public class JLabelImage extends JLabel implements ComposantTexte.Image {
         iconeNormale = new Icone();
         iconeSelection = new Icone();
         setImageInitiale(image, largeur);
-        this.setCursor(CursorManager.getCursor(Cursor.TEXT_CURSOR));
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.TEXT_CURSOR));
     }
 
     public JLabelImage(String source) throws IOException {

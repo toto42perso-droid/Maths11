@@ -35,6 +35,13 @@
  * the covered work.
  */
 
+/*
+ * Modified for Maths11 - Copyright (C) 2026 Les contributeurs de Maths11
+ * https://github.com/toto42perso-droid/Maths11
+ * The changes are distributed under the same license and additional terms
+ * as MathEOS (see above, LICENSE.TXT and LICENSE_FR.TXT). The history of the
+ * repository lists them.
+ */
 package matheos.elements;
 
 import matheos.IHM;
@@ -47,7 +54,6 @@ import matheos.utils.interfaces.Editable;
 import matheos.utils.interfaces.Undoable;
 import matheos.utils.managers.ColorManager;
 import matheos.utils.managers.LaFModerne;
-import matheos.utils.managers.CursorManager;
 import matheos.utils.managers.FontManager;
 import java.awt.BorderLayout;
 import java.awt.Component;
@@ -258,14 +264,25 @@ public class InterfaceComplete {
         changeCursors();
         fenetre.validate();
         fenetre.repaint();
+        // Le changement de couleur de fond d'une fenêtre peut l'effacer après coup : une seconde peinture,
+        // une fois les événements en attente traités, garantit que rien ne reste vide.
+        javax.swing.SwingUtilities.invokeLater(new Runnable() {
+            @Override
+            public void run() {
+                for(java.awt.Window w : java.awt.Window.getWindows()) {if(w.isShowing()) {w.repaint();}}
+            }
+        });
         // Message sans accent : il est relu par les contrôles automatiques.
+        Integer accent = matheos.utils.managers.Accent.appliquee();
         System.out.println("theme applique sur place : " + matheos.Configuration.getThemeCharge()
-                + " (" + icones + " icones, " + (System.nanoTime() - debut) / 1000000L + " ms)");
+                + " (" + icones + " icones, " + (System.nanoTime() - debut) / 1000000L + " ms"
+                + (accent == null ? "" : ", accent " + matheos.utils.managers.Accent.ecrire(accent)) + ")");
     }
 
+    /** Les curseurs sont ceux du système ; seule la séparation des deux zones demande celui du redimensionnement. */
     private void changeCursors() {
-        fenetre.setCursor(CursorManager.getCursor(Cursor.DEFAULT_CURSOR));
-        ecran.getComponent(0).setCursor(CursorManager.getCursor(Cursor.E_RESIZE_CURSOR));
+        fenetre.setCursor(Cursor.getDefaultCursor());
+        ecran.getComponent(0).setCursor(Cursor.getPredefinedCursor(Cursor.E_RESIZE_CURSOR));
     }
 
     public Fenetre getFenetre() {

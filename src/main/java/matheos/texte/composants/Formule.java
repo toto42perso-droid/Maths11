@@ -35,11 +35,17 @@
  * the covered work.
  */
 
+/*
+ * Modified for Maths11 - Copyright (C) 2026 Les contributeurs de Maths11
+ * https://github.com/toto42perso-droid/Maths11
+ * The changes are distributed under the same license and additional terms
+ * as MathEOS (see above, LICENSE.TXT and LICENSE_FR.TXT). The history of the
+ * repository lists them.
+ */
 package matheos.texte.composants;
 
 import matheos.utils.managers.ColorManager;
 import matheos.utils.librairies.JsoupTools;
-import matheos.utils.managers.CursorManager;
 import matheos.utils.managers.FontManager;
 import matheos.utils.objets.DispatchMouseToParent;
 import static matheos.utils.texte.MathTools.calculateMathAlignment;
@@ -101,7 +107,7 @@ public class Formule extends JPanel implements ComposantTexte {
         mathComponent.setParameter(Parameter.MFRAC_KEEP_SCRIPTLEVEL, true);
         mathComponent.setContent(chaine);
         mathComponent.setBackground(ColorManager.transparent());
-        mathComponent.setCursor(CursorManager.getCursor(Cursor.TEXT_CURSOR));
+        mathComponent.setCursor(Cursor.getPredefinedCursor(Cursor.TEXT_CURSOR));
 
         id = System.currentTimeMillis();
         foregroundColor = mathComponent.getForeground();

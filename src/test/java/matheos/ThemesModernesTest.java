@@ -1,3 +1,27 @@
+/*
+ * Copyright (C) 2026 Les contributeurs de Maths11
+ * https://github.com/toto42perso-droid/Maths11
+ *
+ * This file is part of Maths11, a derivative work of MathEOS
+ * (Copyright 2011-2015 François Billioud and Guillaume Varoquaux,
+ * original idea by Ludovic Faubourg and Frédéric Marinoni).
+ *
+ * Maths11 is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * Maths11 is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with Maths11. If not, see <http://www.gnu.org/licenses/>.
+ *
+ * The additional terms of MathEOS (section 7 of the GNU GPL version 3,
+ * reproduced in LICENSE.TXT and LICENSE_FR.TXT) apply to Maths11.
+ */
 package matheos;
 
 import static org.junit.Assert.assertEquals;
@@ -34,7 +58,8 @@ public class ThemesModernesTest {
 
     /** Couleurs propres au style plat des thèmes modernes : le thème de base, en relief, n'en a pas besoin. */
     private static final List<String> COULEURS_DU_STYLE_PLAT = Arrays.asList(
-            "color button hover", "color button pressed", "color button selected", "color button selected border");
+            "color button hover", "color button pressed", "color button selected", "color button selected border",
+            "color button fill", "color button border");
 
     @Test
     public void lesCouleursSurchargeesExistentDansLeThemeDeBase() throws IOException {
@@ -94,7 +119,7 @@ public class ThemesModernesTest {
             boolean icone = entree.getValue().startsWith("images/moderne/clair/")
                     && autre.equals(entree.getValue().replace("images/moderne/clair/", "images/moderne/sombre/"));
             assertTrue("différence inattendue entre clair et sombre : " + cle,
-                    icone || cle.equals("laf") || interfaceClaire.containsKey(cle) || lafClair.containsKey(cle));
+                    icone || cle.equals("laf") || cle.equals("accent") || interfaceClaire.containsKey(cle) || lafClair.containsKey(cle));
         }
     }
 
@@ -114,7 +139,7 @@ public class ThemesModernesTest {
             for(Map.Entry<String, String> entree : base.entrySet()) {
                 String cle = entree.getKey(), chemin = entree.getValue();
                 boolean imageDeBase = chemin.startsWith("images/") && (chemin.endsWith(".png") || chemin.endsWith(".jpg"));
-                if(!imageDeBase || cle.startsWith("cursor") || !Files.isRegularFile(Paths.get(chemin))) {continue;}
+                if(!imageDeBase || !Files.isRegularFile(Paths.get(chemin))) {continue;}
                 assertTrue(theme + " : l'icône « " + cle + " » vient encore du thème de base", lire(theme).containsKey(cle));
             }
         }

@@ -35,6 +35,13 @@
  * the covered work.
  */
 
+/*
+ * Modified for Maths11 - Copyright (C) 2026 Les contributeurs de Maths11
+ * https://github.com/toto42perso-droid/Maths11
+ * The changes are distributed under the same license and additional terms
+ * as MathEOS (see above, LICENSE.TXT and LICENSE_FR.TXT). The history of the
+ * repository lists them.
+ */
 package matheos.utils.managers;
 
 import java.awt.Image;
@@ -123,11 +130,31 @@ public abstract class ImageManager {
             String sourceAbsolue = Configuration.getAdresseAbsolueFichier(source);
             if(!new File(sourceAbsolue).exists()) {System.out.println(source+" introuvable");return null;}
 //            Image img = Toolkit.getDefaultToolkit().getImage(source);
-            icone = new Icone(sourceAbsolue);
+            icone = teinter(source, sourceAbsolue);
+            if(icone == null) {icone = new Icone(sourceAbsolue);}
             iconesMap.put(balise, icone);
             return icone;
         }
         return icone;
+    }
+
+    /** Dossier des icônes dessinées pour les thèmes modernes : elles portent la couleur d'accentuation du thème. */
+    private static final String ICONES_MODERNES = "images/moderne/";
+
+    /**
+     * Charge une icône d'un thème moderne en remplaçant sa couleur d'accentuation par celle que
+     * l'utilisateur a choisie.
+     * @return l'icône recolorée, ou null s'il n'y a rien à changer (l'icône est alors chargée telle quelle)
+     */
+    private static Icone teinter(String source, String sourceAbsolue) {
+        Accent.Recoloration recoloration = Accent.recoloration();
+        if(recoloration == null || !source.replace('\\', '/').startsWith(ICONES_MODERNES)) {return null;}
+        try {
+            java.awt.image.BufferedImage image = javax.imageio.ImageIO.read(new File(sourceAbsolue));
+            return image == null ? null : new Icone(recoloration.appliquer(image));
+        } catch(java.io.IOException | RuntimeException ex) {
+            return null;
+        }
     }
 
     /** Recette d'une icône distribuée : de quoi la redessiner quand le thème change. */

@@ -29,6 +29,22 @@ display scale 115::Grande
 display scale 130::Très grande
 display animations::Animations (clignotements)
 display animations help::Sans animation, le curseur de saisie et les cadres d'aide restent fixes.
+display accent::Couleur d'accentuation
+display accent help::Couleur des onglets, de la sélection et des icônes dans les thèmes clair et sombre.
+display accent chooser::Choisir une couleur d'accentuation
+display borders::Encadrer les boutons (thèmes clair et sombre)
+accent name systeme::Celle de Windows (suivie quand elle change)
+accent name theme::Celle du thème
+accent name blue::Bleu
+accent name teal::Turquoise
+accent name green::Vert
+accent name purple::Violet
+accent name pink::Rose
+accent name red::Rouge
+accent name orange::Orange
+accent name grey::Gris
+accent name custom::Personnelle (%s)
+accent name other::Autre couleur...
 theme name systeme::Automatique (suit le système)
 theme name clair::Clair
 theme name sombre::Sombre
@@ -105,9 +121,15 @@ contents description::Permet d'ouvrir un chapitre ou une évaluation (ctrl+enter
 
 - help menu -
 context sensitive help::Aide contextuelle
+help window title::Aide de Maths11
+help search::Rechercher dans l'aide
+help no result::Aucune page ne contient ce texte.
+help missing::L'aide de Maths11 est introuvable : le dossier « Langues » du logiciel est incomplet.
+help link failed::Impossible d'ouvrir : %s
+help description::Ouvrir l'aide de Maths11 (F1)
 about::A propos de Maths11
 about title::A propos de Maths11
-about message::<html><p><b>A propos de Maths11 : </b></p><br/><p><b>Maths11</b> v. %s</p><br/><p><b>Maths11</b> - Logiciel de mathématiques proposé par<br/><b>l'Ecole Open Source</b></p><p>Réalisé par <b>François Billioud</b> avec la participation<br/> de <b>Guillaume Varoquaux</b></p></html>
+about message::<html><p><b>A propos de Maths11 : </b></p><br/><p><b>Maths11</b> v. %s</p><p>Copyright © 2026 Les contributeurs de Maths11<br/>https://github.com/toto42perso-droid/Maths11</p><br/><p>Maths11 est dérivé de <b>MathEOS</b>, logiciel de mathématiques<br/>proposé par <b>l'Ecole Open Source</b></p><p>MathEOS a été réalisé par <b>François Billioud</b> avec la participation<br/>de <b>Guillaume Varoquaux</b>, sur une idée originale de<br/><b>Ludovic Faubourg</b> et <b>Frédéric Marinoni</b></p></html>
 about license::Ceci est un logiciel libre et vous êtes invités à le redistribuer suivant certaines conditions. Attention, ce programme vient <b>SANS ABSOLUMENT AUCUNE GARANTIE</b>. Lisez attentivement la licence pour plus de détails
 about license button::Licence
 about license file::LICENSE_FR.TXT

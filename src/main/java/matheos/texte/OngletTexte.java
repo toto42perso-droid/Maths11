@@ -32,6 +32,13 @@
  * web pages,... which describe the project or participate to the distribution of
  * the covered work.
  */
+/*
+ * Modified for Maths11 - Copyright (C) 2026 Les contributeurs de Maths11
+ * https://github.com/toto42perso-droid/Maths11
+ * The changes are distributed under the same license and additional terms
+ * as MathEOS (see above, LICENSE.TXT and LICENSE_FR.TXT). The history of the
+ * repository lists them.
+ */
 package matheos.texte;
 
 import com.itextpdf.text.Document;
@@ -90,7 +97,6 @@ import matheos.utils.dialogue.DialogueListener;
 import matheos.utils.fichiers.Adresse;
 import matheos.utils.interfaces.ComponentInsertionListener;
 import matheos.utils.managers.ColorManager;
-import matheos.utils.managers.CursorManager;
 import matheos.utils.managers.PermissionManager;
 import matheos.utils.objets.Blinking;
 import matheos.utils.texte.EditeurIO;
@@ -354,7 +360,6 @@ public abstract class OngletTexte extends OngletCours {
             indexZoom++;
             updateFontSize();
         }
-        editeur.getHTMLEditorKit().setDefaultCursor(CursorManager.getCursor(indexZoom==ZOOM.length-1 ? CursorManager.TEXT_BIG_CURSOR : CursorManager.TEXT_MEDIUM_CURSOR));
     }
 
     @Override
@@ -363,7 +368,6 @@ public abstract class OngletTexte extends OngletCours {
             indexZoom--;
             updateFontSize();
         }
-        editeur.getHTMLEditorKit().setDefaultCursor(CursorManager.getCursor(indexZoom==0 ? CursorManager.TEXT_SMALL_CURSOR : CursorManager.TEXT_MEDIUM_CURSOR));
     }
 
     private void updateFontSize() {

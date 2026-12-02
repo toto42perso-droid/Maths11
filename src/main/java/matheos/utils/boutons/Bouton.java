@@ -32,6 +32,13 @@
  * web pages,... which describe the project or participate to the distribution of
  * the covered work.
  */
+/*
+ * Modified for Maths11 - Copyright (C) 2026 Les contributeurs de Maths11
+ * https://github.com/toto42perso-droid/Maths11
+ * The changes are distributed under the same license and additional terms
+ * as MathEOS (see above, LICENSE.TXT and LICENSE_FR.TXT). The history of the
+ * repository lists them.
+ */
 package matheos.utils.boutons;
 
 import java.awt.BasicStroke;
@@ -507,6 +514,7 @@ public class Bouton extends JPanel implements ProportionalComponent {
 
     /** permet de gérer l'affichage ou non de l'arrière-plan via l'action **/
     void setDrawBackgroundFromAction(Action a) {
+        if(barre && stylePlat()) {bouton.setContentAreaFilled(false); return;}
         Boolean b = (Boolean) a.getValue(ActionComplete.DRAW_BACKGROUND);
         if(b!=null) { bouton.setContentAreaFilled(b); }
     }
@@ -563,15 +571,28 @@ public class Bouton extends JPanel implements ProportionalComponent {
      * et à la sélection. Sans effet si le thème ne demande pas le style plat.
      */
     public final void setStyleBarre() {
-        if(stylePlat()) {bouton.putClientProperty("JButton.buttonType", "toolBarButton");}
+        barre = true;
+        if(stylePlat()) {
+            bouton.putClientProperty("JButton.buttonType", "toolBarButton");
+            // Le fond, le survol, la sélection et le cadre sont peints par ce panneau, comme pour les autres boutons à icône.
+            bouton.setContentAreaFilled(false);
+        }
+    }
+    private boolean barre = false;
+
+    /** Vrai si les boutons des thèmes modernes sont entourés d'un cadre (préférence de l'utilisateur). */
+    public static boolean encadres() {
+        return matheos.Configuration.boutonsEncadres();
     }
 
-    private static Color couleurSurvol, couleurAppui, couleurSelection, couleurCadreSelection;
+    private static Color couleurSurvol, couleurAppui, couleurSelection, couleurCadreSelection, couleurFond, couleurCadre;
     private static void chargerCouleursPlates() {
         if(couleurSurvol != null) {return;}
         couleurAppui = ColorManager.dynamique("color button pressed");
         couleurSelection = ColorManager.dynamique("color button selected");
         couleurCadreSelection = ColorManager.dynamique("color button selected border");
+        couleurFond = ColorManager.dynamique("color button fill");
+        couleurCadre = ColorManager.dynamique("color button border");
         couleurSurvol = ColorManager.dynamique("color button hover");
     }
 
@@ -584,21 +605,30 @@ public class Bouton extends JPanel implements ProportionalComponent {
         super.paintComponent(g);
         if(bouton.isContentAreaFilled()) {return;}
         if(stylePlat()) {
-            // Bouton sans fond d'un thème moderne : le survol, l'appui et la sélection se lisent par un fond arrondi.
+            // Bouton à icône d'un thème moderne : un cadre arrondi au repos (si l'utilisateur le souhaite),
+            // et un fond qui dit le survol, l'appui et la sélection.
             chargerCouleursPlates();
+            boolean cadre = encadres();
             javax.swing.ButtonModel modele = bouton.getModel();
-            Color fond = null;
+            Color fond = cadre ? couleurFond : null;
             if(bouton.isSelected()) {fond = couleurSelection;}
             else if(modele.isEnabled() && modele.isPressed() && modele.isArmed()) {fond = couleurAppui;}
             else if(modele.isEnabled() && modele.isRollover()) {fond = couleurSurvol;}
             if(fond == null) {return;}
             Graphics2D graphics = (Graphics2D) g.create();
             graphics.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+            graphics.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, RenderingHints.VALUE_STROKE_PURE);
+            int largeur = getWidth()-2*H_GAP, hauteur = getHeight()-2*V_GAP;
             graphics.setColor(fond);
-            graphics.fillRoundRect(H_GAP, V_GAP, getWidth()-2*H_GAP, getHeight()-2*V_GAP, ARC_PLAT, ARC_PLAT);
-            if(bouton.isSelected()) {
-                graphics.setColor(couleurCadreSelection);
-                graphics.drawRoundRect(H_GAP, V_GAP, getWidth()-2*H_GAP-1, getHeight()-2*V_GAP-1, ARC_PLAT, ARC_PLAT);
+            graphics.fill(new java.awt.geom.RoundRectangle2D.Float(H_GAP, V_GAP, largeur, hauteur, ARC_PLAT, ARC_PLAT));
+            Color trait = bouton.isSelected() ? couleurCadreSelection : cadre ? couleurCadre : null;
+            if(trait != null) {
+                if(!modele.isEnabled() && !bouton.isSelected()) {
+                    // Bouton indisponible : le cadre s'efface à moitié, comme l'icône.
+                    trait = new Color(trait.getRed(), trait.getGreen(), trait.getBlue(), 120);
+                }
+                graphics.setColor(trait);
+                graphics.draw(new java.awt.geom.RoundRectangle2D.Float(H_GAP+0.5f, V_GAP+0.5f, largeur-1, hauteur-1, ARC_PLAT, ARC_PLAT));
             }
             graphics.dispose();
             return;

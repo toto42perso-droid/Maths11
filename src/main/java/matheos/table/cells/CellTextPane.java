@@ -37,12 +37,18 @@
  *
  **/
 
+/*
+ * Modified for Maths11 - Copyright (C) 2026 Les contributeurs de Maths11
+ * https://github.com/toto42perso-droid/Maths11
+ * The changes are distributed under the same license and additional terms
+ * as MathEOS (see above, LICENSE.TXT and LICENSE_FR.TXT). The history of the
+ * repository lists them.
+ */
 package matheos.table.cells;
 
 import matheos.table.Table;
 import matheos.texte.composants.ComposantTexte;
 import matheos.texte.composants.JLabelText;
-import matheos.utils.managers.CursorManager;
 import matheos.utils.texte.JLimitedMathTextPane;
 import java.awt.Component;
 import java.awt.Cursor;
@@ -69,7 +75,7 @@ public class CellTextPane extends JLimitedMathTextPane {
         if(b==isEditable()) {return;}
         setFocusable(b);
         super.setEditable(b);
-        setCursor(CursorManager.getCursor(b ? Cursor.TEXT_CURSOR : Cursor.DEFAULT_CURSOR));
+        setCursor(Cursor.getPredefinedCursor(b ? Cursor.TEXT_CURSOR : Cursor.DEFAULT_CURSOR));
         if(getCaret()!=null) {getCaret().setVisible(isFocusOwner());}
     }
 

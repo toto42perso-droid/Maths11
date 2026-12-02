@@ -1,3 +1,7 @@
+# Copyright (C) 2026 Les contributeurs de Maths11 - https://github.com/toto42perso-droid/Maths11
+# Part of Maths11, a derivative work of MathEOS. Distributed under the GNU General Public License
+# version 3 with the additional terms of MathEOS (see LICENSE.TXT and LICENSE_FR.TXT).
+
 param(
     [Parameter(Mandatory = $true)][ValidateSet('Open', 'Save')][string]$Mode,
     [Parameter(Mandatory = $true)][string]$InitialDirectory,

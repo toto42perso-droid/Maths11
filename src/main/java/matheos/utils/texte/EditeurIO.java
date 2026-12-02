@@ -35,6 +35,13 @@
  * the covered work.
  */
 
+/*
+ * Modified for Maths11 - Copyright (C) 2026 Les contributeurs de Maths11
+ * https://github.com/toto42perso-droid/Maths11
+ * The changes are distributed under the same license and additional terms
+ * as MathEOS (see above, LICENSE.TXT and LICENSE_FR.TXT). The history of the
+ * repository lists them.
+ */
 package matheos.utils.texte;
 
 import matheos.Main;
@@ -46,7 +53,6 @@ import matheos.sauvegarde.DataTexte;
 import matheos.texte.composants.ComposantTexte;
 import matheos.utils.librairies.JsoupTools;
 import matheos.utils.managers.ColorManager;
-import matheos.utils.managers.CursorManager;
 import java.awt.Component;
 import java.awt.Cursor;
 import java.io.File;
@@ -411,9 +417,9 @@ public abstract class EditeurIO {
     public static void charger(JMathTextPane jtp, DataTexte donnees, int offset) {
         Cursor previous = jtp.getCursor();
         if(previous==null && jtp.getHTMLEditorKit()!=null) {previous = jtp.getHTMLEditorKit().getDefaultCursor();}
-        jtp.setCursor(CursorManager.getCursor(Cursor.WAIT_CURSOR));
+        jtp.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         insererDonneesMathEOS(jtp, donnees, offset, false);
-        jtp.setCursor(previous==null ? CursorManager.getCursor(Cursor.TEXT_CURSOR) : previous);
+        jtp.setCursor(previous==null ? Cursor.getPredefinedCursor(Cursor.TEXT_CURSOR) : previous);
         jtp.repaint();
     }
 
@@ -518,10 +524,10 @@ public abstract class EditeurIO {
     public static DataTexte getDonnees(JMathTextPane jtp, int startOffset, int length, ComposantTexte.SVG_RENDERING svgRendering, boolean mathMLAllowed) {
         Cursor previous = jtp.getCursor();
         if(previous==null && jtp.getHTMLEditorKit()!=null) {previous = jtp.getHTMLEditorKit().getDefaultCursor();}
-        jtp.setCursor(CursorManager.getCursor(Cursor.WAIT_CURSOR));
+        jtp.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         String html = getHTMLContent(jtp.getHTMLdoc(), startOffset, length);
         DataTexte data = genererDonneesMathEOS(html, jtp.getComponentMap(), svgRendering, mathMLAllowed);
-        jtp.setCursor(previous==null ? CursorManager.getCursor(Cursor.TEXT_CURSOR) : previous);
+        jtp.setCursor(previous==null ? Cursor.getPredefinedCursor(Cursor.TEXT_CURSOR) : previous);
         return data;
     }
 

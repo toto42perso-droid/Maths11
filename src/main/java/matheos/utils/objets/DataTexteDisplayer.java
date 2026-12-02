@@ -37,6 +37,13 @@
  *
  **/
 
+/*
+ * Modified for Maths11 - Copyright (C) 2026 Les contributeurs de Maths11
+ * https://github.com/toto42perso-droid/Maths11
+ * The changes are distributed under the same license and additional terms
+ * as MathEOS (see above, LICENSE.TXT and LICENSE_FR.TXT). The history of the
+ * repository lists them.
+ */
 package matheos.utils.objets;
 
 import java.awt.Cursor;
@@ -59,7 +66,6 @@ import matheos.IHM;
 import matheos.sauvegarde.DataTexte;
 import matheos.texte.Editeur;
 import matheos.utils.boutons.ActionComplete;
-import matheos.utils.managers.CursorManager;
 import matheos.utils.managers.ImageManager;
 
 /**
@@ -83,7 +89,7 @@ public class DataTexteDisplayer extends JDialog {
         editeur = new Editeur();
         editeur.charger(data);
         editeur.setEditable(false);
-        editeur.setCursor(CursorManager.getCursor(Cursor.TEXT_CURSOR));
+        editeur.setCursor(Cursor.getPredefinedCursor(Cursor.TEXT_CURSOR));
         editeur.addMouseListener(new MouseAdapter() {
             @Override
             public void mousePressed(MouseEvent e) {

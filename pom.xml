@@ -8,18 +8,19 @@
 	<version>1.4.4.1</version>
 	<packaging>jar</packaging>
 
-	<url>http://lecoleopensource.fr/</url>
+	<url>https://github.com/toto42perso-droid/Maths11</url>
+	<inceptionYear>2026</inceptionYear>
+	<description>Maths11, logiciel de mathématiques pour le collège. Copyright (C) 2026 Les contributeurs de Maths11. Dérivé de MathEOS 1.4.4 (https://github.com/Sharcoux/MathEOS), réalisé par François Billioud avec la participation de Guillaume Varoquaux, sur une idée originale de Ludovic Faubourg et Frédéric Marinoni.</description>
 
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 	</properties>
 
-	<!-- SVN Repository -->
+	<!-- Dépôt de Maths11 ; le code d'origine vient de https://github.com/Sharcoux/MathEOS (tag v1.4.4) -->
 	<scm>
-		<!--url>https://svn.java.net/svn/matheos~subversion/ProjetMathEOS</url-->
-            <connection>scm:git:git@github.com:Sharcoux/MathEOS.git</connection>
-            <url>scm:git:git@github.com:Sharcoux/MathEOS.git</url>
-            <developerConnection>scm:git:git@github.com:Sharcoux/MathEOS.git</developerConnection>
+            <connection>scm:git:https://github.com/toto42perso-droid/Maths11.git</connection>
+            <url>https://github.com/toto42perso-droid/Maths11</url>
+            <developerConnection>scm:git:git@github.com:toto42perso-droid/Maths11.git</developerConnection>
         </scm>
 
         <repositories>
@@ -140,16 +141,46 @@
 
         <developers>
           <developer>
+            <id>maths11</id>
+            <name>Les contributeurs de Maths11</name>
+            <url>https://github.com/toto42perso-droid/Maths11</url>
+            <roles>
+              <role>maintainer</role>
+            </roles>
+          </developer>
+          <!-- Auteurs de MathEOS, dont Maths11 est dérivé -->
+          <developer>
             <id>floz</id>
             <name>François Billioud</name>
             <email>f.billioud@gmail.com</email>
             <roles>
-              <role>architect</role>
-              <role>developer</role>
+              <role>architect of MathEOS</role>
+              <role>developer of MathEOS</role>
             </roles>
             <timezone>+1</timezone>
           </developer>
         </developers>
+
+        <contributors>
+          <contributor>
+            <name>Guillaume Varoquaux</name>
+            <roles>
+              <role>developer of MathEOS</role>
+            </roles>
+          </contributor>
+          <contributor>
+            <name>Ludovic Faubourg</name>
+            <roles>
+              <role>original idea of MathEOS</role>
+            </roles>
+          </contributor>
+          <contributor>
+            <name>Frédéric Marinoni</name>
+            <roles>
+              <role>original idea of MathEOS</role>
+            </roles>
+          </contributor>
+        </contributors>
 
         <build>
 		<finalName>Maths11-1.4.4.1</finalName>

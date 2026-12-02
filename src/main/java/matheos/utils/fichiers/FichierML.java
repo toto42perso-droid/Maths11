@@ -35,6 +35,13 @@
  * the covered work.
  */
 
+/*
+ * Modified for Maths11 - Copyright (C) 2026 Les contributeurs de Maths11
+ * https://github.com/toto42perso-droid/Maths11
+ * The changes are distributed under the same license and additional terms
+ * as MathEOS (see above, LICENSE.TXT and LICENSE_FR.TXT). The history of the
+ * repository lists them.
+ */
 package matheos.utils.fichiers;
 
 import matheos.Main;
@@ -171,6 +178,19 @@ public class FichierML {
     }
 
     private void addContenuBloc(String key, String[] value) {
+        contenuBloc.put(key, value);
+    }
+
+    /**
+     * Remplace en mémoire la valeur d'une clé (le fichier n'est pas modifié). Sert aux réglages de
+     * l'utilisateur qui priment sur le fichier, comme la couleur d'accentuation d'un thème.
+     */
+    public void remplacer(String key, String value) {
+        contenu.put(key, value);
+    }
+
+    /** Remplace en mémoire le contenu d'un bloc (le fichier n'est pas modifié). */
+    public void remplacerBloc(String key, String[] value) {
         contenuBloc.put(key, value);
     }
 

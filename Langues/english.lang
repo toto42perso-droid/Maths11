@@ -1,4 +1,4 @@
-folder::fr/
+folder::en/
 matheos file::Maths11 file (*.mts, *.bmc)
 matheos export file::Maths11 export file (*.mef)
 profile open file::Open a Maths11 profile
@@ -29,6 +29,22 @@ display scale 115::Large
 display scale 130::Extra large
 display animations::Animations (blinking)
 display animations help::Without animations, the text cursor and the help frames stay still.
+display accent::Accent colour
+display accent help::Colour of the tabs, of the selection and of the icons in the light and dark themes.
+display accent chooser::Choose an accent colour
+display borders::Frame the buttons (light and dark themes)
+accent name systeme::The Windows one (followed when it changes)
+accent name theme::The one of the theme
+accent name blue::Blue
+accent name teal::Teal
+accent name green::Green
+accent name purple::Purple
+accent name pink::Pink
+accent name red::Red
+accent name orange::Orange
+accent name grey::Grey
+accent name custom::Custom (%s)
+accent name other::Other colour...
 theme name systeme::Automatic (follows the system)
 theme name clair::Light
 theme name sombre::Dark
@@ -105,9 +121,15 @@ contents description::Open a specific chapter/evaluation (ctrl+enter)
 
 - help menu -
 context sensitive help::Context sensitive help
+help window title::Maths11 Help
+help search::Search the help
+help no result::No page contains this text.
+help missing::The Maths11 help cannot be found: the "Langues" folder of the software is incomplete.
+help link failed::Cannot open: %s
+help description::Open the Maths11 help (F1)
 about::About Maths11
 about title::About Maths11
-about message::<html><p><b>About Maths11 : </b></p><br/><p><b>Maths11</b> v. %s</p><br/><p><b>Maths11</b> - Mathematics software proposed for free by<br/><b>l'Ecole Open Source</b></p><p>Developped by <b>François Billioud</b> with the participation<br/> of <b>Guillaume Varoquaux</b></p></html>
+about message::<html><p><b>About Maths11 : </b></p><br/><p><b>Maths11</b> v. %s</p><p>Copyright © 2026 Les contributeurs de Maths11 (the Maths11 contributors)<br/>https://github.com/toto42perso-droid/Maths11</p><br/><p>Maths11 is derived from <b>MathEOS</b>, mathematics software<br/>offered for free by <b>l'Ecole Open Source</b></p><p>MathEOS was developed by <b>François Billioud</b> with the participation<br/>of <b>Guillaume Varoquaux</b>, from an original idea of<br/><b>Ludovic Faubourg</b> and <b>Frédéric Marinoni</b></p></html>
 about license::This is free software. You're free to convey it following some few restrictions. Be careful, this program comes <b>WITHOUT ANY WARRANTY</b>. Read carefully the license for more information.
 about license button::License
 about license file::LICENSE.TXT

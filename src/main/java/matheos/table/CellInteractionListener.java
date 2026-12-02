@@ -37,6 +37,13 @@
  *
  **/
 
+/*
+ * Modified for Maths11 - Copyright (C) 2026 Les contributeurs de Maths11
+ * https://github.com/toto42perso-droid/Maths11
+ * The changes are distributed under the same license and additional terms
+ * as MathEOS (see above, LICENSE.TXT and LICENSE_FR.TXT). The history of the
+ * repository lists them.
+ */
 package matheos.table;
 
 import java.awt.Component;
@@ -65,7 +72,6 @@ import matheos.table.cells.BasicCell;
 import matheos.table.cells.CellTextPane;
 import matheos.table.cells.SplitCell;
 import matheos.utils.boutons.ActionComplete;
-import matheos.utils.managers.CursorManager;
 import matheos.utils.objets.MenuContextuel;
 
 /**
@@ -134,9 +140,9 @@ import matheos.utils.objets.MenuContextuel;
         TableLayout.Cell c = (TableLayout.Cell) e.getComponent();
         TableLayout.Coord coord = table.getCellCoordinates(c);
         if(coord.ligne==0 && coord.colonne==0) {
-            c.setCursor(CursorManager.getCursor(Cursor.CUSTOM_CURSOR));
+            c.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         } else {
-            c.setCursor(CursorManager.getCursor(Cursor.DEFAULT_CURSOR));
+            c.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
         }
     }
     @Override

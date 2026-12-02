@@ -89,6 +89,15 @@ jobs:
           Copy-Item 'scripts/profile-file-dialog.ps1' -Destination (Join-Path $stage 'scripts/profile-file-dialog.ps1')
           Copy-Item 'scripts/measure-windows.ps1' -Destination (Join-Path $stage 'scripts/measure-windows.ps1')
           Copy-Item 'docs/MESURES.md' -Destination $stage
+          # The built-in help is read from the Langues folder: it must be complete in the portable folder.
+          foreach ($language in @('fr', 'en')) {
+            $help = Join-Path $stage "Langues/$language/aide"
+            if (-not (Test-Path (Join-Path $help 'sommaire.txt'))) { throw "The $language help is missing from the portable folder." }
+            $pages = @(Get-ChildItem $help -Filter '*.html').Count
+            $pictures = @(Get-ChildItem (Join-Path $help 'images') -Recurse -Filter '*.png').Count
+            if ($pages -lt 8 -or $pictures -lt 10) { throw "The $language help is incomplete: $pages pages, $pictures pictures." }
+            Write-Output "Help ($language): $pages pages, $pictures pictures"
+          }
           $jlink = Join-Path $env:JAVA_HOME 'bin/jlink.exe'
           & $jlink --add-modules ALL-MODULE-PATH --strip-debug --no-man-pages --no-header-files --compress=2 --output (Join-Path $stage 'runtime')
           if ($LASTEXITCODE -ne 0) { throw "jlink failed with exit code $LASTEXITCODE" }
@@ -155,7 +164,7 @@ jobs:
               Write-Output "::warning title=Screenshot ($mode)::No screenshot could be taken on this runner."
             }
           }
-      - name: Follow the Windows light/dark setting while Maths11 is running
+      - name: Follow the Windows light/dark setting and accent colour while Maths11 is running
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -170,6 +179,11 @@ jobs:
           if (-not (Test-Path $key)) { New-Item -Path $key -Force | Out-Null }
           $before = (Get-ItemProperty -Path $key -Name AppsUseLightTheme -ErrorAction SilentlyContinue).AppsUseLightTheme
           Set-ItemProperty -Path $key -Name AppsUseLightTheme -Value 1 -Type DWord
+          # Same for the accent colour: Windows stores it as 0xAABBGGRR in the DWM key. Start with green (#107c10).
+          $dwm = 'HKCU\Software\Microsoft\Windows\DWM'
+          $accentBefore = (Get-ItemProperty -Path "Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows\DWM" -Name AccentColor -ErrorAction SilentlyContinue).AccentColor
+          & reg add $dwm /v AccentColor /t REG_DWORD /d 0xff107c10 /f | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw 'The accent colour could not be written to the registry.' }
           $log = Join-Path $out 'console-suivi.log'
           $java = Join-Path $stage 'runtime\bin\java.exe'
           $arguments = @('-Dfile.encoding=UTF-8', '-jar', "`"$(Join-Path $stage 'Maths11.jar')`"", "`"$demo`"")
@@ -210,10 +224,71 @@ jobs:
             $applied = @(Select-String -Path $log -Pattern 'theme applique sur place').Count
             if ($applied -ne 4) { throw "Expected 4 theme changes, the log shows $applied." }
             Write-Output "::notice title=Live system theme::$mode ; delay between the registry change and the restyled window: $($timings -join ' ')"
+
+            # The accent colour of Windows: read at launch, then followed while Maths11 is running.
+            $start = Wait-Line "couleur d'accentuation : " 1 10
+            Write-Output $start
+            if ($start -notmatch '#107c10 \(preference : systeme\)') { throw "Maths11 did not start with the accent colour of Windows: $start" }
+            $watch = [System.Diagnostics.Stopwatch]::StartNew()
+            # Pink (#c239b3), written 0xAABBGGRR. It is slightly too light for the light theme: Maths11 darkens it.
+            & reg add $dwm /v AccentColor /t REG_DWORD /d 0xffb339c2 /f | Out-Null
+            $line = Wait-Line 'theme applique sur place : clair .*accent #' 3 30
+            $accentDelay = $watch.ElapsedMilliseconds
+            Write-Output $line
+            if ($line -notmatch 'accent (#[0-9a-f]{6})\)') { throw "Unexpected line: $line" }
+            $accent = $Matches[1]
+            if ($accent -eq '#107c10' -or $accent -eq '#0f6cbd') { throw "The accent colour did not follow Windows: $accent" }
+            $red = [Convert]::ToInt32($accent.Substring(1, 2), 16); $green = [Convert]::ToInt32($accent.Substring(3, 2), 16); $blue = [Convert]::ToInt32($accent.Substring(5, 2), 16)
+            if (-not ($red -gt $green + 60 -and $blue -gt $green + 60)) { throw "The accent colour is not the pink that Windows asked for: $accent" }
+
+            # The window was restyled in place five times: it must show its bars, with the new accent colour.
+            Start-Sleep -Seconds 2
+            Add-Type -AssemblyName System.Windows.Forms
+            Add-Type -AssemblyName System.Drawing
+            $bounds = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $bitmap = New-Object System.Drawing.Bitmap $bounds.Width, $bounds.Height
+            $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
+            $graphics.CopyFromScreen($bounds.Location, [System.Drawing.Point]::Empty, $bounds.Size)
+            $graphics.Dispose()
+            $bitmap.Save((Join-Path $out 'maths11-suivi.png'), [System.Drawing.Imaging.ImageFormat]::Png)
+            $accentPixels = 0; $oldPixels = 0; $colours = @{}
+            for ($y = 0; $y -lt [math]::Min(260, $bitmap.Height); $y++) {
+              for ($x = 0; $x -lt $bitmap.Width; $x++) {
+                $c = $bitmap.GetPixel($x, $y)
+                if ($c.R -eq $red -and $c.G -eq $green -and $c.B -eq $blue) { $accentPixels++ }
+                elseif ($c.R -eq 0x10 -and $c.G -eq 0x7c -and $c.B -eq 0x10) { $oldPixels++ }
+                if (($x % 4) -eq 0 -and ($y % 4) -eq 0) { $colours['#{0:x2}{1:x2}{2:x2}' -f $c.R, $c.G, $c.B] = 1 }
+              }
+            }
+            $bitmap.Dispose()
+            Write-Output "::notice title=Live accent colour::Windows accent #107c10 then #c239b3 ; Maths11 shows $accent after $accentDelay ms ; $accentPixels pixels of that colour and $oldPixels of the previous one in the top of the screen ; $($colours.Count) distinct colours"
+            if ($accentPixels -lt 150) { throw "The restyled window shows only $accentPixels pixels of the accent colour $accent." }
+            if ($oldPixels -gt 20) { throw "The restyled window still shows $oldPixels pixels of the previous accent colour." }
+            if ($colours.Count -lt 12) { throw "The restyled window looks empty: only $($colours.Count) distinct colours." }
+
+            # F1 opens the built-in help. The key only reaches Maths11 if its window has the keyboard focus, which
+            # a build machine does not guarantee: a missing help window is reported, not treated as a failure.
+            try {
+              [System.Windows.Forms.SendKeys]::SendWait('{F1}')
+              $opened = Wait-Line 'aide ouverte : ' 1 15
+              Start-Sleep -Seconds 2
+              $bitmap = New-Object System.Drawing.Bitmap $bounds.Width, $bounds.Height
+              $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
+              $graphics.CopyFromScreen($bounds.Location, [System.Drawing.Point]::Empty, $bounds.Size)
+              $graphics.Dispose()
+              $bitmap.Save((Join-Path $out 'maths11-aide.png'), [System.Drawing.Imaging.ImageFormat]::Png)
+              $bitmap.Dispose()
+              Write-Output "::notice title=Built-in help::F1 opened the help on the Windows desktop: $opened"
+            } catch {
+              if ($process.HasExited) { throw }
+              Write-Output "::warning title=Built-in help::The help window could not be checked on this machine: $($_.Exception.Message)"
+            }
           } finally {
             if (-not $process.HasExited) { Stop-Process -Id $process.Id -Force }
             if ($null -eq $before) { Remove-ItemProperty -Path $key -Name AppsUseLightTheme -ErrorAction SilentlyContinue }
             else { Set-ItemProperty -Path $key -Name AppsUseLightTheme -Value $before -Type DWord }
+            if ($null -eq $accentBefore) { & reg delete $dwm /v AccentColor /f | Out-Null }
+            else { & reg add $dwm /v AccentColor /t REG_DWORD /d ('0x{0:x8}' -f [uint32]([int64]$accentBefore -band 4294967295)) /f | Out-Null }
             if (Test-Path "$log.err") { Get-Content "$log.err" | Select-Object -First 40 | ForEach-Object { Write-Output "  $_" } }
           }
       - uses: actions/upload-artifact@v7

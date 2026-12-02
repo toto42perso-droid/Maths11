@@ -1,0 +1,10 @@
+# Help contents: file::title, in display order.
+accueil.html::Discover Maths11
+cahiers.html::Notebooks, chapters and users
+ecrire.html::Writing in a notebook
+outils.html::Operations, tables, geometry, functions
+affichage.html::Display and personalisation
+fichiers.html::Import, export, print
+raccourcis.html::Keyboard shortcuts
+depannage.html::Backups and troubleshooting
+apropos.html::About and licence

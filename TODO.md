@@ -12,7 +12,14 @@
 - [x] Dessiner un jeu d'icônes pour les thèmes clair et sombre (`scripts/generate-modern-icons.py`) et retirer les tuiles claires placées derrière les icônes d'origine.
 - [x] Refondre les palettes des thèmes clair et sombre : boutons de barre sans cadre, menus, onglets, claviers, calculatrice, zones de travail.
 - [ ] Relire les thèmes clair et sombre et les nouvelles icônes sur un PC Windows 11 : barre de titre, mise à l'échelle 125 % / 150 %, tous les outils (géométrie, fonctions, évaluations).
-- [ ] Redessiner les curseurs de texte, d'attente et de main, et les deux images des boutons des opérations, restés ceux de MathEOS.
+- [x] Encadrer les boutons des barres d'outils dans les thèmes clair et sombre (réglable dans `Options > Affichage...`).
+- [x] Retirer tous les curseurs dessinés : Maths11 utilise les pointeurs de Windows.
+- [x] Personnalisation : couleur d'accentuation de Windows suivie en direct, ou couleur choisie dans `Options > Affichage...`.
+- [x] Aide intégrée décrivant la nouvelle interface, en français et en anglais (`F1`).
+- [x] Mettre à jour les mentions de droits d'auteur : « Les contributeurs de Maths11 » et adresse du dépôt, auteurs de MathEOS conservés.
+- [ ] Redessiner les deux images des boutons des opérations (« modifier », « remise à zéro »), restées celles de MathEOS.
+- [ ] Traduire le nuancier « Autre couleur... » (onglets et boutons du nuancier de Java).
+- [ ] Relire l'aide sur un PC Windows 11 et refaire ses captures d'écran sur un vrai écran ; détailler les pages des outils de mathématiques (aujourd'hui, le détail reste dans le guide PDF de MathEOS).
 - [ ] Onglet « Fonctions » : il n'a pas pu être ouvert pendant les contrôles sur écran virtuel (désactivé pour le profil d'essai) ; à regarder dans les deux thèmes.
 
 ## Corrigé dans cette passe

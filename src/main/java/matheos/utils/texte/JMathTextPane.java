@@ -34,6 +34,13 @@
  * web pages,... which describe the project or participate to the distribution of
  * the covered work.
  */
+/*
+ * Modified for Maths11 - Copyright (C) 2026 Les contributeurs de Maths11
+ * https://github.com/toto42perso-droid/Maths11
+ * The changes are distributed under the same license and additional terms
+ * as MathEOS (see above, LICENSE.TXT and LICENSE_FR.TXT). The history of the
+ * repository lists them.
+ */
 package matheos.utils.texte;
 
 import java.awt.Color;
@@ -108,7 +115,6 @@ import matheos.utils.interfaces.Undoable;
 import matheos.utils.librairies.JsoupTools;
 import matheos.utils.librairies.TransferableTools;
 import matheos.utils.managers.ColorManager;
-import matheos.utils.managers.CursorManager;
 import matheos.utils.managers.FontManager;
 import matheos.utils.managers.LaFFixManager;
 import matheos.utils.texte.MathTools.MathMouseListener;
@@ -153,7 +159,7 @@ public abstract class JMathTextPane extends JTextPane implements Editable, Undoa
                 return factory;
             }
         };
-        editorKit.setDefaultCursor(CursorManager.getCursor(Cursor.TEXT_CURSOR));
+        editorKit.setDefaultCursor(Cursor.getPredefinedCursor(Cursor.TEXT_CURSOR));
         setEditorKit(editorKit);
 
         htmlDoc = (HTMLDocument) editorKit.createDefaultDocument();

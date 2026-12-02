@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+#
+# Copyright (C) 2026 Les contributeurs de Maths11 - https://github.com/toto42perso-droid/Maths11
+# Part of Maths11, a derivative work of MathEOS. Distributed under the GNU General Public License
+# version 3 with the additional terms of MathEOS (see LICENSE.TXT and LICENSE_FR.TXT).
+#
 """Maths11 - generates the icon set of the modern themes (light and dark).
 
 Every icon is described once, as a small SVG drawing on a 24 x 24 grid whose
@@ -304,6 +309,16 @@ add('geometry mark', lambda: p('M4.5 19.5 H21', w=1.8) + p('M18.6 17.1 L21 19.5 
     + p('M4.5 19.5 V3', w=1.8) + p('M2.1 5.4 L4.5 3 L6.9 5.4', w=1.8)
     + ''.join(line(xx, 18.3, xx, 20.7, w=1.3) for xx in (9.3, 14.1)) + ''.join(line(3.3, yy, 5.7, yy, w=1.3) for yy in (9.9, 14.7)))
 add('graphic paint', palette)
+
+
+def move_arrows(c='fg'):
+    return (line(12, 3.4, 12, 20.6, c, 1.8) + line(3.4, 12, 20.6, 12, c, 1.8)
+            + p('M9.3 6.1 L12 3.4 L14.7 6.1', c, 1.8) + p('M9.3 17.9 L12 20.6 L14.7 17.9', c, 1.8)
+            + p('M6.1 9.3 L3.4 12 L6.1 14.7', c, 1.8) + p('M17.9 9.3 L20.6 12 L17.9 14.7', c, 1.8))
+
+
+add('graphic drag', lambda: move_arrows() + dot(12, 12, 2.4, 'acc'))
+add('graphic drag selected', lambda: move_arrows('acc') + dot(12, 12, 2.4, 'acc'))
 add('graphic remove', lambda: line(6, 6, 18, 18, 'red', 2.7) + line(18, 6, 6, 18, 'red', 2.7))
 add('graphic rename', lambda: p('M3.2 18 L7.8 6 L12.4 18', w=1.9) + line(4.9, 13.8, 10.7, 13.8, w=1.9)
     + line(17.5, 5, 17.5, 19, 'acc', 1.8) + line(15.4, 5, 19.6, 5, 'acc', 1.8) + line(15.4, 19, 19.6, 19, 'acc', 1.8))
@@ -441,22 +456,6 @@ add('theme', lambda: circ(12, 12, 8.6, f='paper') + fillp('M12 3.4 A8.6 8.6 0 0 
 add('authorization force tool', lambda: p('M8 10.6 V7.6 a4 4 0 0 1 8 0 V10.6') + rect(5, 10.6, 14, 10, 2.2, f='paper') + dot(12, 15.6, 1.5, 'acc'))
 
 
-# ---------------------------------------------------------------- cursors (same files for both themes)
-
-def cursor_arrow():
-    # The application clicks with the top-left pixel of this image: the tip of the arrow sits there.
-    return '<path transform="translate(-1.2 -0.8)" d="M2 1.6 L2 20 L6.6 15.8 L9.9 23 L13 21.6 L9.8 14.6 L15.8 14.6 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>'
-
-
-CURSORS = {
-    'cursor': cursor_arrow,
-    'cursor rightclic': lambda: cursor_arrow()
-    + '<text x="22.5" y="15" font-family="Lato" font-size="17" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3.2" stroke-linejoin="round" paint-order="stroke">?</text>'
-    + '<text x="22.5" y="15" font-family="Lato" font-size="17" text-anchor="middle" fill="#111111" stroke="#111111" stroke-width="0.5">?</text>',
-    'cursor horizontal': lambda: '<path d="M2.5 16 L9.5 9 V13.4 H22.5 V9 L29.5 16 L22.5 23 V18.6 H9.5 V23 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>',
-}
-
-
 # ---------------------------------------------------------------- rendering
 
 def file_name(key):
@@ -483,19 +482,12 @@ def generate():
             view, width, height = SIZES.get(key, ('0 0 24 24', 96, 96))
             render(fn(), view, width, height).save(os.path.join(folder, file_name(key)), optimize=True)
             written += 1
-    folder = os.path.join(OUT, 'curseurs')
-    os.makedirs(folder, exist_ok=True)
-    for key, fn in CURSORS.items():
-        render(fn(), '0 0 32 32', 32, 32).save(os.path.join(folder, file_name(key)), optimize=True)
-        written += 1
     return written
 
 
 def theme_lines(theme):
     """Lines of the ICONES section of a modern theme file."""
     lines = []
-    for key in CURSORS:
-        lines.append('%s::images/moderne/curseurs/%s' % (key, file_name(key)))
     for key in ICONS:
         lines.append('%s::images/moderne/%s/%s' % (key, theme, file_name(key)))
     return lines

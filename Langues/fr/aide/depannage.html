@@ -1,0 +1,60 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>Sauvegardes et dépannage</title>
+</head>
+<body>
+<h1>Sauvegardes et dépannage</h1>
+<p class="chapeau">Où retrouver son travail, et que faire quand quelque chose ne va pas.</p>
+
+<a name="sauvegardes"></a>
+<h2>Sauvegardes automatiques</h2>
+<p>Toutes les dix minutes et à la fermeture, Maths11 enregistre le profil ouvert, puis en range une copie datée
+dans le dossier <code>Documents\Autosave-Maths11</code> de votre session Windows. Le nom de chaque copie porte
+la date et l'heure : <code>eleve-20260914-103000.mts</code>.</p>
+<p><b>Retrouver un travail perdu</b> : avec l'Explorateur de Windows, copiez la sauvegarde voulue à l'endroit
+où vous rangez votre travail, puis ouvrez cette copie avec <i>Fichier &gt; Changer d'utilisateur...</i></p>
+<p>Ces copies s'accumulent : vous pouvez supprimer les plus anciennes depuis l'Explorateur de Windows.</p>
+
+<h2>Le thème ne suit pas Windows</h2>
+<ul>
+<li>Vérifiez que le thème est sur <b>Automatique</b> et la couleur sur <b>Celle de Windows</b> dans
+<a href="affichage.html">Options &gt; Affichage...</a></li>
+<li>La couleur d'accentuation ne concerne que les thèmes clair et sombre, pas les thèmes « Classique ».</li>
+<li>Maths11 corrige une couleur trop pâle ou trop foncée : elle peut donc différer légèrement de celle de Windows.</li>
+</ul>
+
+<h2>Un outil ou une touche manque</h2>
+<p>Les outils proposés dépendent du niveau indiqué dans le profil. <i>Fichier &gt; Modifier les outils
+(avancé)</i> ouvre la liste des permissions.</p>
+
+<h2>Maths11 ne démarre pas ou se ferme</h2>
+<ul>
+<li>Lancez Maths11 avec <code>run-windows.bat</code> : la fenêtre noire reste ouverte et affiche l'erreur.</li>
+<li>Le dossier de Maths11 doit être complet : <code>Maths11.jar</code> et les dossiers <code>Langues</code>,
+<code>Themes</code>, <code>images</code> et <code>runtime</code> côte à côte. Extrayez toute l'archive avant de lancer.</li>
+<li>Les réglages sont rangés dans <code>Maths11\user.ini</code>, dans votre dossier d'utilisateur Windows
+(<code>C:\Users\votre-nom</code>). Maths11 fermé, renommer ce fichier fait repartir le logiciel avec ses réglages
+d'origine ; vos cahiers ne sont pas touchés.</li>
+</ul>
+
+<a name="diagnostic"></a>
+<h2>Mode diagnostic</h2>
+<p>Pour chercher une lenteur ou un arrêt, Maths11 peut noter son état à intervalles réguliers : mémoire,
+processeur, temps de réponse de l'interface, erreurs. Ce mode est éteint en utilisation normale.</p>
+<ul>
+<li>Pour l'allumer, définissez la variable d'environnement <code>MATHS11_DIAGNOSTIC=1</code> avant de lancer
+<code>run-windows.bat</code>.</li>
+<li>Les relevés arrivent dans le dossier <code>Maths11\diagnostic</code> de votre dossier d'utilisateur : un
+tableau <code>-mesures.csv</code>, un résumé <code>-resume.txt</code> et, s'il y a eu des erreurs, un journal
+<code>-erreurs.log</code>.</li>
+<li>Le script <code>scripts\measure-windows.ps1</code>, livré avec Maths11, ajoute les mesures de Windows
+(mémoire du processus, batterie).</li>
+</ul>
+
+<h2>Signaler un problème</h2>
+<p>Décrivez ce que vous faisiez, joignez si possible le journal d'erreurs, et ouvrez un ticket sur
+<a href="https://github.com/toto42perso-droid/Maths11/issues">github.com/toto42perso-droid/Maths11</a>
+(connexion à Internet nécessaire).</p>
+</body>
+</html>

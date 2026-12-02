@@ -31,7 +31,15 @@
  * manner, showing clearly their link to the covered work in any document,
  * web pages,... which describe the project or participate to the distribution of
  * the covered work.
- */package matheos.graphic;
+ */
+/*
+ * Modified for Maths11 - Copyright (C) 2026 Les contributeurs de Maths11
+ * https://github.com/toto42perso-droid/Maths11
+ * The changes are distributed under the same license and additional terms
+ * as MathEOS (see above, LICENSE.TXT and LICENSE_FR.TXT). The history of the
+ * repository lists them.
+ */
+package matheos.graphic;
 
 import matheos.graphic.EspaceDessin.EspaceDessinListener;
 import matheos.graphic.composants.ComposantGraphique;
@@ -57,7 +65,6 @@ import java.util.logging.Logger;
 import javax.swing.Action;
 import javax.swing.event.SwingPropertyChangeSupport;
 import matheos.graphic.Module.ModuleListener;
-import matheos.utils.managers.CursorManager;
 import matheos.utils.texte.JMathTextPane;
 
 /**
@@ -261,9 +268,9 @@ public class GraphController implements Undoable, ModuleListener, Enregistrable 
         switch(evt.getPropertyName()) {
             case Module.RIGHT_CLIC_AVAILABLE_PROPERTY :
                 if(evt.getNewValue()==Boolean.TRUE) {//Change le curseur lorsqu'un clic-droit est possible
-                    setCursor(CursorManager.getCursor(Cursor.CUSTOM_CURSOR));
+                    setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
                 } else {
-                    setCursor(CursorManager.getCursor(Cursor.DEFAULT_CURSOR));
+                    setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                 }
                 break;
             case Module.TEXT_FOCUSABLE_PROPERTY : setTextsFocusable((Boolean)evt.getNewValue()); break;

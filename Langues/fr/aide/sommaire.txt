@@ -1,0 +1,10 @@
+# Sommaire de l'aide : fichier::titre, dans l'ordre d'affichage.
+accueil.html::Découvrir Maths11
+cahiers.html::Cahiers, chapitres et utilisateurs
+ecrire.html::Écrire dans un cahier
+outils.html::Opérations, tableaux, géométrie, fonctions
+affichage.html::Affichage et personnalisation
+fichiers.html::Importer, exporter, imprimer
+raccourcis.html::Raccourcis clavier
+depannage.html::Sauvegardes et dépannage
+apropos.html::À propos et licence

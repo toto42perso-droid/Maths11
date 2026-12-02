@@ -36,6 +36,13 @@
  * the covered work.
  */
 
+/*
+ * Modified for Maths11 - Copyright (C) 2026 Les contributeurs de Maths11
+ * https://github.com/toto42perso-droid/Maths11
+ * The changes are distributed under the same license and additional terms
+ * as MathEOS (see above, LICENSE.TXT and LICENSE_FR.TXT). The history of the
+ * repository lists them.
+ */
 package matheos.graphic;
 
 import matheos.graphic.composants.Composant;
@@ -67,7 +74,6 @@ import matheos.IHM;
 import matheos.graphic.composants.Composant.Legendable;
 import matheos.graphic.composants.Texte.Legende;
 import matheos.utils.dialogue.DialogueBloquant;
-import matheos.utils.managers.CursorManager;
 import matheos.utils.managers.ImageManager;
 import matheos.utils.managers.PermissionManager;
 import matheos.utils.objets.Icone;
@@ -741,7 +747,7 @@ public abstract class Module {
         private void activeDrag(Composant.Draggable comp, boolean active) {
             draggedComponent = comp;
             isDraging = active;
-            getGraphController().setCursor(CursorManager.getCursor(active ? CursorManager.CLOSED_HAND_CURSOR : comp==null ? Cursor.DEFAULT_CURSOR : CursorManager.OPENED_HAND_CURSOR));
+            getGraphController().setCursor(Cursor.getPredefinedCursor(active ? Cursor.MOVE_CURSOR : comp==null ? Cursor.DEFAULT_CURSOR : Cursor.HAND_CURSOR));
         }
         @Override
         public void mouseLeftDrag(ComposantGraphique cg, Vecteur deplacementTotal, Point origine, Point souris, Point curseur) {
@@ -768,8 +774,8 @@ public abstract class Module {
         @Override
         public void mouseMove(ComposantGraphique cgGauche, ComposantGraphique cgDroit, Point souris, Point curseur) {
             if(getMode()==DRAGAGE) {
-                if(cgGauche!=null && cgGauche instanceof Texte) {getGraphController().setCursor(CursorManager.getCursor(CursorManager.OPENED_HAND_CURSOR));}
-                else {getGraphController().setCursor(CursorManager.getCursor(Cursor.DEFAULT_CURSOR));}
+                if(cgGauche!=null && cgGauche instanceof Texte) {getGraphController().setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));}
+                else {getGraphController().setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));}
             }
             if(getFiltreClicDroit().accepte(cgGauche)) {cgDroit = cgGauche;}//Si le composant gauche est accepté, on préfère l'utiliser car c'est plus intuitif.
             super.mouseMove(cgGauche, cgDroit, souris, curseur);

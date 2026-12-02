@@ -1,0 +1,61 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>Backups and troubleshooting</title>
+</head>
+<body>
+<h1>Backups and troubleshooting</h1>
+<p class="chapeau">Where to find your work, and what to do when something goes wrong.</p>
+
+<a name="sauvegardes"></a>
+<h2>Automatic backups</h2>
+<p>Every ten minutes and when it closes, Maths11 saves the open profile, then stores a dated copy in the
+<code>Documents\Autosave-Maths11</code> folder of your Windows session. The name of each copy carries the date
+and time: <code>pupil-20260914-103000.mts</code>.</p>
+<p><b>Recovering lost work</b>: with Windows Explorer, copy the backup you want to the place where you keep
+your work, then open that copy with <i>File &gt; Change user...</i></p>
+<p>These copies pile up: you can delete the oldest ones from Windows Explorer.</p>
+
+<h2>The theme does not follow Windows</h2>
+<ul>
+<li>Check that the theme is set to <b>Automatic</b> and the colour to <b>The Windows one</b> in
+<a href="affichage.html">Options &gt; Display...</a></li>
+<li>The accent colour only applies to the light and dark themes, not to the "Classic" themes.</li>
+<li>Maths11 corrects a colour that is too pale or too dark: it can therefore differ slightly from the Windows one.</li>
+</ul>
+
+<h2>A tool or a key is missing</h2>
+<p>The tools offered depend on the level given in the profile. <i>File &gt; Edit allowed tools (advanced)</i>
+opens the list of permissions.</p>
+
+<h2>Maths11 does not start, or closes</h2>
+<ul>
+<li>Start Maths11 with <code>run-windows.bat</code>: the black window stays open and shows the error.</li>
+<li>The Maths11 folder must be complete: <code>Maths11.jar</code> and the <code>Langues</code>,
+<code>Themes</code>, <code>images</code> and <code>runtime</code> folders side by side. Extract the whole archive
+before starting.</li>
+<li>The settings are stored in <code>Maths11\user.ini</code>, in your Windows user folder
+(<code>C:\Users\your-name</code>). With Maths11 closed, renaming this file makes the software start again with
+its original settings; your notebooks are not touched.</li>
+</ul>
+
+<a name="diagnostic"></a>
+<h2>Diagnostic mode</h2>
+<p>To look for a slowdown or a crash, Maths11 can record its state at regular intervals: memory, processor,
+response time of the interface, errors. This mode is off in normal use.</p>
+<ul>
+<li>To switch it on, set the environment variable <code>MATHS11_DIAGNOSTIC=1</code> before starting
+<code>run-windows.bat</code>.</li>
+<li>The records go to the <code>Maths11\diagnostic</code> folder of your user folder: a table
+<code>-mesures.csv</code>, a summary <code>-resume.txt</code> and, if there were errors, a log
+<code>-erreurs.log</code>.</li>
+<li>The <code>scripts\measure-windows.ps1</code> script, delivered with Maths11, adds the Windows measurements
+(process memory, battery).</li>
+</ul>
+
+<h2>Reporting a problem</h2>
+<p>Describe what you were doing, attach the error log if you can, and open an issue on
+<a href="https://github.com/toto42perso-droid/Maths11/issues">github.com/toto42perso-droid/Maths11</a>
+(an Internet connection is needed).</p>
+</body>
+</html>

@@ -39,6 +39,13 @@
 /**
  * Ce package contient toute l'interface graphique du logiciel
  */
+/*
+ * Modified for Maths11 - Copyright (C) 2026 Les contributeurs de Maths11
+ * https://github.com/toto42perso-droid/Maths11
+ * The changes are distributed under the same license and additional terms
+ * as MathEOS (see above, LICENSE.TXT and LICENSE_FR.TXT). The history of the
+ * repository lists them.
+ */
 package matheos;
 
 import matheos.utils.dialogue.DialogueBloquant;

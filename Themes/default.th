@@ -1,15 +1,6 @@
 === PARAMETERS ===
 laf::nimbus
 applicationIcon::@application
-cursor::images/cursor.png
-cursor text::images/cursor_text.png
-cursor text big::images/cursor_text_big.png
-cursor text small::images/cursor_text_small.png
-cursor rightclic::images/cursor_menu.png
-cursor horizontal::images/cursor_horizontal_resize.png
-cursor waiting::images/cursor_waiting.png
-cursor hand::images/cursor_hand.png
-cursor hand selected::images/cursor_hand_selected.png
 
 custom fonts<
 images/Lato-Regular.ttf
@@ -66,8 +57,8 @@ graphic line::images/droite.png
 graphic paint::images/Palette.png
 graphic remove::images/croix_tableau_up.png
 graphic rename::images/renommer.png
-graphic drag::copy@cursor hand
-graphic drag selected::copy@cursor hand selected
+graphic drag::images/drag_hand.png
+graphic drag selected::images/drag_hand_selected.png
 graphic text::images/titre.png
 
 -- Geometry tab --

@@ -1,5 +1,9 @@
 # Maths11 - mesure de la stabilite, de la memoire, du processeur et de la batterie sous Windows.
 #
+# Copyright (C) 2026 Les contributeurs de Maths11 - https://github.com/toto42perso-droid/Maths11
+# Part of Maths11, a derivative work of MathEOS. Distributed under the GNU General Public License
+# version 3 with the additional terms of MathEOS (see LICENSE.TXT and LICENSE_FR.TXT).
+#
 # Lance Maths11 en mode diagnostic (ou s'attache a un Maths11 deja lance avec -ProcessId), puis releve
 # a intervalle regulier la memoire et le temps processeur du processus et l'etat de la batterie.
 # Les releves sont ecrits dans un fichier CSV ; un resume est affiche et enregistre a la fin.

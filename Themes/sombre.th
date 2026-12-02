@@ -2,13 +2,21 @@
 laf::flatlaf-dark
 button style::flat
 content palette::light
+accent::#4cc2ff
+
+Couleur d'accentuation : les couleurs ci-dessous suivent celle que l'utilisateur a choisie (Options > Affichage),
+ainsi que les variables @accentColor et @accentTint du bloc laf et les icônes de images/moderne.
+accent colors<
+color button foreground rollover
+color button selected border
+>
+accent tints<
+color button selected
+>
 
 === ICONES ===
 Section écrite par scripts/generate-modern-icons.py --themes : ne pas la modifier à la main.
 Les icônes absentes de cette liste sont celles du thème par défaut.
-cursor::images/moderne/curseurs/cursor.png
-cursor rightclic::images/moderne/curseurs/cursor-rightclic.png
-cursor horizontal::images/moderne/curseurs/cursor-horizontal.png
 undo::images/moderne/sombre/undo.png
 redo::images/moderne/sombre/redo.png
 cut::images/moderne/sombre/cut.png
@@ -38,6 +46,8 @@ geometry half-line::images/moderne/sombre/geometry-half-line.png
 geometry arc::images/moderne/sombre/geometry-arc.png
 geometry mark::images/moderne/sombre/geometry-mark.png
 graphic paint::images/moderne/sombre/graphic-paint.png
+graphic drag::images/moderne/sombre/graphic-drag.png
+graphic drag selected::images/moderne/sombre/graphic-drag-selected.png
 graphic remove::images/moderne/sombre/graphic-remove.png
 graphic rename::images/moderne/sombre/graphic-rename.png
 graphic text::images/moderne/sombre/graphic-text.png
@@ -150,6 +160,7 @@ laf<
 @background::#202020
 @foreground::#f0f0f0
 @accentColor::#4cc2ff
+@accentTint::#153e59
 @menuBackground::#2b2b2b
 @buttonBackground::#333333
 @componentBackground::#1b1b1b
@@ -162,11 +173,11 @@ Button.hoverBackground::#383838
 Button.pressedBackground::#444444
 Button.toolbar.hoverBackground::#383838
 Button.toolbar.pressedBackground::#444444
-Button.toolbar.selectedBackground::#153e59
+Button.toolbar.selectedBackground::@accentTint
 ToggleButton.toolbar.hoverBackground::#383838
 ToggleButton.toolbar.pressedBackground::#444444
-ToggleButton.toolbar.selectedBackground::#153e59
-ToggleButton.selectedBackground::#153e59
+ToggleButton.toolbar.selectedBackground::@accentTint
+ToggleButton.selectedBackground::@accentTint
 ToggleButton.selectedForeground::#f0f0f0
 ToggleButton.hoverBackground::#383838
 ToggleButton.pressedBackground::#444444
@@ -191,8 +202,8 @@ TitlePane.background::#202020
 TitlePane.unifiedBackground::false
 TabbedPane.background::#202020
 TabbedPane.contentAreaColor::#3b3b3b
-TabbedPane.underlineColor::#4cc2ff
-TabbedPane.inactiveUnderlineColor::#4cc2ff
+TabbedPane.underlineColor::@accentColor
+TabbedPane.inactiveUnderlineColor::@accentColor
 TabbedPane.hoverColor::#383838
 TabbedPane.focusColor::#383838
 TabbedPane.selectedBackground::#2b2b2b
@@ -202,7 +213,7 @@ TabbedPane.showTabSeparators::false
 TabbedPane.tabArc::8
 TabbedPane.tabSelectionArc::3
 SplitPane.background::#202020
-SplitPaneDivider.draggingColor::#4cc2ff
+SplitPaneDivider.draggingColor::@accentColor
 SplitPaneDivider.gripColor::#a8a8a8
 ScrollBar.track::#202020
 ScrollBar.thumb::#5a5a5a
@@ -221,7 +232,7 @@ CheckBox.arc::6
 TextComponent.arc::6
 Component.focusWidth::1
 Component.innerFocusWidth::1
-Component.focusColor::#4cc2ff
+Component.focusColor::@accentColor
 Button.default.boldText::false
 PopupMenu.borderCornerRadius::8
 MenuItem.selectionArc::6
@@ -254,6 +265,8 @@ color menu border::0xff202020
 color tool bar background::0xff2b2b2b
 color tool bar border::0xff3b3b3b
 color separator::0xff3b3b3b
+color button fill::0xff333333
+color button border::0xff4d4d4d
 color button foreground::0xfff0f0f0
 color button foreground rollover::0xff4cc2ff
 color button hover::0xff383838

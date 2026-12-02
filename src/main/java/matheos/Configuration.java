@@ -35,6 +35,13 @@
  * the covered work.
  */
 
+/*
+ * Modified for Maths11 - Copyright (C) 2026 Les contributeurs de Maths11
+ * https://github.com/toto42perso-droid/Maths11
+ * The changes are distributed under the same license and additional terms
+ * as MathEOS (see above, LICENSE.TXT and LICENSE_FR.TXT). The history of the
+ * repository lists them.
+ */
 package matheos;
 
 import java.io.File;
@@ -50,8 +57,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import matheos.utils.managers.CursorManager;
 import matheos.utils.managers.FontManager;
+import matheos.utils.managers.Accent;
 import matheos.utils.managers.ThemeSysteme;
 
 /**
@@ -76,6 +83,8 @@ public final class Configuration {
     private static final String LANGUE_DEFAULT = "francais";            //langue par defaut
     private static final String PREF_ANIMATIONS = "animations";         //préférence : animations de l'interface
     private static final String PREF_ECHELLE = "echelleInterface";      //préférence : taille des textes de l'interface
+    private static final String PREF_ACCENT = "accent";                 //préférence : couleur d'accentuation des thèmes modernes
+    private static final String PREF_BORDURES = "bordures";             //préférence : cadre autour des boutons des thèmes modernes
     private static final String MARQUE_APPARENCE = "apparence";         //présent dès que le thème a été enregistré par cette version
     private static String themeCharge = THEME_DEFAULT;                  //fichier de thème actuellement fusionné dans fSources
 
@@ -199,21 +208,54 @@ public final class Configuration {
             if(!themeExiste(fichier)) {theme = THEME_DEFAULT; fichier = THEME_DEFAULT;}
         }
         if(!fichier.equals(themeCharge)) {
-            if(!themeCharge.equals(THEME_DEFAULT)) {fSources.chargement();}//On réinitialise les sources par défaut (fSource étant final, il point toujours vers le fichier par défaut)
-            if(!fichier.equals(THEME_DEFAULT)) {//on modifie les données avec celles du nouveau fichier
-                fSources.fusionner(new FichierML(getDossierThemes()+ fichier + "." + Adresse.EXTENSION_THEME));
-                String[] customFonts = fSources.getContenuBloc("custom fonts");
-                for(String font : customFonts) {FontManager.loadFont(font);}
-                CursorManager.reloadCursors();
-            }
-            themeCharge = fichier;
-            matheos.utils.managers.CouleurTheme.themeCharge();
+            chargerFichierTheme(fichier, !themeCharge.equals(THEME_DEFAULT));
         }
         if(!theme.equals(getTheme())) {
             userConfig.setProperty("theme", theme);
             if(profil!=null) profil.setTheme(theme);
         }
     }
+
+    /**
+     * Lit le fichier de thème par-dessus le thème par défaut, puis y applique la couleur d'accentuation
+     * choisie par l'utilisateur.
+     * @param repartirDuDefaut vrai si un autre thème a déjà été lu par-dessus le thème par défaut
+     */
+    private static void chargerFichierTheme(String fichier, boolean repartirDuDefaut) {
+        if(repartirDuDefaut) {fSources.chargement();}//On réinitialise les sources par défaut (fSource étant final, il point toujours vers le fichier par défaut)
+        if(!fichier.equals(THEME_DEFAULT)) {//on modifie les données avec celles du nouveau fichier
+            fSources.fusionner(new FichierML(getDossierThemes()+ fichier + "." + Adresse.EXTENSION_THEME));
+            String[] customFonts = fSources.getContenuBloc("custom fonts");
+            for(String font : customFonts) {FontManager.loadFont(font);}
+        }
+        themeCharge = fichier;
+        appliquerAccent();
+        matheos.utils.managers.CouleurTheme.themeCharge();
+    }
+
+    /**
+     * Relit le thème en cours : à appeler quand la couleur d'accentuation (préférence ou réglage du
+     * système) a changé. L'interface doit ensuite être rhabillée.
+     */
+    public static void rechargerTheme() {
+        chargerFichierTheme(themeCharge, true);
+    }
+
+    /**
+     * Remplace la couleur d'accentuation du thème chargé par celle que demande l'utilisateur. Seuls les
+     * thèmes qui déclarent leur couleur (clé {@code accent}) sont concernés : les thèmes clair et sombre.
+     */
+    private static void appliquerAccent() {
+        Accent.appliquer(fSources, getAccent(), ThemeSysteme.accent());
+    }
+
+    /** Couleur d'accentuation demandée : {@link Accent#SYSTEME}, {@link Accent#THEME} ou une couleur {@code #rrggbb}. */
+    public static String getAccent() {return Accent.normaliser(userConfig == null ? null : userConfig.getProperty(PREF_ACCENT));}
+    static void setAccent(String accent) {userConfig.setProperty(PREF_ACCENT, Accent.normaliser(accent));}
+
+    /** Vrai si les boutons des thèmes modernes sont entourés d'un cadre. */
+    public static boolean boutonsEncadres() {return userConfig == null || !"false".equals(userConfig.getProperty(PREF_BORDURES));}
+    static void setBoutonsEncadres(boolean encadres) {userConfig.setProperty(PREF_BORDURES, String.valueOf(encadres));}
 
     /**
      * Vrai si le thème demandé utilise le look and feel moderne. Deux thèmes modernes ont les mêmes

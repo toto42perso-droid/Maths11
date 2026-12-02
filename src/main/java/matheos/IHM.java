@@ -32,6 +32,13 @@
  * web pages,... which describe the project or participate to the distribution of
  * the covered work.
  */
+/*
+ * Modified for Maths11 - Copyright (C) 2026 Les contributeurs de Maths11
+ * https://github.com/toto42perso-droid/Maths11
+ * The changes are distributed under the same license and additional terms
+ * as MathEOS (see above, LICENSE.TXT and LICENSE_FR.TXT). The history of the
+ * repository lists them.
+ */
 package matheos;
 
 import java.awt.Component;
@@ -214,22 +221,33 @@ public final class IHM {
     }
 
     /**
-     * Applique les préférences d'affichage. Passer du thème clair au thème sombre se fait sur place.
+     * Applique les préférences d'affichage. Passer du thème clair au thème sombre, changer la couleur
+     * d'accentuation ou le cadre des boutons se fait sur place.
      * Les autres changements reconstruisent l'interface, ce qui demande d'abord de mettre le travail
      * en cours à l'abri (enregistrement proposé à l'utilisateur).
      */
-    static void appliquerAffichage(String theme, int echelle, boolean animations) {
+    static void appliquerAffichage(String theme, int echelle, boolean animations, String accent, boolean boutonsEncadres) {
         boolean memeReste = echelle == Configuration.getEchelleInterface()
                 && animations == Configuration.animationsActives();
-        if(memeReste && theme.equals(Configuration.getTheme())) {return;}
-        // Choisir de nouveau le thème automatique relit le réglage clair/sombre du système.
+        boolean memeHabillage = matheos.utils.managers.Accent.normaliser(accent).equals(Configuration.getAccent())
+                && boutonsEncadres == Configuration.boutonsEncadres();
+        boolean memeTheme = theme.equals(Configuration.getTheme());
+        if(memeReste && memeHabillage && memeTheme) {return;}
+        // Choisir de nouveau le thème automatique ou la couleur du système relit les réglages du système.
         matheos.utils.managers.ThemeSysteme.oublier();
-        if(memeReste && changerThemeSurPlace(theme)) {return;}
-        if(!saveChanges()) {return;}
+        matheos.utils.managers.ThemeSysteme.oublierAccent();
+        boolean surPlace = memeReste && changementSurPlacePossible(theme);
+        // Sous un thème d'origine, la couleur d'accentuation et le cadre des boutons ne changent rien à l'écran.
+        boolean sansEffetVisible = memeReste && memeTheme && !surPlace;
+        if(!surPlace && !sansEffetVisible && !saveChanges()) {return;}
+        Configuration.setAccent(accent);
+        Configuration.setBoutonsEncadres(boutonsEncadres);
+        if(surPlace) {changerThemeSurPlace(theme, !memeHabillage); return;}
         Configuration.setEchelleInterface(echelle);
         Configuration.setAnimationsActives(animations);
         Configuration.setTheme(theme);
-        if (interfaceMathEOS != null) { resetInterface(); }
+        if(!memeHabillage) {Configuration.rechargerTheme();}
+        if(!sansEffetVisible && interfaceMathEOS != null) { resetInterface(); }
     }
 
     /**
@@ -239,12 +257,38 @@ public final class IHM {
      * @return faux si ce changement demande une reconstruction ; rien n'a alors été modifié
      */
     private static boolean changerThemeSurPlace(String theme) {
+        return changerThemeSurPlace(theme, false);
+    }
+
+    /** Vrai si l'interface est construite et si le thème en cours comme le thème demandé sont des thèmes modernes. */
+    private static boolean changementSurPlacePossible(String theme) {
         if(interfaceMathEOS == null || !interfaceReady) {return false;}
-        if(!Configuration.estThemeModerne(Configuration.getThemeCharge()) || !Configuration.estThemeModerne(theme)) {return false;}
+        return Configuration.estThemeModerne(Configuration.getThemeCharge()) && Configuration.estThemeModerne(theme);
+    }
+
+    /** @param habillageChange vrai si la couleur d'accentuation ou le cadre des boutons a changé : le thème est alors relu */
+    private static boolean changerThemeSurPlace(String theme, boolean habillageChange) {
+        if(!changementSurPlacePossible(theme)) {return false;}
         String avant = Configuration.getThemeCharge();
         Configuration.setTheme(theme);
-        if(!avant.equals(Configuration.getThemeCharge())) {interfaceMathEOS.changerHabillage();}
+        boolean autreFichier = !avant.equals(Configuration.getThemeCharge());
+        if(habillageChange && !autreFichier) {Configuration.rechargerTheme();}
+        if(autreFichier || habillageChange) {interfaceMathEOS.changerHabillage();}
         return true;
+    }
+
+    /**
+     * La couleur d'accentuation du système vient de changer. Maths11 la suit quand la couleur choisie
+     * est « celle du système » ; une couleur choisie explicitement n'est pas touchée.
+     */
+    static void accentSystemeChange() {
+        if(!matheos.utils.managers.Accent.SYSTEME.equals(Configuration.getAccent())) {return;}
+        if(interfaceMathEOS == null || !interfaceReady) {return;}
+        if(!Configuration.estThemeModerne(Configuration.getThemeCharge())) {return;}
+        Integer avant = matheos.utils.managers.Accent.appliquee();
+        Configuration.rechargerTheme();
+        Integer apres = matheos.utils.managers.Accent.appliquee();
+        if(avant == null ? apres != null : !avant.equals(apres)) {interfaceMathEOS.changerHabillage();}
     }
 
     /**
@@ -366,6 +410,7 @@ public final class IHM {
     }
 
     static void resetInterface() {
+        matheos.aide.FenetreAide.fermer();
         //interfaceMathEOS.sauvegarder(getCurrentProfile());
         interfaceMathEOS.masque();
         interfaceMathEOS.getFenetre().dispose();
@@ -1137,12 +1182,7 @@ public final class IHM {
 
         @Override
         public void actionPerformed(ActionEvent e) {
-            String file = Configuration.getDossierLangues()+Traducteur.traduire("folder")+Adresse.separator+"user_guide.pdf";
-            try {
-                Desktop.getDesktop().open(new File(file));
-            } catch (IOException ex) {
-                Logger.getLogger(IHM.class.getName()).log(Level.SEVERE, null, ex);
-            }
+            matheos.aide.FenetreAide.ouvrir(getMainWindow(), null);
         }
     }
 
@@ -1541,7 +1581,13 @@ public final class IHM {
         matheos.utils.managers.SuiviThemeSysteme.demarrer(new matheos.utils.managers.SuiviThemeSysteme.Ecouteur() {
             @Override
             public void themeSystemeChange(boolean sombre) {IHM.themeSystemeChange();}
+            @Override
+            public void accentSystemeChange(Integer couleur) {IHM.accentSystemeChange();}
         });
+        // Message sans accent : il est relu par les contrôles automatiques.
+        Integer accent = matheos.utils.managers.Accent.appliquee();
+        System.out.println("couleur d'accentuation : " + (accent == null ? "aucune" : matheos.utils.managers.Accent.ecrire(accent))
+                + " (preference : " + Configuration.getAccent() + ")");
         System.out.println("interface ready");
     }
     private static void initializeActions() {

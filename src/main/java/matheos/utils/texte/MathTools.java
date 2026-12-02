@@ -35,6 +35,13 @@
  * the covered work.
  */
 
+/*
+ * Modified for Maths11 - Copyright (C) 2026 Les contributeurs de Maths11
+ * https://github.com/toto42perso-droid/Maths11
+ * The changes are distributed under the same license and additional terms
+ * as MathEOS (see above, LICENSE.TXT and LICENSE_FR.TXT). The history of the
+ * repository lists them.
+ */
 package matheos.utils.texte;
 
 import java.awt.Color;
@@ -63,7 +70,6 @@ import matheos.utils.dialogue.math.DialogueMathIndice;
 import matheos.utils.dialogue.math.DialogueMathParentheseLarge;
 import matheos.utils.dialogue.math.DialogueMathRacineCarree;
 import matheos.utils.dialogue.math.DialogueMathSysteme;
-import matheos.utils.managers.CursorManager;
 import matheos.utils.managers.FontManager;
 import java.awt.Cursor;
 import java.awt.Dimension;
@@ -121,7 +127,7 @@ public abstract class MathTools {
         math.setContent(chaine);
         math.setBackground(ColorManager.transparent());
         math.setOpaque(false);
-        math.setCursor(CursorManager.getCursor(Cursor.TEXT_CURSOR));
+        math.setCursor(Cursor.getPredefinedCursor(Cursor.TEXT_CURSOR));
 
         math.setFont(FontManager.get("font math component"));
         math.setOpaque(false);

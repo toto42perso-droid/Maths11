@@ -66,6 +66,8 @@ public class Main {
      * @param args : parametres du pogramme (vide)
      */
     public static void main(String[] args) {
+        // Mode diagnostic (inactif par défaut) : journal de mesures pour les essais sur de vrais ordinateurs.
+        matheos.utils.managers.Diagnostic.demarrerSiDemande();
         //charge la configuration du fichier config
 //        Configuration.initialize();
 //        System.out.println("config initialized");

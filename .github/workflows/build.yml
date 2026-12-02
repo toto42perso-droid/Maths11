@@ -16,16 +16,22 @@ jobs:
           distribution: temurin
           java-version: '8'
           cache: maven
-      - name: Validate the Windows native profile dialog script
+      - name: Validate the Windows PowerShell scripts
         shell: pwsh
         run: |
-          $script = Join-Path $PWD 'scripts/profile-file-dialog.ps1'
-          $tokens = $null
-          $errors = $null
-          [void][System.Management.Automation.Language.Parser]::ParseFile($script, [ref]$tokens, [ref]$errors)
-          if ($errors.Count -gt 0) {
-            $errors | ForEach-Object { Write-Error $_.Message }
-            throw 'The Windows profile dialog script has syntax errors.'
+          foreach ($name in @('profile-file-dialog.ps1', 'measure-windows.ps1')) {
+            $script = Join-Path $PWD "scripts/$name"
+            $tokens = $null
+            $errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($script, [ref]$tokens, [ref]$errors)
+            if ($errors.Count -gt 0) {
+              $errors | ForEach-Object { Write-Error $_.Message }
+              throw "The Windows script $name has syntax errors."
+            }
+            # Windows PowerShell 5.1 reads scripts without a BOM as ANSI: keep them ASCII.
+            if ([System.IO.File]::ReadAllBytes($script) | Where-Object { $_ -gt 127 } | Select-Object -First 1) {
+              throw "The Windows script $name contains non-ASCII characters."
+            }
           }
       - name: Verify the built-in Windows Forms dialog runtime
         shell: pwsh
@@ -81,10 +87,76 @@ jobs:
           Copy-Item 'scripts/run-windows.bat' -Destination $stage
           New-Item -ItemType Directory -Force -Path (Join-Path $stage 'scripts') | Out-Null
           Copy-Item 'scripts/profile-file-dialog.ps1' -Destination (Join-Path $stage 'scripts/profile-file-dialog.ps1')
+          Copy-Item 'scripts/measure-windows.ps1' -Destination (Join-Path $stage 'scripts/measure-windows.ps1')
+          Copy-Item 'docs/MESURES.md' -Destination $stage
           $jlink = Join-Path $env:JAVA_HOME 'bin/jlink.exe'
           & $jlink --add-modules ALL-MODULE-PATH --strip-debug --no-man-pages --no-header-files --compress=2 --output (Join-Path $stage 'runtime')
           if ($LASTEXITCODE -ne 0) { throw "jlink failed with exit code $LASTEXITCODE" }
           if (-not (Test-Path (Join-Path $stage 'runtime/bin/java.exe'))) { throw 'Bundled Java runtime was not created.' }
+      - name: Launch the portable app on the Windows desktop (light and dark themes)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $stage = Join-Path $PWD 'target/Maths11-portable'
+          $out = Join-Path $PWD 'target/desktop-check'
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          $demo = Join-Path $out 'demonstration.mts'
+          Add-Type -AssemblyName System.Drawing
+          foreach ($mode in @('clair', 'sombre')) {
+            Copy-Item 'src/test/resources/profils/demonstration.mts' $demo -Force
+            $folder = Join-Path $out $mode
+            $shot = Join-Path $out "maths11-$mode.png"
+            & (Join-Path $stage 'scripts/measure-windows.ps1') -DurationSeconds 40 -IntervalSeconds 5 -ProfilePath $demo `
+              -OutputFolder $folder -JavaOptions @("-Dmaths11.theme.systeme=$mode", '-Dmaths11.diagnostic.periode=5') `
+              -StopAtEnd -ScreenshotPath $shot -ConsoleLog (Join-Path $out "console-$mode.log")
+            if ($LASTEXITCODE -ne 0) { throw "Maths11 stopped during the $mode desktop check (exit code $LASTEXITCODE)." }
+
+            $windows = Get-Content (Get-ChildItem $folder -Filter 'windows-*-resume.txt' | Select-Object -First 1).FullName
+            Write-Output "::notice title=Windows desktop check ($mode)::$(($windows | Select-Object -Skip 1) -join ' ')"
+
+            $measures = Get-ChildItem $folder -Filter 'maths11-*-mesures.csv' | Select-Object -First 1
+            if ($null -eq $measures) { throw "The $mode run did not write the Java diagnostic file." }
+            $rows = @(Import-Csv $measures.FullName)
+            if ($rows.Count -lt 3) { throw "The $mode run wrote only $($rows.Count) diagnostic rows." }
+            $last = $rows[-1]
+            $delays = @($rows | ForEach-Object { [int]$_.interface_delai_ms })
+            Write-Output "::notice title=Java diagnostic ($mode)::rows=$($rows.Count) heap_used_mb=$($last.tas_utilise_mo) heap_committed_mb=$($last.tas_reserve_mo) threads=$($last.fils) last_cpu_pct_one_core=$($last.cpu_pct_un_coeur) max_ui_delay_ms=$(($delays | Measure-Object -Maximum).Maximum) uncaught_errors=$($last.erreurs)"
+            $errorLog = Get-ChildItem $folder -Filter 'maths11-*-erreurs.log' | Select-Object -First 1
+            if ($null -ne $errorLog) {
+              Get-Content $errorLog.FullName | Select-Object -First 60 | ForEach-Object { Write-Output $_ }
+              Write-Output "::warning title=Uncaught errors ($mode)::$((Get-Content $errorLog.FullName | Select-Object -First 3) -join ' | ')"
+            }
+            $console = Join-Path $out "console-$mode.log.err"
+            if ((Test-Path $console) -and (Select-String -Path $console -Pattern 'Look and feel moderne indisponible' -Quiet)) {
+              throw "The modern look and feel could not be installed in the $mode run."
+            }
+
+            # The screenshot cannot be viewed from the job log: report its dominant colours instead.
+            if (Test-Path $shot) {
+              $bitmap = [System.Drawing.Bitmap]::FromFile($shot)
+              $all = @{}; $top = @{}
+              for ($y = 0; $y -lt $bitmap.Height; $y += 4) {
+                for ($x = 0; $x -lt $bitmap.Width; $x += 4) {
+                  $c = $bitmap.GetPixel($x, $y)
+                  $key = '#{0:x2}{1:x2}{2:x2}' -f $c.R, $c.G, $c.B
+                  $all[$key] = 1 + [int]$all[$key]
+                  if ($y -lt 160) { $top[$key] = 1 + [int]$top[$key] }
+                }
+              }
+              $size = "$($bitmap.Width)x$($bitmap.Height)"
+              $bitmap.Dispose()
+              $describe = { param($table) $total = ($table.Values | Measure-Object -Sum).Sum; ($table.GetEnumerator() | Sort-Object Value -Descending | Select-Object -First 6 | ForEach-Object { '{0}={1:p0}' -f $_.Key, ($_.Value / $total) }) -join ' ' }
+              Write-Output "::notice title=Screenshot colours ($mode)::screen=$size whole: $(& $describe $all) top-160px: $(& $describe $top)"
+            } else {
+              Write-Output "::warning title=Screenshot ($mode)::No screenshot could be taken on this runner."
+            }
+          }
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: Maths11-desktop-check
+          path: target/desktop-check/
+          if-no-files-found: warn
       - uses: actions/upload-artifact@v7
         with:
           name: Maths11-portable-Windows

@@ -19,6 +19,27 @@ help::Help
 
 theme::Theme
 language::Language
+manage notebooks::My notebooks...
+manage notebooks description::Open, create, rename or delete a notebook
+manage notebooks shortcut::ctrl+shift+O
+manage notebooks title::My notebooks
+manage notebooks help::<html>Each notebook has its own lesson, exercise, test and rule chapters.<br/>Your work is saved before switching notebooks.</html>
+open notebook::Open
+new notebook::New notebook...
+rename notebook::Rename...
+delete notebook::Delete...
+close notebooks::Close
+notebook subject::Subject:
+notebook name::Notebook name:
+notebook subject column::Subject
+notebook name column::Notebook
+notebook chapters column::Chapters
+notebook open column::Status
+notebook open mark::open
+delete notebook prompt::<html>Permanently delete the notebook "%2$s" (%1$s)?<br/>All its content will be lost: lessons, exercises, tests and rules (items: %3$d).</html>
+delete notebook confirm::Delete permanently
+notebook name empty::Please enter a subject and a notebook name.
+notebook name used::A notebook already has this name in this subject.
 conference::Conference mode
 conference description::The editor stays always white
 student::student

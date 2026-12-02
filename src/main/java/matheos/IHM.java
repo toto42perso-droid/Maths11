@@ -550,6 +550,7 @@ public final class IHM {
         menu.addElement(new ActionNouveau(), BarreMenu.FICHIER);
         menu.addElement(new ActionOuvrir(), BarreMenu.FICHIER);
         menu.addElement(actionSauvegarde, BarreMenu.FICHIER);
+        menu.addElement(actionGererCahiers, BarreMenu.FICHIER);
         menu.addElement(new ActionDocx(), BarreMenu.FICHIER);
         menu.addElement(new ActionPDF(), BarreMenu.FICHIER);
         menu.addElement(new ActionImport(), BarreMenu.FICHIER);
@@ -775,7 +776,7 @@ public final class IHM {
         setOngletActif(ONGLET_TEXTE.COURS.getInstance());
 
         //Affiche le nom de l'élève dans le titre de la fenêtre
-        interfaceMathEOS.getFenetre().setTitle(Configuration.getNomUtilisateur()+" - "+Configuration.getClasse());
+        mettreAJourTitreFenetre();
     }
 
     /** Enregistre un paramètre dans le fichier profil **/
@@ -1118,6 +1119,7 @@ public final class IHM {
     }
 
     private static Action actionTheme;
+    private static Action actionGererCahiers;
     private static final class ActionTheme extends ActionComplete {
 
         private ActionTheme() {
@@ -1135,6 +1137,66 @@ public final class IHM {
                 Configuration.getTheme()); // Initial choice
             if(theme!=null) setTheme(theme);
         }
+    }
+
+    private static final class ActionGererCahiers extends ActionComplete {
+        private ActionGererCahiers() {super("manage notebooks");}
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            if(getProfil() == null || interfaceMathEOS == null) {return;}
+            GestionCahiers.afficher(interfaceMathEOS.getFenetre(), getProfil());
+        }
+    }
+
+    /** Clés des onglets de texte qui composent un cahier, dans l'ordre d'affichage. */
+    static String[] nomsOngletsTexte() {
+        ONGLET_TEXTE[] onglets = ONGLET_TEXTE.values();
+        String[] noms = new String[onglets.length];
+        for(int i = 0; i < onglets.length; i++) {noms[i] = onglets[i].getNom();}
+        return noms;
+    }
+
+    /**
+     * Ferme le cahier courant (en l'enregistrant) et ouvre le cahier demandé dans les quatre onglets de texte.
+     * @return true si le cahier demandé est ouvert à la fin de l'appel
+     */
+    static boolean ouvrirCahier(String id) {
+        DataProfil profil = getProfil();
+        if(profil == null || profil.getCahierNom(id) == null) {return false;}
+        if(profil.getCahierActifId().equals(id)) {return true;}
+        // Les éditeurs sont d'abord vidés dans le profil et le fichier : rien n'est perdu si l'échange échoue.
+        if(!sauvegarde()) {return false;}
+        if(!profil.activerCahier(id, nomsOngletsTexte())) {return false;}
+        for(ONGLET_TEXTE onglet : ONGLET_TEXTE.values()) {
+            if(onglet.getInstance() != null) {onglet.getInstance().charger(profil.getCahier(onglet.getNom()));}
+        }
+        boolean enregistre = profil.sauvegarder();
+        if(interfaceMathEOS != null) {
+            setOngletActif(ONGLET_TEXTE.COURS.getInstance());
+            mettreAJourTitreFenetre();
+        }
+        if(!enregistre) {DialogueBloquant.error("dialog file not saved");}
+        return true;
+    }
+
+    /** Nombre de chapitres d'un onglet d'un cahier. Pour le cahier ouvert, compte ce qui est affiché, même non enregistré. */
+    static int nbChapitresCahier(String id, String nomOnglet) {
+        DataProfil profil = getProfil();
+        if(profil == null) {return 0;}
+        Onglet.OngletCours onglet = profil.getCahierActifId().equals(id) ? ONGLET_TEXTE.getInstance(nomOnglet) : null;
+        return onglet != null ? onglet.getCahier().nbChapitres() : profil.nbChapitres(id, nomOnglet);
+    }
+
+    /** Affiche l'élève, sa classe et, dès qu'il y en a plusieurs, le cahier ouvert. */
+    static void mettreAJourTitreFenetre() {
+        if(interfaceMathEOS == null || getProfil() == null) {return;}
+        DataProfil profil = getProfil();
+        String titre = Configuration.getNomUtilisateur()+" - "+Configuration.getClasse();
+        if(profil.aPlusieursCahiers()) {
+            String id = profil.getCahierActifId();
+            titre += " \u2014 "+profil.getCahierMatiere(id)+" : "+profil.getCahierNom(id);
+        }
+        interfaceMathEOS.getFenetre().setTitle(titre);
     }
 
     private static final class ActionSommaire extends ActionComplete {
@@ -1441,6 +1503,7 @@ public final class IHM {
         actionClavierSpecial = new ActionClavierCaracteresSpeciaux();
         actionInsertion = new ActionInsertion();
         actionTheme = new ActionTheme();
+        actionGererCahiers = new ActionGererCahiers();
         actionLangue = new ActionLangue();
         actionPresentation = new ActionPresentation();
         actionSauvegarde = new ActionSauvegarde();

@@ -19,6 +19,27 @@ help::Aide
 
 theme::Thème d'affichage
 language::Langue
+manage notebooks::Mes cahiers...
+manage notebooks description::Ouvrir, créer, renommer ou supprimer un cahier
+manage notebooks shortcut::ctrl+shift+O
+manage notebooks title::Mes cahiers
+manage notebooks help::<html>Chaque cahier a ses propres chapitres de cours, d'exercices, d'évaluations et de règles.<br/>Ton travail est enregistré avant de changer de cahier.</html>
+open notebook::Ouvrir
+new notebook::Nouveau cahier...
+rename notebook::Renommer...
+delete notebook::Supprimer...
+close notebooks::Fermer
+notebook subject::Matière :
+notebook name::Nom du cahier :
+notebook subject column::Matière
+notebook name column::Cahier
+notebook chapters column::Chapitres
+notebook open column::État
+notebook open mark::ouvert
+delete notebook prompt::<html>Supprimer définitivement le cahier « %2$s » (%1$s) ?<br/>Tout son contenu sera perdu : cours, exercices, évaluations et règles (éléments : %3$d).</html>
+delete notebook confirm::Supprimer définitivement
+notebook name empty::Il faut indiquer une matière et un nom de cahier.
+notebook name used::Un cahier porte déjà ce nom dans cette matière.
 conference::Mode présentation
 conference description::L'éditeur reste toujours blanc
 student::élève

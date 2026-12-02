@@ -715,18 +715,25 @@ public final class IHM {
         });
     }
 
+    /** Vrai si le dernier fichier de profil a été choisi dans le dialogue de Windows, qui confirme lui-même un écrasement. */
+    private static boolean dialogueWindowsUtilise = false;
+
     private static File choisirFichierProfil(boolean sauvegarde, File fichierParDefaut) {
         String titre = Traducteur.traduire(sauvegarde ? "profile save file" : "profile open file");
+        dialogueWindowsUtilise = false;
         if(System.getProperty("os.name", "").toLowerCase(java.util.Locale.ROOT).startsWith("windows")) {
             File dossier = fichierParDefaut == null
                     ? new File(Configuration.getDossierCourant())
                     : fichierParDefaut.getAbsoluteFile().getParentFile();
             try {
-                return WindowsProfileDialog.show(sauvegarde, dossier,
-                        fichierParDefaut == null ? "" : fichierParDefaut.getName(), titre);
+                File choisi = WindowsProfileDialog.show(sauvegarde, dossier,
+                        fichierParDefaut == null ? null : fichierParDefaut.getName(), titre);
+                dialogueWindowsUtilise = true;
+                return choisi;
             } catch(IllegalStateException ex) {
-                DialogueBloquant.error(Traducteur.traduire("error"), ex.getMessage());
-                return null;
+                // Le dialogue de Windows n'a pas pu s'ouvrir : l'erreur est dans le journal, et le dialogue
+                // de Maths11 ci-dessous prend le relais pour que l'on puisse toujours choisir un fichier.
+                System.err.println("dialogue de fichiers Windows indisponible, dialogue de Maths11 utilise : " + ex.getMessage());
             }
         }
 
@@ -745,7 +752,7 @@ public final class IHM {
         if(fichier == null) {return false;}
         boolean extensionAjoutee = !Adresse.isMathEOSFileName(fichier.getName());
         if(extensionAjoutee) {fichier = new File(fichier.getAbsolutePath()+"."+Adresse.EXTENSION_MathEOS);}
-        boolean dialogueWindowsNatif = System.getProperty("os.name", "").toLowerCase(java.util.Locale.ROOT).startsWith("windows");
+        boolean dialogueWindowsNatif = dialogueWindowsUtilise;
         // Le dialogue natif confirme lui-même l'écrasement, sauf si Maths11 doit ajouter l'extension après coup.
         if(fichier.exists() && (!dialogueWindowsNatif || extensionAjoutee)) {
             DialogueBloquant.CHOICE decision = DialogueBloquant.dialogueBloquant("dialog file already exists", DialogueBloquant.MESSAGE_TYPE.WARNING, DialogueBloquant.OPTION.YES_NO, ImageManager.getIcone("overwright icon"));

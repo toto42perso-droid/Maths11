@@ -78,8 +78,35 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           $stage = Join-Path $PWD 'target/Maths11-portable'
-          New-Item -ItemType Directory -Force -Path $stage | Out-Null
-          Copy-Item 'target/Maths11-1.4.4.1-with-dep.jar' (Join-Path $stage 'Maths11.jar')
+          $work = Join-Path $PWD 'target/launcher'
+          New-Item -ItemType Directory -Force -Path (Join-Path $work 'input') | Out-Null
+          Copy-Item 'target/Maths11-1.4.4.1-with-dep.jar' (Join-Path $work 'input/Maths11.jar')
+          $jlink = Join-Path $env:JAVA_HOME 'bin/jlink.exe'
+          & $jlink --add-modules ALL-MODULE-PATH --strip-debug --no-man-pages --no-header-files --compress=2 --output (Join-Path $work 'runtime')
+          if ($LASTEXITCODE -ne 0) { throw "jlink failed with exit code $LASTEXITCODE" }
+
+          # Maths11.exe: a real Windows launcher with the Maths11 icon and no terminal window.
+          # jpackage only builds the folder here (app image): no installer, nothing written outside it.
+          $jpackage = Join-Path $env:JAVA_HOME 'bin/jpackage.exe'
+          & $jpackage --type app-image --name Maths11 --input (Join-Path $work 'input') --main-jar Maths11.jar --main-class matheos.Main `
+            --runtime-image (Join-Path $work 'runtime') --icon 'images/icons/maths11.ico' --java-options '-Dfile.encoding=UTF-8' `
+            --app-version '1.4.4.1' --vendor 'Les contributeurs de Maths11' --description 'Maths11' `
+            --copyright 'Copyright (C) 2026 Les contributeurs de Maths11 - derived from MathEOS (C) 2011-2015 F. Billioud, G. Varoquaux' `
+            --dest (Join-Path $work 'image')
+          if ($LASTEXITCODE -ne 0) { throw "jpackage failed with exit code $LASTEXITCODE" }
+          if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
+          Move-Item (Join-Path $work 'image/Maths11') $stage
+          # Maths11 looks for Themes, Langues, images and scripts next to its jar: keep the jar at the root of the
+          # folder, as before, and point the launcher at it ($ROOTDIR is the folder of Maths11.exe).
+          $cfg = Join-Path $stage 'app/Maths11.cfg'
+          Set-ItemProperty -Path $cfg -Name IsReadOnly -Value $false
+          $settings = [System.IO.File]::ReadAllText($cfg)
+          Write-Output $settings
+          $moved = $settings.Replace('$APPDIR\Maths11.jar', '$ROOTDIR\Maths11.jar')
+          if ($moved -eq $settings -or -not $moved.Contains('$ROOTDIR\Maths11.jar')) { throw 'Unexpected launcher configuration: the path of Maths11.jar was not found.' }
+          [System.IO.File]::WriteAllText($cfg, $moved, (New-Object System.Text.UTF8Encoding $false))
+          Move-Item (Join-Path $stage 'app/Maths11.jar') (Join-Path $stage 'Maths11.jar')
+          if (-not (Test-Path (Join-Path $stage 'Maths11.exe'))) { throw 'Maths11.exe was not created.' }
           foreach ($folder in @('Themes', 'Langues', 'images')) {
             Copy-Item -Path $folder -Destination $stage -Recurse
           }
@@ -98,10 +125,22 @@ jobs:
             if ($pages -lt 8 -or $pictures -lt 10) { throw "The $language help is incomplete: $pages pages, $pictures pictures." }
             Write-Output "Help ($language): $pages pages, $pictures pictures"
           }
-          $jlink = Join-Path $env:JAVA_HOME 'bin/jlink.exe'
-          & $jlink --add-modules ALL-MODULE-PATH --strip-debug --no-man-pages --no-header-files --compress=2 --output (Join-Path $stage 'runtime')
-          if ($LASTEXITCODE -ne 0) { throw "jlink failed with exit code $LASTEXITCODE" }
-          if (-not (Test-Path (Join-Path $stage 'runtime/bin/java.exe'))) { throw 'Bundled Java runtime was not created.' }
+          foreach ($program in @('java.exe', 'javaw.exe')) {
+            if (-not (Test-Path (Join-Path $stage "runtime/bin/$program"))) { throw "The bundled Java runtime has no $program." }
+          }
+      - name: Check the Windows file dialog the way Maths11 calls it
+        shell: pwsh
+        run: |
+          # Runs the delivered script through the delivered runtime with the command line built by Maths11,
+          # for "open" without a file name (Changer d'utilisateur) and "save" with one (Nouvel utilisateur).
+          $stage = Join-Path $PWD 'target/Maths11-portable'
+          $java = Join-Path $stage 'runtime/bin/java.exe'
+          $classpath = "$(Join-Path $stage 'Maths11.jar');target/test-classes"
+          $output = & $java '-Dfile.encoding=UTF-8' '-cp' $classpath 'matheos.utils.fichiers.WindowsProfileDialogSmokeMain' (Join-Path $stage 'scripts/profile-file-dialog.ps1') 2>&1
+          $exitCode = $LASTEXITCODE
+          $output | ForEach-Object { Write-Output $_ }
+          if ($exitCode -ne 0) { throw "The Windows file dialog check failed with exit code $exitCode" }
+          Write-Output "::notice title=Windows file dialog::Open (no file name) and Save prepared by Windows PowerShell through the command line of Maths11"
       - name: Launch the portable app on the Windows desktop (light and dark themes)
         shell: pwsh
         run: |
@@ -290,6 +329,102 @@ jobs:
             if ($null -eq $accentBefore) { & reg delete $dwm /v AccentColor /f | Out-Null }
             else { & reg add $dwm /v AccentColor /t REG_DWORD /d ('0x{0:x8}' -f [uint32]([int64]$accentBefore -band 4294967295)) /f | Out-Null }
             if (Test-Path "$log.err") { Get-Content "$log.err" | Select-Object -First 40 | ForEach-Object { Write-Output "  $_" } }
+          }
+      - name: Start Maths11 from Maths11.exe and run-windows.bat without a terminal window
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $stage = Join-Path $PWD 'target/Maths11-portable'
+          $out = Join-Path $PWD 'target/desktop-check'
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          $exe = Join-Path $stage 'Maths11.exe'
+
+          # The launcher must be a graphical program: Windows opens a terminal for a console program (subsystem 3).
+          $bytes = [System.IO.File]::ReadAllBytes($exe)
+          $pe = [BitConverter]::ToInt32($bytes, 0x3C)
+          $subsystem = [BitConverter]::ToUInt16($bytes, $pe + 0x5C)
+          if ($subsystem -ne 2) { throw "Maths11.exe is not a graphical Windows program (subsystem $subsystem)." }
+
+          $terminals = @('cmd', 'conhost', 'OpenConsole', 'WindowsTerminal', 'powershell', 'pwsh')
+          # Processes that own a visible window, as "name:id".
+          function Get-Windowed { @(Get-Process | Where-Object { $_.MainWindowHandle -ne 0 } | ForEach-Object { "$($_.ProcessName):$($_.Id)" }) }
+          # A process and everything it started.
+          function Get-Tree([int]$root) {
+            $all = @(Get-CimInstance Win32_Process)
+            $ids = @($root); $queue = @($root)
+            while ($queue.Count -gt 0) {
+              $next = @()
+              foreach ($p in $all) { if ($queue -contains [int]$p.ParentProcessId -and $ids -notcontains [int]$p.ProcessId) { $ids += [int]$p.ProcessId; $next += [int]$p.ProcessId } }
+              $queue = $next
+            }
+            @($all | Where-Object { $ids -contains [int]$_.ProcessId })
+          }
+
+          foreach ($launcher in @('exe', 'bat')) {
+            $demo = Join-Path $out "demonstration-$launcher.mts"
+            Copy-Item 'src/test/resources/profils/demonstration.mts' $demo -Force
+            $journal = Join-Path $out "journal-$launcher.log"
+            Remove-Item $journal -ErrorAction SilentlyContinue
+            # Without a terminal, the messages of Maths11 go to its journal file.
+            $env:MATHS11_JOURNAL = $journal
+            $windowsBefore = Get-Windowed
+
+            if ($launcher -eq 'exe') {
+              # Started from another folder: Maths11 must find its files next to the launcher, not in the current folder.
+              $started = Start-Process -FilePath $exe -ArgumentList "`"$demo`"" -WorkingDirectory $env:TEMP -PassThru
+              $root = $started.Id
+            } else {
+              $bat = Join-Path $stage 'run-windows.bat'
+              $cmd = Start-Process -FilePath $env:ComSpec -ArgumentList "/c `"`"$bat`" `"$demo`"`"" -WorkingDirectory $env:TEMP -PassThru
+              # The terminal of the .bat must close by itself as soon as Maths11 is started.
+              if (-not $cmd.WaitForExit(30000)) { throw 'run-windows.bat kept its terminal open for more than 30 seconds.' }
+              if ($cmd.ExitCode -ne 0) { throw "run-windows.bat ended with exit code $($cmd.ExitCode)." }
+              $javaw = $null
+              $limit = (Get-Date).AddSeconds(30)
+              while ($null -eq $javaw -and (Get-Date) -lt $limit) {
+                $javaw = Get-CimInstance Win32_Process -Filter "Name='javaw.exe'" | Where-Object { $_.ExecutablePath -and $_.ExecutablePath.StartsWith($stage, [StringComparison]::OrdinalIgnoreCase) } | Select-Object -First 1
+                if ($null -eq $javaw) { Start-Sleep -Milliseconds 300 }
+              }
+              if ($null -eq $javaw) { throw 'run-windows.bat did not start javaw.exe from the portable folder.' }
+              $root = [int]$javaw.ProcessId
+            }
+
+            try {
+              $ready = $false
+              $limit = (Get-Date).AddSeconds(120)
+              while (-not $ready -and (Get-Date) -lt $limit) {
+                if ($null -eq (Get-Process -Id $root -ErrorAction SilentlyContinue)) {
+                  if (Test-Path $journal) { Get-Content $journal | Select-Object -First 80 | ForEach-Object { Write-Output "  $_" } }
+                  throw "Maths11 started from the $launcher launcher stopped before its window was ready."
+                }
+                $ready = (Test-Path $journal) -and (Select-String -Path $journal -Pattern 'interface ready' -Quiet)
+                if (-not $ready) { Start-Sleep -Milliseconds 300 }
+              }
+              if (-not $ready) {
+                if (Test-Path $journal) { Get-Content $journal | Select-Object -First 80 | ForEach-Object { Write-Output "  $_" } }
+                throw "Maths11 started from the $launcher launcher did not report 'interface ready' in its journal within 120 seconds."
+              }
+              Start-Sleep -Seconds 3
+
+              $tree = Get-Tree $root
+              $names = @($tree | ForEach-Object { [System.IO.Path]::GetFileNameWithoutExtension($_.Name) })
+              $consoleProcesses = @($names | Where-Object { $terminals -contains $_ })
+              if ($consoleProcesses.Count -gt 0) { throw "Maths11 started from the $launcher launcher runs with a console: $($names -join ', ')." }
+              $treeIds = @($tree | ForEach-Object { [int]$_.ProcessId })
+              $newWindows = @(Get-Windowed | Where-Object { $windowsBefore -notcontains $_ })
+              $newTerminals = @($newWindows | Where-Object { $terminals -contains ($_ -split ':')[0] })
+              if ($newTerminals.Count -gt 0) { throw "A terminal window stayed open after starting Maths11 from the $launcher launcher: $($newTerminals -join ', ')." }
+              $ownWindows = @($newWindows | Where-Object { $treeIds -contains [int](($_ -split ':')[1]) })
+              $title = ''
+              foreach ($id in $treeIds) { $p = Get-Process -Id $id -ErrorAction SilentlyContinue; if ($p -and $p.MainWindowHandle -ne 0) { $title = $p.MainWindowTitle } }
+              if ($ownWindows.Count -eq 0) { Write-Output "::warning title=Launcher ($launcher)::Maths11 is ready but its window was not found among the new windows ($($newWindows -join ', '))." }
+              $lines = @(Get-Content $journal).Count
+              Write-Output "::notice title=Launcher ($launcher)::Maths11 started without terminal: processes=$($names -join '+') window='$title' new windows=$($newWindows -join ', ') journal=$lines lines"
+            } finally {
+              foreach ($p in (Get-Tree $root)) { Stop-Process -Id $p.ProcessId -Force -ErrorAction SilentlyContinue }
+              Start-Sleep -Seconds 2
+              Remove-Item Env:MATHS11_JOURNAL -ErrorAction SilentlyContinue
+            }
           }
       - uses: actions/upload-artifact@v7
         if: always()

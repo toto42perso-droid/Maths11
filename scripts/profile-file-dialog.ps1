@@ -2,13 +2,17 @@
 # Part of Maths11, a derivative work of MathEOS. Distributed under the GNU General Public License
 # version 3 with the additional terms of MathEOS (see LICENSE.TXT and LICENSE_FR.TXT).
 
+# Explorer-style Open / Save dialog for Maths11 profiles. Called by Maths11 (WindowsProfileDialog.java).
+# Only -Mode and -ResultPath are required: an empty folder, file name, title or filter must never stop the dialog.
 param(
     [Parameter(Mandatory = $true)][ValidateSet('Open', 'Save')][string]$Mode,
-    [Parameter(Mandatory = $true)][string]$InitialDirectory,
-    [Parameter(Mandatory = $true)][string]$FileName,
-    [Parameter(Mandatory = $true)][string]$Title,
-    [Parameter(Mandatory = $true)][string]$Filter,
-    [Parameter(Mandatory = $true)][string]$ResultPath
+    [AllowEmptyString()][string]$InitialDirectory = '',
+    [AllowEmptyString()][string]$FileName = '',
+    [AllowEmptyString()][string]$Title = '',
+    [AllowEmptyString()][string]$Filter = '',
+    [Parameter(Mandatory = $true)][string]$ResultPath,
+    # Automatic checks only: prepare the dialog, write its settings to ResultPath and leave without showing it.
+    [switch]$CheckOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -21,18 +25,25 @@ $dialog = if ($Mode -eq 'Save') {
 }
 
 try {
+    if ([string]::IsNullOrWhiteSpace($Title)) { $Title = 'Maths11' }
+    if ([string]::IsNullOrWhiteSpace($Filter)) { $Filter = 'Maths11 (*.mts;*.bmc)|*.mts;*.bmc' }
     $dialog.Title = $Title
-    $dialog.Filter = $Filter
+    try {
+        $dialog.Filter = $Filter
+    } catch {
+        # A malformed filter must not prevent the user from choosing a file.
+        $dialog.Filter = 'Maths11 (*.mts;*.bmc)|*.mts;*.bmc'
+    }
     $dialog.FilterIndex = 1
     $dialog.AutoUpgradeEnabled = $true
     $dialog.CheckPathExists = $true
     $dialog.RestoreDirectory = $true
-    if (Test-Path -LiteralPath $InitialDirectory -PathType Container) {
+    if ($InitialDirectory -and (Test-Path -LiteralPath $InitialDirectory -PathType Container)) {
         $dialog.InitialDirectory = $InitialDirectory
     }
 
     if ($Mode -eq 'Save') {
-        $dialog.FileName = $FileName
+        if ($FileName) { $dialog.FileName = $FileName }
         $dialog.DefaultExt = 'mts'
         $dialog.AddExtension = $true
         $dialog.OverwritePrompt = $true
@@ -41,8 +52,11 @@ try {
         $dialog.Multiselect = $false
     }
 
-    if ($dialog.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK) {
-        $encoding = [System.Text.UTF8Encoding]::new($false)
+    $encoding = New-Object System.Text.UTF8Encoding $false
+    if ($CheckOnly) {
+        $settings = @($Mode, $dialog.Title, $dialog.FileName, $dialog.InitialDirectory, $dialog.Filter) -join "`n"
+        [System.IO.File]::WriteAllText($ResultPath, $settings, $encoding)
+    } elseif ($dialog.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK) {
         [System.IO.File]::WriteAllText($ResultPath, $dialog.FileName, $encoding)
     }
 } finally {

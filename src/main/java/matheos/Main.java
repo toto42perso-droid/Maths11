@@ -73,6 +73,17 @@ public class Main {
      * @param args : parametres du pogramme (vide)
      */
     public static void main(String[] args) {
+        // Maths11 est lancé sans terminal : la sortie console est aussi enregistrée dans un fichier journal.
+        matheos.utils.managers.Journal.installer();
+        try {
+            demarrer(args);
+        } catch(Throwable ex) {
+            // Sans terminal, une erreur de démarrage passerait inaperçue : elle est montrée dans une fenêtre.
+            matheos.utils.managers.Journal.echecDemarrage(ex);
+        }
+    }
+
+    private static void demarrer(String[] args) {
         // Mode diagnostic (inactif par défaut) : journal de mesures pour les essais sur de vrais ordinateurs.
         matheos.utils.managers.Diagnostic.demarrerSiDemande();
         //charge la configuration du fichier config
@@ -97,7 +108,12 @@ public class Main {
         SwingUtilities.invokeLater(new Runnable() {
             @Override
             public void run() {
-                IHM.lancer();
+                try {
+                    IHM.lancer();
+                } catch(Throwable ex) {
+                    matheos.utils.managers.Journal.echecDemarrage(ex);
+                    return;
+                }
 
                 //Ouverture de l'éventuel fichier à importer
                 if(fichier!=null) {

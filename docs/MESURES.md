@@ -14,7 +14,7 @@ Le script lance Maths11 en mode diagnostic : les deux séries de fichiers arrive
 Le mode diagnostic est inactif en utilisation normale. Il peut aussi être demandé seul, sans le script :
 
 - en ajoutant `-Dmaths11.diagnostic=true` à la ligne de commande Java ;
-- ou en définissant la variable d'environnement `MATHS11_DIAGNOSTIC=1` avant de lancer `run-windows.bat`.
+- ou en définissant la variable d'environnement `MATHS11_DIAGNOSTIC=1` avant de lancer Maths11 (`Maths11.exe` ou `run-windows.bat`).
 
 Sans autre réglage, il écrit dans `Maths11\diagnostic` du dossier de l'utilisateur, une ligne toutes les 10 secondes. `-Dmaths11.diagnostic.periode=<secondes>` et `-Dmaths11.diagnostic.dossier=<dossier>` changent ces deux réglages.
 

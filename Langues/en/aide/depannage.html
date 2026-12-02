@@ -30,7 +30,12 @@ opens the list of permissions.</p>
 
 <h2>Maths11 does not start, or closes</h2>
 <ul>
-<li>Start Maths11 with <code>run-windows.bat</code>: the black window stays open and shows the error.</li>
+<li>Maths11 starts with <code>Maths11.exe</code>, without a terminal window. If Windows refuses this program
+("Windows protected your PC"), choose <i>More info</i> then <i>Run anyway</i>, or start
+<code>run-windows.bat</code>: its black window closes as soon as Maths11 is started.</li>
+<li>If Maths11 cannot start, a window says so and tells where to read the details. The messages and errors of each
+session are recorded in <code>Maths11\maths11.log</code>, in your Windows user folder; those of the previous
+session are kept in <code>maths11-precedent.log</code>.</li>
 <li>The Maths11 folder must be complete: <code>Maths11.jar</code> and the <code>Langues</code>,
 <code>Themes</code>, <code>images</code> and <code>runtime</code> folders side by side. Extract the whole archive
 before starting.</li>
@@ -45,7 +50,7 @@ its original settings; your notebooks are not touched.</li>
 response time of the interface, errors. This mode is off in normal use.</p>
 <ul>
 <li>To switch it on, set the environment variable <code>MATHS11_DIAGNOSTIC=1</code> before starting
-<code>run-windows.bat</code>.</li>
+Maths11.</li>
 <li>The records go to the <code>Maths11\diagnostic</code> folder of your user folder: a table
 <code>-mesures.csv</code>, a summary <code>-resume.txt</code> and, if there were errors, a log
 <code>-erreurs.log</code>.</li>

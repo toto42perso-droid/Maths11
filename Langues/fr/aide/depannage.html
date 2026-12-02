@@ -30,7 +30,12 @@ où vous rangez votre travail, puis ouvrez cette copie avec <i>Fichier &gt; Chan
 
 <h2>Maths11 ne démarre pas ou se ferme</h2>
 <ul>
-<li>Lancez Maths11 avec <code>run-windows.bat</code> : la fenêtre noire reste ouverte et affiche l'erreur.</li>
+<li>Maths11 se lance avec <code>Maths11.exe</code>, sans fenêtre de terminal. Si Windows refuse ce programme
+(« Windows a protégé votre ordinateur »), choisissez <i>Informations complémentaires</i> puis <i>Exécuter quand
+même</i>, ou lancez <code>run-windows.bat</code> : sa fenêtre noire se referme dès que Maths11 est lancé.</li>
+<li>Si Maths11 ne peut pas démarrer, une fenêtre le dit et indique où lire le détail. Les messages et les erreurs
+de chaque séance sont enregistrés dans <code>Maths11\maths11.log</code>, dans votre dossier d'utilisateur Windows ;
+ceux de la séance précédente sont gardés dans <code>maths11-precedent.log</code>.</li>
 <li>Le dossier de Maths11 doit être complet : <code>Maths11.jar</code> et les dossiers <code>Langues</code>,
 <code>Themes</code>, <code>images</code> et <code>runtime</code> côte à côte. Extrayez toute l'archive avant de lancer.</li>
 <li>Les réglages sont rangés dans <code>Maths11\user.ini</code>, dans votre dossier d'utilisateur Windows
@@ -44,7 +49,7 @@ d'origine ; vos cahiers ne sont pas touchés.</li>
 processeur, temps de réponse de l'interface, erreurs. Ce mode est éteint en utilisation normale.</p>
 <ul>
 <li>Pour l'allumer, définissez la variable d'environnement <code>MATHS11_DIAGNOSTIC=1</code> avant de lancer
-<code>run-windows.bat</code>.</li>
+Maths11.</li>
 <li>Les relevés arrivent dans le dossier <code>Maths11\diagnostic</code> de votre dossier d'utilisateur : un
 tableau <code>-mesures.csv</code>, un résumé <code>-resume.txt</code> et, s'il y a eu des erreurs, un journal
 <code>-erreurs.log</code>.</li>

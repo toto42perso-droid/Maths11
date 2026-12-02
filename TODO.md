@@ -18,6 +18,7 @@
 - [x] Aide intégrée décrivant la nouvelle interface, en français et en anglais (`F1`).
 - [x] Mettre à jour les mentions de droits d'auteur : « Les contributeurs de Maths11 » et adresse du dépôt, auteurs de MathEOS conservés.
 - [ ] Redessiner les deux images des boutons des opérations (« modifier », « remise à zéro »), restées celles de MathEOS.
+- [ ] Signer numériquement `Maths11.exe` pour éviter l'avertissement de Windows au premier lancement.
 - [ ] Traduire le nuancier « Autre couleur... » (onglets et boutons du nuancier de Java).
 - [ ] Relire l'aide sur un PC Windows 11 et refaire ses captures d'écran sur un vrai écran ; détailler les pages des outils de mathématiques (aujourd'hui, le détail reste dans le guide PDF de MathEOS).
 - [ ] Onglet « Fonctions » : il n'a pas pu être ouvert pendant les contrôles sur écran virtuel (désactivé pour le profil d'essai) ; à regarder dans les deux thèmes.
@@ -32,4 +33,6 @@
 - [x] Les fenêtres transmettent plusieurs tailles d'icône à Windows ; les tailles réduites utilisent un dessin Maths11 simplifié.
 - [x] Annuler l'enregistrement pendant la création d'un profil interrompt proprement le flux et revient au choix de départ.
 - [x] L'artefact téléchargeable GitHub contient directement le dossier portable. Pas de ZIP portable imbriqué dans l'archive d'artefact.
-- [x] Le paquet Windows embarque désormais un runtime Java autonome ; le lanceur garde la console ouverte et affiche les erreurs.
+- [x] Le paquet Windows embarque un runtime Java autonome.
+- [x] Lanceur `Maths11.exe` sans fenêtre de terminal ; `run-windows.bat` ne garde plus sa fenêtre ouverte ; les messages vont dans `Maths11\maths11.log` et une erreur de démarrage s'affiche dans une fenêtre.
+- [x] Dialogue Windows « Ouvrir un profil » : il échouait quand aucun nom de fichier n'était proposé (`Changer d'utilisateur`). En cas d'échec du dialogue de Windows, celui de Maths11 prend désormais le relais.

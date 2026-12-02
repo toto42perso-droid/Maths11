@@ -1,0 +1,3 @@
+# Windows batch files need CRLF line endings on every platform (labels and goto are unreliable otherwise).
+*.bat text eol=crlf
+*.ico binary

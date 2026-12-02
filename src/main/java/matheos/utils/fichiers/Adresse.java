@@ -163,20 +163,33 @@ public class Adresse extends File {
         m = new JsonIO();
 //        m = new GsonIO();
 //        m = new Jackson();
+        File temporary = null;
         try {
-            File security = new File(this.getParent()+Adresse.separatorChar+"."+this.getName());
-            m.sauvegarde(security, o);
-            if(!this.exists()) {this.createNewFile();}
+            File parent = this.getAbsoluteFile().getParentFile();
+            if(parent == null) {throw new IOException("Impossible de déterminer le dossier de destination.");}
+            Files.createDirectories(parent.toPath());
+            temporary = Files.createTempFile(parent.toPath(), ".maths11-", ".tmp").toFile();
+            m.sauvegarde(temporary, o);
             try {
-                Files.move(security.toPath(), this.toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+                Files.move(temporary.toPath(), this.toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
             } catch(AtomicMoveNotSupportedException ex) {
-                Files.move(security.toPath(), this.toPath(), StandardCopyOption.REPLACE_EXISTING);
+                Files.move(temporary.toPath(), this.toPath(), StandardCopyOption.REPLACE_EXISTING);
+            } catch(IOException atomicMoveFailure) {
+                // Certains systèmes, notamment Windows, refusent le remplacement atomique
+                // d'un fichier existant : réessaie sans l'option atomique.
+                try {
+                    Files.move(temporary.toPath(), this.toPath(), StandardCopyOption.REPLACE_EXISTING);
+                } catch(IOException fallbackFailure) {
+                    fallbackFailure.addSuppressed(atomicMoveFailure);
+                    throw fallbackFailure;
+                }
             }
-            if(!security.delete()) {security.deleteOnExit();}
         } catch(Exception e) {
             Logger.getLogger(Adresse.class.getName()).log(Level.SEVERE, "adresse : "+this.getAbsolutePath(), e);
             DialogueBloquant.error("dialog file not saved");
             return false;
+        } finally {
+            if(temporary != null && temporary.exists() && !temporary.delete()) {temporary.deleteOnExit();}
         }
         return true;
     }
@@ -209,7 +222,10 @@ public class Adresse extends File {
     }
 
     public static boolean isMathEOSFileName(String name) {
-        return name.endsWith(EXTENSION_MathEOS) || name.endsWith(EXTENSION_BOMEHC);
+        if(name==null) {return false;}
+        String lowerName = name.toLowerCase(java.util.Locale.ROOT);
+        return lowerName.endsWith("."+EXTENSION_MathEOS.toLowerCase(java.util.Locale.ROOT))
+                || lowerName.endsWith("."+EXTENSION_BOMEHC.toLowerCase(java.util.Locale.ROOT));
     }
 
     public static class MathEOSFileFilter extends FileFilter {
@@ -297,6 +313,7 @@ public class Adresse extends File {
                 } catch (IOException ex) {
                     Logger.getLogger(file.getClass().getName()).log(Level.SEVERE, "adresse : "+file.getAbsolutePath(), ex);
                     DialogueBloquant.error("dialog file input error",file.getAbsolutePath());
+                    throw new IllegalStateException("Impossible de lire le profil " + file.getAbsolutePath(), ex);
                 } finally {
                     if (readStream != null) {
                         try {
@@ -327,6 +344,7 @@ public class Adresse extends File {
             } catch (IOException ex) {
                 Logger.getLogger(Adresse.class.getName()).log(Level.SEVERE, null, ex);
                 DialogueBloquant.error("dialog file not saved");
+                throw new IllegalStateException("Impossible d'écrire le profil dans " + file.getAbsolutePath(), ex);
             } finally {
                 if (writtenStream != null) {
 //                if (fw != null) {

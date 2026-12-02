@@ -634,10 +634,8 @@ public final class IHM {
         if(fichier.exists()) {
             DialogueBloquant.CHOICE decision = DialogueBloquant.dialogueBloquant("dialog file already exists", DialogueBloquant.MESSAGE_TYPE.WARNING, DialogueBloquant.OPTION.YES_NO, ImageManager.getIcone("overwright icon"));
             if(decision!=DialogueBloquant.CHOICE.YES) return definirAdresseFichier(profil);
-            if(!fichier.delete()) {
-                DialogueBloquant.error("Erreur", "Impossible de remplacer ce fichier.");
-                return false;
-            }
+            // La sauvegarde utilise un fichier temporaire et un remplacement atomique.
+            // Ne supprime pas l'ancien profil avant que la nouvelle écriture ait réussi.
         }
         if(getProfil()==profil) {
             Configuration.setAdresseFichierCourant(fichier.getAbsolutePath());

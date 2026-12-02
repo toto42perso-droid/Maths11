@@ -90,4 +90,4 @@ Les outils sont exécutés à chaque construction du dépôt sur une machine vir
 | Clair | 172,9 Mo | 199,6 Mo | 41,7 Mo | 14,4 % d'un cœur | 1,2 % d'un cœur | 58 ms | 0 |
 | Sombre | 186,7 Mo | 213,9 Mo | 31,9 Mo | 14,8 % d'un cœur | 0,3 % d'un cœur | 72 ms | 0 |
 
-Ces chiffres ne disent rien de la batterie, d'une séance longue ni d'un ordinateur d'élève.
+D'une construction à l'autre, ces valeurs bougent : sur deux exécutions du même jour, le processeur moyen est allé de 14 % à 21 % d'un cœur et le délai maximal de l'interface de 58 ms à 82 ms. Elles ne disent rien de la batterie, d'une séance longue ni d'un ordinateur d'élève.

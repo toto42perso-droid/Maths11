@@ -19,18 +19,19 @@ MathEOS a été réalisé par **François Billioud**, avec la participation de *
 - Sauvegarde automatique du profil actif toutes les dix minutes et à la fermeture, avec copies horodatées sous `Documents/Autosave-Maths11`.
 - Lanceur Windows autonome avec runtime Java inclus ; le workflow de livraison cible Windows uniquement.
 - **Plusieurs cahiers par matière** : `Fichier > Mes cahiers...` (`Ctrl+Maj+O`) permet de créer, ouvrir, renommer et supprimer des cahiers. Chaque cahier a ses propres chapitres de cours, d'exercices, d'évaluations et de règles ; le travail en cours est enregistré avant de changer de cahier. Un profil qui n'a qu'un cahier garde l'ancien format de fichier.
-- **Thèmes clair et sombre** au style de Windows 11 (bibliothèque FlatLaf). Le thème « Automatique » suit le réglage clair/sombre de Windows ; il est choisi par défaut, y compris pour les profils qui portaient le thème d'origine de MathEOS. Les thèmes d'origine restent disponibles sous les noms « Classique ».
+- **Thèmes clair et sombre** au style de Windows 11 (bibliothèque FlatLaf), avec leur propre jeu d'icônes : chaque icône est dessinée une fois et rendue dans les deux palettes (`scripts/generate-modern-icons.py`, images dans `images/moderne`). Les thèmes d'origine restent disponibles sous les noms « Classique ».
+- **Thème « Automatique »**, choisi par défaut : il suit le réglage clair/sombre de Windows, au lancement comme pendant que Maths11 est ouvert. Le changement se fait sur place, en moins d'une seconde, sans rien demander : le texte en cours, le curseur et l'historique d'annulation restent en place. Choisir « Clair » ou « Sombre » dans les préférences fixe le thème ; le passage de l'un à l'autre se fait lui aussi sur place.
 - **Options > Affichage...** : choix du thème, taille des textes de l'interface (quatre tailles) et animations. Sans animation, le curseur de saisie et le cadre d'aide du bouton de création ne clignotent plus.
 - Les boutons des dialogues standard (Oui / Non / Annuler) suivent la langue du logiciel.
 - **Mode diagnostic** et script `scripts\measure-windows.ps1` pour relever mémoire, processeur, réactivité, erreurs et batterie ; la procédure est décrite dans `docs/MESURES.md`.
 
 ### Limites connues
 
-- Le thème automatique lit le réglage de Windows au lancement. Un changement fait pendant que Maths11 est ouvert est pris en compte au lancement suivant, ou en validant de nouveau `Options > Affichage...`.
-- Sous le thème sombre, la page des cahiers et les zones de travail (opérations, tableaux, figures) restent claires : les couleurs d'encre sont enregistrées dans les documents de l'élève.
-- Les icônes sont celles de MathEOS ; elles n'ont pas été redessinées.
+- Sous Windows, Maths11 est prévenu du changement de réglage par le registre (bibliothèque JNA) et ne fait rien tant que le réglage ne bouge pas. Si cet accès est indisponible, et sous macOS ou Linux (GNOME), le réglage est relu toutes les 4 secondes. Passer d'un thème moderne à un thème « Classique » (ou l'inverse) reconstruit toujours l'interface, après proposition d'enregistrer.
+- Dans les thèmes clair et sombre, la page des cahiers et les zones de travail (opérations, tableaux, figures) ont les mêmes couleurs claires : les couleurs d'encre sont enregistrées dans les documents de l'élève. Les commandes dessinées sur la page (flèches et croix des tableaux) restent donc en couleurs claires sous le thème sombre.
+- Les curseurs de texte, d'attente et de main sont ceux de MathEOS ; seuls la flèche, le clic droit et le redimensionnement ont été redessinés. Les deux images des boutons « modifier » et « remise à zéro » des opérations sont aussi celles d'origine.
 - Les éléments des menus déroulants ne sont pas agrandis par la taille « Grande » ou « Très grande », pour que les menus tiennent sur l'écran.
-- Les thèmes ont été contrôlés sur un écran virtuel pendant le développement, et le démarrage en clair et en sombre est vérifié à chaque construction sur une machine Windows (l'application reste ouverte, le look and feel moderne s'installe ; les couleurs dominantes de la capture d'écran et les erreurs non rattrapées sont relevées dans le journal). Aucune relecture visuelle n'a encore été faite sur un PC Windows 11 : la barre de titre et les écrans à forte mise à l'échelle restent à regarder.
+- Les thèmes et les icônes ont été contrôlés sur un écran virtuel pendant le développement ; le changement sur place y donne, au pixel près, la même fenêtre principale qu'un lancement direct dans le thème d'arrivée (page de texte, opération, tableau, géométrie, claviers et calculatrice ouverts). Sur une machine Windows, chaque construction vérifie le démarrage en clair et en sombre, puis modifie le réglage de Windows pendant que Maths11 tourne et vérifie qu'il change quatre fois de thème sans s'arrêter. Aucune relecture visuelle n'a encore été faite sur un PC Windows 11 : la barre de titre, les écrans à forte mise à l'échelle et le rendu des nouvelles icônes sur un vrai écran restent à regarder.
 - Les mesures de stabilité, de mémoire et de batterie sur de vrais PC portables restent à faire ; seuls les outils sont livrés.
 - L'import/export des profils depuis un écran dédié n'existe pas (les profils s'ouvrent et s'enregistrent au format `.mts`).
 
@@ -50,9 +51,9 @@ Les données utilisateur et les fichiers de sauvegarde restent hors du dossier p
 
 ## Tests et vérifications
 
-`mvn test` exécute les tests automatiques : conversion Markdown, présence de JAXB, fichiers de profil, cahiers multiples, thèmes et détection du réglage clair/sombre, taille des textes, mode diagnostic.
+`mvn test` exécute les tests automatiques : conversion Markdown, présence de JAXB, fichiers de profil, cahiers multiples, thèmes (mêmes clés et même contenu en clair et en sombre, présence de chaque icône), détection et suivi du réglage clair/sombre, couleurs qui suivent le thème, taille des textes, mode diagnostic.
 
-Le workflow Windows compile et teste sous Java 8, construit le runtime autonome Java 17, puis lance l'application portable sur le bureau de la machine de construction, une fois en thème clair et une fois en thème sombre, pendant 40 secondes. Il échoue si l'application s'arrête ou si le look and feel moderne ne s'installe pas, et publie les relevés et les captures d'écran dans l'artefact `Maths11-desktop-check`.
+Le workflow Windows compile et teste sous Java 8, construit le runtime autonome Java 17, puis lance l'application portable sur le bureau de la machine de construction, une fois en thème clair et une fois en thème sombre, pendant 40 secondes. Il échoue si l'application s'arrête ou si le look and feel moderne ne s'installe pas, et publie les relevés et les captures d'écran dans l'artefact `Maths11-desktop-check`. Il relance ensuite Maths11 avec le thème automatique, bascule quatre fois le réglage clair/sombre de Windows dans le registre et échoue si Maths11 n'écoute pas le registre, ne change pas de thème à chaque fois ou s'arrête ; le délai entre le changement du réglage et la fenêtre rhabillée est publié dans le journal (0,6 à 0,9 seconde sur la machine de construction).
 
 Ces contrôles ne remplacent pas un essai sur un vrai PC : les séances prolongées, la batterie et la relecture visuelle sous Windows 11 restent à faire (voir `docs/MESURES.md` et `TODO.md`).
 

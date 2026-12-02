@@ -4,13 +4,16 @@
 
 - [x] **Importer et enregistrer les profils avec les boîtes de dialogue natives de Windows** (Explorateur Windows : Ouvrir/Enregistrer sous), avec filtre `.mts` / `.bmc`.
 - [x] Permettre plusieurs cahiers indépendants par matière, avec gestion des chapitres (`Fichier > Mes cahiers...`).
-- [x] Proposer un thème clair et un thème sombre au style de Windows 11, avec un thème automatique qui suit le réglage de Windows (lu au lancement).
+- [x] Proposer un thème clair et un thème sombre au style de Windows 11, avec un thème automatique qui suit le réglage de Windows.
 - [x] Ajouter des préférences visuelles (`Options > Affichage...` : thème, taille des textes) et rendre les animations désactivables.
 - [x] Fournir les outils de mesure : mode diagnostic, `scripts/measure-windows.ps1`, procédure dans `docs/MESURES.md`.
 - [ ] **Mesurer la stabilité, la mémoire et l'impact batterie sur de vrais PC Windows** en suivant `docs/MESURES.md`. Les seuls chiffres disponibles viennent de la machine de construction (machine virtuelle, sans batterie, 40 secondes).
-- [ ] Relire les thèmes clair et sombre sur un PC Windows 11 : barre de titre, mise à l'échelle 125 % / 150 %, tous les outils (géométrie, fonctions, évaluations).
-- [ ] Redessiner les icônes héritées de MathEOS dans le style de Windows 11.
-- [ ] Suivre un changement clair/sombre de Windows pendant que Maths11 est ouvert (aujourd'hui : au lancement suivant).
+- [x] Suivre un changement clair/sombre de Windows pendant que Maths11 est ouvert : changement sur place, sans reconstruire l'interface ni proposer d'enregistrer (vérifié à chaque construction sur une machine Windows).
+- [x] Dessiner un jeu d'icônes pour les thèmes clair et sombre (`scripts/generate-modern-icons.py`) et retirer les tuiles claires placées derrière les icônes d'origine.
+- [x] Refondre les palettes des thèmes clair et sombre : boutons de barre sans cadre, menus, onglets, claviers, calculatrice, zones de travail.
+- [ ] Relire les thèmes clair et sombre et les nouvelles icônes sur un PC Windows 11 : barre de titre, mise à l'échelle 125 % / 150 %, tous les outils (géométrie, fonctions, évaluations).
+- [ ] Redessiner les curseurs de texte, d'attente et de main, et les deux images des boutons des opérations, restés ceux de MathEOS.
+- [ ] Onglet « Fonctions » : il n'a pas pu être ouvert pendant les contrôles sur écran virtuel (désactivé pour le profil d'essai) ; à regarder dans les deux thèmes.
 
 ## Corrigé dans cette passe
 

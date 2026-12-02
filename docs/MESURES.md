@@ -31,7 +31,7 @@ Options utiles :
 - `-DurationSeconds` : durée de la mesure (600 par défaut) ; `-IntervalSeconds` : écart entre deux relevés (5 par défaut).
 - `-ProfilePath C:\chemin\eleve.mts` : ouvre directement un profil.
 - `-OutputFolder` : dossier des relevés.
-- `-JavaOptions '-Dmaths11.theme.systeme=sombre'` : force le thème automatique en sombre (ou `clair`) pour comparer les deux.
+- `-JavaOptions '-Dmaths11.theme.systeme=sombre'` : force le thème automatique en sombre (ou `clair`) pour comparer les deux. Avec cette option, Maths11 ne surveille plus le réglage de Windows.
 - `-ProcessId 1234` : mesure un Maths11 déjà lancé (sans les fichiers du mode diagnostic s'il n'a pas été demandé au lancement).
 - `-ScreenshotPath` : enregistre une capture d'écran à la fin.
 

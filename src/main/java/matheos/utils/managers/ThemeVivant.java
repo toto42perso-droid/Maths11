@@ -13,7 +13,9 @@ import java.awt.Container;
 import java.awt.Window;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.logging.Level;
@@ -22,6 +24,7 @@ import javax.swing.AbstractButton;
 import javax.swing.JMenu;
 import javax.swing.SwingUtilities;
 import javax.swing.plaf.UIResource;
+import javax.swing.text.JTextComponent;
 
 /**
  * Applique un nouveau thème aux fenêtres ouvertes : les composants restent en place avec leur
@@ -63,6 +66,10 @@ public final class ThemeVivant {
                 if(c != null && SwingUtilities.getWindowAncestor(c) == null && !(c instanceof Window)) {racines.add(c);}
             }
         }
+        // Un champ de texte qui utilise le curseur de saisie du look and feel en reçoit un neuf, placé au début :
+        // la position et la sélection sont relevées avant, et remises après.
+        Map<JTextComponent, int[]> curseurs = new IdentityHashMap<>();
+        for(Component racine : racines) {releverCurseurs(racine, curseurs);}
         // Une fenêtre qui refuse le nouvel habillage ne doit pas empêcher les autres de le recevoir.
         for(Component racine : racines) {
             try {
@@ -71,6 +78,7 @@ public final class ThemeVivant {
                 Logger.getLogger(ThemeVivant.class.getName()).log(Level.WARNING, "Habillage non appliqué à " + racine.getClass().getName(), ex);
             }
         }
+        for(Map.Entry<JTextComponent, int[]> entree : curseurs.entrySet()) {remettreCurseur(entree.getKey(), entree.getValue());}
         int icones = ImageManager.rafraichirIcones();
         for(Component racine : racines) {
             try {
@@ -81,6 +89,31 @@ public final class ThemeVivant {
             racine.repaint();
         }
         return icones;
+    }
+
+    private static void releverCurseurs(Component c, Map<JTextComponent, int[]> curseurs) {
+        if(c instanceof JTextComponent) {
+            JTextComponent texte = (JTextComponent) c;
+            if(texte.getCaret() != null) {curseurs.put(texte, new int[] {texte.getCaret().getMark(), texte.getCaret().getDot()});}
+        }
+        Component[] enfants = null;
+        if(c instanceof JMenu) {enfants = ((JMenu) c).getMenuComponents();}
+        else if(c instanceof Container) {enfants = ((Container) c).getComponents();}
+        if(enfants != null) {
+            for(Component enfant : enfants) {releverCurseurs(enfant, curseurs);}
+        }
+    }
+
+    private static void remettreCurseur(JTextComponent texte, int[] position) {
+        if(texte.getCaret() == null) {return;}
+        if(texte.getCaret().getMark() == position[0] && texte.getCaret().getDot() == position[1]) {return;}
+        int longueur = texte.getDocument().getLength();
+        try {
+            texte.getCaret().setDot(Math.min(position[0], longueur));
+            if(position[1] != position[0]) {texte.getCaret().moveDot(Math.min(position[1], longueur));}
+        } catch(RuntimeException ex) {
+            // position refusée par le composant : le curseur reste où le look and feel l'a placé
+        }
     }
 
     private static void parcourir(Component c) {

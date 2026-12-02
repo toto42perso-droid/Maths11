@@ -3,6 +3,7 @@ matheos file::fichier de profil Maths11 (*.mts, *.bmc)
 matheos export file::fichier d'export Maths11 (*.mef)
 profile open file::Ouvrir un profil Maths11
 profile save file::Enregistrer un profil Maths11
+profile file filter::Profils Maths11 et MathEOS (*.mts;*.bmc)|*.mts;*.bmc
 docx file::Microsoft Word file (*.docx)
 pdf file::Fichier PDF (*.pdf)
 image file::Fichier image (.bmp, .jpg, .png, .gif)

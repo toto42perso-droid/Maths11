@@ -14,7 +14,7 @@
 - [x] Inclure l'API et l'implémentation JAXB requises par Java 17 (MathEOS utilise `javax.xml.bind`).
 - [x] Ajouter un test qui échoue si JAXB ou son fournisseur ne peut pas s'initialiser.
 - [x] Une sélection de fichier de profil invalide affiche désormais une erreur au lieu d'échouer silencieusement.
-- [x] Sur Windows, l'ouverture et l'enregistrement des profils utilisent les dialogues natifs du système ; le repli Swing reste disponible sur les autres plateformes de développement.
+- [x] Sur Windows, l'ouverture et l'enregistrement des profils utilisent les dialogues standard de l'Explorateur Windows via les boîtes de dialogue Windows Forms ; le repli Swing reste disponible sur les autres plateformes de développement.
 - [x] Les fenêtres transmettent plusieurs tailles d'icône à Windows ; les tailles réduites utilisent un dessin Maths11 simplifié.
 - [x] Annuler l'enregistrement pendant la création d'un profil interrompt proprement le flux et revient au choix de départ.
 - [x] L'artefact téléchargeable GitHub contient directement le dossier portable. Pas de ZIP portable imbriqué dans l'archive d'artefact.

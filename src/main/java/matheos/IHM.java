@@ -36,7 +36,6 @@ package matheos;
 
 import java.awt.Component;
 import java.awt.Desktop;
-import java.awt.FileDialog;
 import java.awt.IllegalComponentStateException;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
@@ -92,6 +91,7 @@ import matheos.utils.dialogue.DialogueEvent;
 import matheos.utils.dialogue.DialogueListener;
 import matheos.utils.fichiers.Adresse;
 import matheos.utils.fichiers.FichierOnline;
+import matheos.utils.fichiers.WindowsProfileDialog;
 import matheos.utils.managers.ImageManager;
 import matheos.utils.managers.PermissionManager;
 import matheos.utils.managers.Traducteur;
@@ -624,21 +624,16 @@ public final class IHM {
     private static File choisirFichierProfil(boolean sauvegarde, File fichierParDefaut) {
         String titre = Traducteur.traduire(sauvegarde ? "profile save file" : "profile open file");
         if(System.getProperty("os.name", "").toLowerCase(java.util.Locale.ROOT).startsWith("windows")) {
-            FileDialog dialogue = new FileDialog(getMainWindow(), titre, sauvegarde ? FileDialog.SAVE : FileDialog.LOAD);
             File dossier = fichierParDefaut == null
                     ? new File(Configuration.getDossierCourant())
                     : fichierParDefaut.getAbsoluteFile().getParentFile();
-            if(dossier != null) {dialogue.setDirectory(dossier.getAbsolutePath());}
-            if(fichierParDefaut != null) {dialogue.setFile(fichierParDefaut.getName());}
-            dialogue.setFilenameFilter((dir, nom) -> {
-                File candidat = dir == null ? new File(nom) : new File(dir, nom);
-                return candidat.isDirectory() || Adresse.isMathEOSFileName(nom);
-            });
-            dialogue.setVisible(true);
-            String nom = dialogue.getFile();
-            if(nom == null) {return null;}
-            String repertoire = dialogue.getDirectory();
-            return repertoire == null ? new File(nom) : new File(repertoire, nom);
+            try {
+                return WindowsProfileDialog.show(sauvegarde, dossier,
+                        fichierParDefaut == null ? "" : fichierParDefaut.getName(), titre);
+            } catch(IllegalStateException ex) {
+                DialogueBloquant.error(Traducteur.traduire("error"), ex.getMessage());
+                return null;
+            }
         }
 
         JFileChooser fc = new JFileChooser(Configuration.getDossierCourant());
@@ -673,7 +668,7 @@ public final class IHM {
     }
 
     /**
-     * Ouvre un JFileChooser pour demandaer de choisir un profil, puis tente de l'ouvrir
+     * Ouvre le dialogue standard de sélection d'un profil, puis tente de l'ouvrir
      * @return true si le profil a été ouvert correctement, false sinon
      */
     static boolean ouvrirProfil() {

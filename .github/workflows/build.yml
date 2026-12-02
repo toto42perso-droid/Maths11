@@ -16,6 +16,25 @@ jobs:
           distribution: temurin
           java-version: '8'
           cache: maven
+      - name: Validate the Windows native profile dialog script
+        shell: pwsh
+        run: |
+          $script = Join-Path $PWD 'scripts/profile-file-dialog.ps1'
+          $tokens = $null
+          $errors = $null
+          [void][System.Management.Automation.Language.Parser]::ParseFile($script, [ref]$tokens, [ref]$errors)
+          if ($errors.Count -gt 0) {
+            $errors | ForEach-Object { Write-Error $_.Message }
+            throw 'The Windows profile dialog script has syntax errors.'
+          }
+      - name: Verify the built-in Windows Forms dialog runtime
+        shell: pwsh
+        run: |
+          $windowsPowerShell = Join-Path $env:WINDIR 'System32/WindowsPowerShell/v1.0/powershell.exe'
+          if (-not (Test-Path $windowsPowerShell)) { throw 'Windows PowerShell is required for the Explorer-style profile dialog.' }
+          $probe = 'Add-Type -AssemblyName System.Windows.Forms; $dialog = New-Object System.Windows.Forms.OpenFileDialog; [void]$dialog.AutoUpgradeEnabled; $dialog.Dispose()'
+          & $windowsPowerShell -NoLogo -NoProfile -STA -WindowStyle Hidden -Command $probe
+          if ($LASTEXITCODE -ne 0) { throw 'Windows Forms file dialogs are not available.' }
       - name: Build and test Maths11 with the verified Java 8 toolchain
         run: mvn -B clean package
       - uses: actions/setup-java@v6
@@ -60,6 +79,8 @@ jobs:
           }
           Copy-Item -Path @('README.md', 'LICENSE.TXT', 'LICENSE_FR.TXT', 'TODO.md') -Destination $stage
           Copy-Item 'scripts/run-windows.bat' -Destination $stage
+          New-Item -ItemType Directory -Force -Path (Join-Path $stage 'scripts') | Out-Null
+          Copy-Item 'scripts/profile-file-dialog.ps1' -Destination (Join-Path $stage 'scripts/profile-file-dialog.ps1')
           $jlink = Join-Path $env:JAVA_HOME 'bin/jlink.exe'
           & $jlink --add-modules ALL-MODULE-PATH --strip-debug --no-man-pages --no-header-files --compress=2 --output (Join-Path $stage 'runtime')
           if ($LASTEXITCODE -ne 0) { throw "jlink failed with exit code $LASTEXITCODE" }

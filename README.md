@@ -11,7 +11,7 @@ MathEOS a été réalisé par **François Billioud**, avec la participation de *
 ## Fonctions Maths11 ajoutées dans cette branche
 
 - Nom de fenêtre, nom du paquet et icône Maths11 ; les profils MathEOS existants restent lisibles.
-- Ouverture et enregistrement des profils `.mts` / `.bmc` avec les dialogues natifs Windows. L'icône transmet plusieurs résolutions, avec un monogramme simplifié pour les petites tailles.
+- Ouverture et enregistrement des profils `.mts` / `.bmc` avec les dialogues standard de l'Explorateur Windows (Windows Forms). L'icône transmet plusieurs résolutions, avec un monogramme simplifié pour les petites tailles.
 - Les espaces de travail « cours » et « outils » sont affichés l'un après l'autre en plein espace, plutôt qu'en deux colonnes simultanées. `Ctrl+Maj+Tab` bascule entre les deux espaces.
 - Un onglet **Règles personnelles** indépendant est ajouté. Son sommaire permet d'ajouter, renommer, déplacer et supprimer ses chapitres ; les profils existants continuent d'être ouverts et enregistrés en `.mts`.
 - Recherche dans la page active (`Ctrl+F` ou bouton **Rechercher**), avec sélection et défilement jusqu'au prochain résultat ; la recherche revient au début après la fin de page.
@@ -31,7 +31,7 @@ Les thèmes et dessins de l'interface hérités de MathEOS ne sont pas encore en
 mvn -B clean package
 ```
 
-Les versions portables publiées par ce dépôt ciblent **Windows uniquement**. Le workflow GitHub Actions publie l'artefact `Maths11-portable-Windows` dans **Actions → Artifacts**. Il contient `Maths11.jar`, les dossiers `Langues`, `Themes`, `images`, les licences et son runtime Java 17 autonome. Extraire une seule fois l'artefact puis lancer `run-windows.bat` ; aucune installation préalable de Java n'est requise. Le fichier `.bat` conserve la fenêtre ouverte pour afficher les erreurs. Les ZIP d'artefact contiennent directement les fichiers de Maths11, sans ZIP Maths11 imbriqué.
+Les versions portables publiées par ce dépôt ciblent **Windows uniquement**. Le workflow GitHub Actions publie l'artefact `Maths11-portable-Windows` dans **Actions → Artifacts**. Il contient `Maths11.jar`, les dossiers `Langues`, `Themes`, `images`, le script de dialogue Windows, les licences et son runtime Java 17 autonome. Extraire une seule fois l'artefact puis lancer `run-windows.bat` ; aucune installation préalable de Java n'est requise. Les dialogues de profils utilisent Windows PowerShell et Windows Forms, intégrés aux versions Windows prises en charge. Le fichier `.bat` conserve la fenêtre ouverte pour afficher les erreurs. Les ZIP d'artefact contiennent directement les fichiers de Maths11, sans ZIP Maths11 imbriqué.
 
 Les données utilisateur et les fichiers de sauvegarde restent hors du dossier portable.
 

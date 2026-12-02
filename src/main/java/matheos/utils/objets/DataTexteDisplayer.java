@@ -104,7 +104,7 @@ public class DataTexteDisplayer extends JDialog {
         container.getVerticalScrollBar().setUnitIncrement(100);
 
         //Fenetre d'affichage
-        setIconImage(ImageManager.getIcone("applicationIcon").getImage());
+        setIconImages(ImageManager.getApplicationIconImages());
         Dimension d = Toolkit.getDefaultToolkit().getScreenSize();
         setBounds(d.width/2, 20, d.width/2, d.height-40);
         setContentPane(container);

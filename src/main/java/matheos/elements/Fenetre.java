@@ -61,7 +61,7 @@ public class Fenetre extends JFrame {
     public Fenetre() {
         super("Maths11");
         prepareWindow();
-        setIconImage(ImageManager.getIcone("applicationIcon").getImage());
+        setIconImages(ImageManager.getApplicationIconImages());
 
         getContentPane().removeAll();
         getContentPane().setLayout(new BorderLayout());

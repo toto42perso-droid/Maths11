@@ -76,7 +76,7 @@ public class Apercu extends JDialog {
         super(IHM.getMainWindow(), "Aperçu avant impression");
         this.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
         this.setModal(true);
-        this.setIconImage(ImageManager.getIcone("applicationIcon").getImage());
+        this.setIconImages(ImageManager.getApplicationIconImages());
         this.pages = pages;
         numero = new JTextField(MessageFormat.format(libellé, pageCourante + 1, pages.getNumberOfPages()));
         panneau = new Panneau();

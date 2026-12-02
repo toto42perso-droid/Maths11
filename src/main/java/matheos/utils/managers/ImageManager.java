@@ -44,7 +44,10 @@ import static java.awt.image.ImageObserver.ALLBITS;
 import matheos.IHM;
 import matheos.utils.objets.Icone;
 import java.io.File;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
+import javax.swing.ImageIcon;
 import matheos.Configuration;
 import matheos.utils.librairies.ImageTools;
 
@@ -56,6 +59,21 @@ public abstract class ImageManager {
 
     private static final HashMap<String, Icone> iconesMap = new HashMap<>();//relie la source à l'image correspondante
     private static final HashMap<String, String> sourceMap = new HashMap<>();//relie la balise à la source
+
+    /** Images multi-résolution : le dessin simplifié reste lisible dans la barre des tâches. */
+    public static List<Image> getApplicationIconImages() {
+        ArrayList<Image> images = new ArrayList<>();
+        int[] sizes = {16, 24, 32, 48, 64, 128, 256};
+        for(int size : sizes) {
+            String path = "images/icons/maths11-"+size+".png";
+            String absolutePath = Configuration.getAdresseAbsolueFichier(path);
+            ImageIcon icon = new ImageIcon(absolutePath);
+            if(icon.getIconWidth() > 0 && icon.getIconHeight() > 0) {images.add(icon.getImage());}
+        }
+        Icone detailed = getIcone("applicationIcon");
+        if(detailed != null) {images.add(detailed.getImage());}
+        return images;
+    }
 
     /**
      * Retourne une icone dont la source est précisée dans le fichier de thème à la balise spécifiée.

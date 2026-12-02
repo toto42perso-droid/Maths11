@@ -87,7 +87,7 @@ public class DialogueAbout extends JDialog {
     public DialogueAbout() {
         super(IHM.getMainWindow(), Traducteur.traduire("about title"), true);
         this.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
-        this.setIconImage(imageMathEOS);
+        this.setIconImages(ImageManager.getApplicationIconImages());
 
         JPanel contentPane = new JPanel();
         contentPane.setLayout(new BoxLayout(contentPane, BoxLayout.Y_AXIS));

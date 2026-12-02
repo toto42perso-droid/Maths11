@@ -36,6 +36,7 @@ package matheos;
 
 import java.awt.Component;
 import java.awt.Desktop;
+import java.awt.FileDialog;
 import java.awt.IllegalComponentStateException;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
@@ -620,20 +621,46 @@ public final class IHM {
         });
     }
 
-    private static boolean definirAdresseFichier(DataProfil profil) {
-        JFileChooser fc = new JFileChooser(Configuration.getDossierCourant());
-        fc.setDialogType(JFileChooser.SAVE_DIALOG);
-        fc.setFileFilter(new Adresse.MathEOSFileFilter());
-        String adresseParDefaut = profil.getNom()+ "_" + profil.getPrenom()+ "_" + profil.getClasse()+ "." + Adresse.EXTENSION_MathEOS;
-        fc.setSelectedFile(new File(adresseParDefaut));
-        int choix = fc.showSaveDialog(getMainWindow());
-        if(choix != JFileChooser.APPROVE_OPTION) return false;
+    private static File choisirFichierProfil(boolean sauvegarde, File fichierParDefaut) {
+        String titre = Traducteur.traduire(sauvegarde ? "profile save file" : "profile open file");
+        if(System.getProperty("os.name", "").toLowerCase(java.util.Locale.ROOT).startsWith("windows")) {
+            FileDialog dialogue = new FileDialog(getMainWindow(), titre, sauvegarde ? FileDialog.SAVE : FileDialog.LOAD);
+            File dossier = fichierParDefaut == null
+                    ? new File(Configuration.getDossierCourant())
+                    : fichierParDefaut.getAbsoluteFile().getParentFile();
+            if(dossier != null) {dialogue.setDirectory(dossier.getAbsolutePath());}
+            if(fichierParDefaut != null) {dialogue.setFile(fichierParDefaut.getName());}
+            dialogue.setFilenameFilter((dir, nom) -> {
+                File candidat = dir == null ? new File(nom) : new File(dir, nom);
+                return candidat.isDirectory() || Adresse.isMathEOSFileName(nom);
+            });
+            dialogue.setVisible(true);
+            String nom = dialogue.getFile();
+            if(nom == null) {return null;}
+            String repertoire = dialogue.getDirectory();
+            return repertoire == null ? new File(nom) : new File(repertoire, nom);
+        }
 
-        File fichier = fc.getSelectedFile();
-        if(!Adresse.isMathEOSFileName(fichier.getName())) {fichier = new File(fichier.getAbsolutePath()+"."+Adresse.EXTENSION_MathEOS);}
-        if(fichier.exists()) {
+        JFileChooser fc = new JFileChooser(Configuration.getDossierCourant());
+        fc.setDialogTitle(titre);
+        fc.setDialogType(sauvegarde ? JFileChooser.SAVE_DIALOG : JFileChooser.OPEN_DIALOG);
+        fc.setFileFilter(new Adresse.MathEOSFileFilter());
+        if(fichierParDefaut != null) {fc.setSelectedFile(fichierParDefaut);}
+        int choix = sauvegarde ? fc.showSaveDialog(getMainWindow()) : fc.showOpenDialog(getMainWindow());
+        return choix == JFileChooser.APPROVE_OPTION ? fc.getSelectedFile() : null;
+    }
+
+    private static boolean definirAdresseFichier(DataProfil profil) {
+        String adresseParDefaut = profil.getNom()+ "_" + profil.getPrenom()+ "_" + profil.getClasse()+ "." + Adresse.EXTENSION_MathEOS;
+        File fichier = choisirFichierProfil(true, new File(Configuration.getDossierCourant(), adresseParDefaut));
+        if(fichier == null) {return false;}
+        boolean extensionAjoutee = !Adresse.isMathEOSFileName(fichier.getName());
+        if(extensionAjoutee) {fichier = new File(fichier.getAbsolutePath()+"."+Adresse.EXTENSION_MathEOS);}
+        boolean dialogueWindowsNatif = System.getProperty("os.name", "").toLowerCase(java.util.Locale.ROOT).startsWith("windows");
+        // Le dialogue natif confirme lui-même l'écrasement, sauf si Maths11 doit ajouter l'extension après coup.
+        if(fichier.exists() && (!dialogueWindowsNatif || extensionAjoutee)) {
             DialogueBloquant.CHOICE decision = DialogueBloquant.dialogueBloquant("dialog file already exists", DialogueBloquant.MESSAGE_TYPE.WARNING, DialogueBloquant.OPTION.YES_NO, ImageManager.getIcone("overwright icon"));
-            if(decision!=DialogueBloquant.CHOICE.YES) return definirAdresseFichier(profil);
+            if(decision!=DialogueBloquant.CHOICE.YES) {return definirAdresseFichier(profil);}
             // La sauvegarde utilise un fichier temporaire et un remplacement atomique.
             // Ne supprime pas l'ancien profil avant que la nouvelle écriture ait réussi.
         }
@@ -650,12 +677,9 @@ public final class IHM {
      * @return true si le profil a été ouvert correctement, false sinon
      */
     static boolean ouvrirProfil() {
-        JFileChooser fc = new JFileChooser(Configuration.getDossierCourant());
-        fc.setDialogType(JFileChooser.OPEN_DIALOG);
-        fc.setFileFilter(new Adresse.MathEOSFileFilter());
-        int choix = fc.showOpenDialog(null);
-        if(choix!=JFileChooser.APPROVE_OPTION) return false;
-        String adresse = fc.getSelectedFile().getAbsolutePath();
+        File fichier = choisirFichierProfil(false, null);
+        if(fichier == null) {return false;}
+        String adresse = fichier.getAbsolutePath();
         try {
             Object contenu = new Adresse(adresse).chargement();
             if(!(contenu instanceof DataProfil)) {

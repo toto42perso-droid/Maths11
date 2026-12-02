@@ -1,6 +1,8 @@
 folder::fr/
 matheos file::Maths11 file (*.mts, *.bmc)
 matheos export file::Maths11 export file (*.mef)
+profile open file::Open a Maths11 profile
+profile save file::Save a Maths11 profile
 docx file::Microsoft Word file (*.docx)
 pdf file::PDF file (*.pdf)
 image file::Image file(.bmp, .jpg, .png, .gif)

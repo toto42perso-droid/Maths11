@@ -213,14 +213,13 @@ public class JsonMathEOSWriter {
                 references.add(code);return;
             }//si l'objet a été visité 2 fois il s'agit d'une référence
 
-            if(o instanceof List) {
-                List L = (List)o;
-                for(Object obj : L) {checkReferences(obj);}
+            if(o instanceof Collection) {
+                for(Object obj : (Collection)o) {checkReferences(obj);}
+                return;
             } else if(o instanceof Map) {
-                Map m = (Map) o;
-                for(Object obj : m.values()) {
-                    checkReferences(obj);
-                }
+                for(Object obj : ((Map)o).keySet()) {checkReferences(obj);}
+                for(Object obj : ((Map)o).values()) {checkReferences(obj);}
+                return;
             }
             final Map<String, Field> map = getDeepDeclaredFields(c, null);
             for(final Field f : map.values()) {

@@ -16,7 +16,7 @@ MathEOS a été réalisé par **François Billioud**, avec la participation de *
 - Recherche dans la page active (`Ctrl+F` ou bouton **Rechercher**), avec sélection et défilement jusqu'au prochain résultat ; la recherche revient au début après la fin de page.
 - Import et export de la page active en Markdown (`.md`). Les titres, paragraphes, emphases, listes simples, liens, citations et blocs de code courants sont pris en charge. Les objets mathématiques/illustrations propres à MathEOS ne sont pas représentés dans le Markdown.
 - Sauvegarde automatique du profil actif toutes les dix minutes et à la fermeture, avec copies horodatées sous `Documents/Autosave-Maths11`.
-- Scripts de lancement et de fabrication d'une archive portable, et construction/test automatisés via GitHub Actions.
+- Lanceur Windows autonome avec runtime Java inclus ; le workflow de livraison cible Windows uniquement.
 
 Les thèmes et dessins de l'interface hérités de MathEOS ne sont pas encore entièrement adaptés aux codes visuels de Windows 11. La gestion de plusieurs cahiers distincts par matière (au-delà du cahier de règles autonome), l'import/export des profils depuis un écran dédié (les profils peuvent toutefois déjà être ouverts et enregistrés au format `.mts`), le suivi automatisé de la consommation RAM/batterie ainsi qu'un thème système clair/sombre et des animations désactivables restent des chantiers à réaliser. Ces fonctions ne sont pas présentées comme terminées.
 
@@ -24,25 +24,19 @@ Les thèmes et dessins de l'interface hérités de MathEOS ne sont pas encore en
 
 **Prérequis de développement :** JDK 8 et Maven 3. Le JDK est nécessaire pour compiler ; seul Java est requis pour lancer l'application portable.
 
-Linux/macOS :
+**Compilation locale :**
 
 ```sh
-./scripts/package-portable.sh
-```
-
-Windows (PowerShell) :
-
-```powershell
 mvn -B clean package
 ```
 
-L'archive générée par le script est `target/Maths11-1.4.4.1-portable.zip`. Extraire directement son contenu puis lancer `run-linux.sh` ou `run-macos.command`. Une fois le JAR construit, il peut aussi être lancé avec `java -jar Maths11.jar` si Java est installé. Le workflow GitHub publie deux dossiers prêts à extraire dans **Actions → Artifacts** : `Maths11-portable-Windows` contient son propre runtime Java et se lance avec `run-windows.bat` ; `Maths11-portable-Linux` utilise le Java installé sur la machine. Chaque artefact est un seul téléchargement ZIP contenant directement les fichiers du dossier, sans ZIP Maths11 imbriqué.
+Les versions portables publiées par ce dépôt ciblent **Windows uniquement**. Le workflow GitHub Actions publie l'artefact `Maths11-portable-Windows` dans **Actions → Artifacts**. Il contient `Maths11.jar`, les dossiers `Langues`, `Themes`, `images`, les licences et son runtime Java 17 autonome. Extraire une seule fois l'artefact puis lancer `run-windows.bat` ; aucune installation préalable de Java n'est requise. Le fichier `.bat` conserve la fenêtre ouverte pour afficher les erreurs. Les ZIP d'artefact contiennent directement les fichiers de Maths11, sans ZIP Maths11 imbriqué.
 
-L'archive contient `Maths11.jar`, les dossiers `Langues`, `Themes`, `images` et les licences. Les données utilisateur et les fichiers de sauvegarde restent hors de ce dossier portable.
+Les données utilisateur et les fichiers de sauvegarde restent hors du dossier portable.
 
 ## Tests et vérifications
 
-`mvn test` exécute les tests de conversion Markdown. Le workflow GitHub Actions construit l'archive portable et publie le ZIP comme artefact de build. Les tests de stabilité prolongés, de consommation mémoire/batterie et de fermeture réelle doivent encore être effectués sur des postes Windows, macOS et Linux ; le dépôt ne prétend pas remplacer ces tests matériels.
+`mvn test` exécute les tests de conversion Markdown et de présence de JAXB. Le workflow Windows compile sous Java 8, construit le runtime autonome Java 17 et publie l'artefact Windows. Les tests interactifs de l'interface et les tests prolongés de stabilité, mémoire/batterie et fermeture doivent encore être effectués sur un vrai PC Windows ; le dépôt ne prétend pas remplacer ces vérifications matérielles.
 
 ## Licence
 

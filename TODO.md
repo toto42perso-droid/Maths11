@@ -10,6 +10,9 @@
 
 ## Corrigé dans cette passe
 
+- [x] Ne publier que des versions portables Windows.
+- [x] Inclure l'API et l'implémentation JAXB requises par Java 17 (MathEOS utilise `javax.xml.bind`).
+- [x] Ajouter un test qui échoue si JAXB ou son fournisseur ne peut pas s'initialiser.
 - [x] Une sélection de fichier de profil invalide affiche désormais une erreur au lieu d'échouer silencieusement.
 - [x] Annuler l'enregistrement pendant la création d'un profil interrompt proprement le flux et revient au choix de départ.
 - [x] L'artefact téléchargeable GitHub contient directement le dossier portable. Pas de ZIP portable imbriqué dans l'archive d'artefact.

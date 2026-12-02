@@ -26,8 +26,14 @@ jobs:
         shell: pwsh
         run: |
           $classpath = 'target/Maths11-1.4.4.1-with-dep.jar;target/test-classes'
-          & (Join-Path $env:JAVA_HOME 'bin/java.exe') -Djava.awt.headless=true -cp $classpath matheos.utils.texte.JaxbRuntimeSmokeMain
-          if ($LASTEXITCODE -ne 0) { throw "JAXB smoke test failed with exit code $LASTEXITCODE" }
+          $output = & (Join-Path $env:JAVA_HOME 'bin/java.exe') -Djava.awt.headless=true -cp $classpath matheos.utils.texte.JaxbRuntimeSmokeMain 2>&1
+          $exitCode = $LASTEXITCODE
+          $output | ForEach-Object { Write-Output $_ }
+          if ($exitCode -ne 0) {
+            $details = ($output -join ' | ') -replace '%', '%25' -replace "`r", '%0D' -replace "`n", '%0A' -replace ':', '%3A' -replace ',', '%2C'
+            Write-Output "::error::Java 17 JAXB smoke failed: $details"
+            throw "JAXB smoke test failed with exit code $exitCode"
+          }
       - name: Assemble self-contained Windows folder
         shell: pwsh
         run: |

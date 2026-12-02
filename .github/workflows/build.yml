@@ -34,10 +34,14 @@ jobs:
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '8'
           cache: maven
-      - name: Build and test Maths11
+      - name: Build and test Maths11 with the verified Java 8 toolchain
         run: mvn -B clean package
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
       - name: Assemble self-contained Windows folder
         shell: pwsh
         run: |

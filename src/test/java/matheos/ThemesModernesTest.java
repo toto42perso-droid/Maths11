@@ -32,25 +32,92 @@ public class ThemesModernesTest {
         assertEquals("flatlaf-dark", lire("sombre").get("laf"));
     }
 
+    /** Couleurs propres au style plat des thèmes modernes : le thème de base, en relief, n'en a pas besoin. */
+    private static final List<String> COULEURS_DU_STYLE_PLAT = Arrays.asList(
+            "color button hover", "color button pressed", "color button selected", "color button selected border");
+
     @Test
     public void lesCouleursSurchargeesExistentDansLeThemeDeBase() throws IOException {
         Map<String, String> base = lire("default");
         for(String theme : new String[] {"clair", "sombre"}) {
-            for(Map.Entry<String, String> entree : lire(theme).entrySet()) {
+            Map<String, String> valeurs = lire(theme);
+            for(Map.Entry<String, String> entree : valeurs.entrySet()) {
                 String cle = entree.getKey();
-                if(!cle.startsWith("color ") || cle.equals("color button tile")) {continue;}
-                assertTrue(theme + " : clé inconnue du thème de base : " + cle, base.containsKey(cle));
+                if(!cle.startsWith("color ")) {continue;}
+                assertTrue(theme + " : clé inconnue du thème de base : " + cle, base.containsKey(cle) || COULEURS_DU_STYLE_PLAT.contains(cle));
                 assertTrue(theme + " : couleur mal formée pour " + cle, entree.getValue().matches("0x[0-9a-fA-F]{8}"));
             }
+            assertEquals(theme, "flat", valeurs.get("button style"));
+            for(String cle : COULEURS_DU_STYLE_PLAT) {assertTrue(theme + " : " + cle, valeurs.containsKey(cle));}
+            assertTrue(theme + " : les tuiles claires derrière les icônes ont été remplacées par de vraies icônes",
+                    !valeurs.containsKey("color button tile") && !valeurs.containsKey("color button background"));
         }
     }
 
     @Test
-    public void seulLeThemeSombreDemandeUnContenuClair() throws IOException {
+    public void leContenuDesCahiersResteClairDansLesDeuxThemes() throws IOException {
         assertEquals("light", lire("sombre").get("content palette"));
-        assertTrue(lire("sombre").containsKey("color button tile"));
-        assertTrue(!lire("clair").containsKey("content palette"));
+        assertEquals("light", lire("clair").get("content palette"));
         assertTrue(!lire("default").containsKey("content palette"));
+    }
+
+    /** Lit les clés d'une sous-section « -- nom -- » d'un fichier de thème. */
+    private static Map<String, String> lireSection(String theme, String section) throws IOException {
+        Map<String, String> valeurs = new LinkedHashMap<>();
+        boolean dedans = false;
+        for(String ligne : Files.readAllLines(Paths.get("Themes", theme + ".th"), StandardCharsets.UTF_8)) {
+            if(ligne.startsWith("-- ") || ligne.startsWith("==")) {dedans = ligne.trim().equals("-- " + section + " --"); continue;}
+            String[] morceaux = ligne.split("::");
+            if(dedans && morceaux.length == 2) {valeurs.put(morceaux[0].trim(), morceaux[1].trim());}
+        }
+        return valeurs;
+    }
+
+    /**
+     * Le passage du clair au sombre se fait sans reconstruire l'interface : il ne doit donc changer
+     * que l'habillage. Les deux fichiers ont les mêmes clés, le même contenu et aucune police propre.
+     */
+    @Test
+    public void clairEtSombreNeDifferentQueParLHabillage() throws IOException {
+        Map<String, String> clair = lire("clair"), sombre = lire("sombre");
+        assertEquals("mêmes clés dans les deux thèmes", clair.keySet(), sombre.keySet());
+
+        Map<String, String> contenu = lireSection("clair", "contenu");
+        assertTrue("la section du contenu existe", !contenu.isEmpty());
+        assertEquals("le contenu des cahiers est identique", contenu, lireSection("sombre", "contenu"));
+
+        Map<String, String> interfaceClaire = lireSection("clair", "interface"), lafClair = lireSection("clair", "laf");
+        for(Map.Entry<String, String> entree : clair.entrySet()) {
+            String cle = entree.getKey(), autre = sombre.get(cle);
+            assertTrue("pas de police propre à un thème moderne : " + cle, !cle.startsWith("font "));
+            if(entree.getValue().equals(autre)) {continue;}
+            boolean icone = entree.getValue().startsWith("images/moderne/clair/")
+                    && autre.equals(entree.getValue().replace("images/moderne/clair/", "images/moderne/sombre/"));
+            assertTrue("différence inattendue entre clair et sombre : " + cle,
+                    icone || cle.equals("laf") || interfaceClaire.containsKey(cle) || lafClair.containsKey(cle));
+        }
+    }
+
+    @Test
+    public void chaqueIconeDesThemesModernesExiste() throws IOException {
+        Map<String, String> base = lire("default");
+        for(String theme : new String[] {"clair", "sombre"}) {
+            int icones = 0;
+            for(Map.Entry<String, String> entree : lire(theme).entrySet()) {
+                String chemin = entree.getValue();
+                if(!chemin.startsWith("images/")) {continue;}
+                icones++;
+                assertTrue(theme + " : image absente pour « " + entree.getKey() + " » : " + chemin, Files.isRegularFile(Paths.get(chemin)));
+            }
+            assertTrue(theme + " : jeu d'icônes incomplet (" + icones + ")", icones >= 120);
+            // Aucune icône de bouton du thème de base ne doit rester visible : dessinées en noir, elles disparaîtraient sur fond sombre.
+            for(Map.Entry<String, String> entree : base.entrySet()) {
+                String cle = entree.getKey(), chemin = entree.getValue();
+                boolean imageDeBase = chemin.startsWith("images/") && (chemin.endsWith(".png") || chemin.endsWith(".jpg"));
+                if(!imageDeBase || cle.startsWith("cursor") || !Files.isRegularFile(Paths.get(chemin))) {continue;}
+                assertTrue(theme + " : l'icône « " + cle + " » vient encore du thème de base", lire(theme).containsKey(cle));
+            }
+        }
     }
 
     @Test

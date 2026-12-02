@@ -119,7 +119,7 @@ class InfoBouton {
             if(icone!=null) {
                 iconeSelection = ImageManager.getIcone(balise + SELECTION);
                 iconePassage = ImageManager.getIcone(balise + PASSAGE);
-                if(iconePassage==null && !drawBackground) {//On crée l'icone de rollover avec une ombre de l'icone normale
+                if(iconePassage==null && !drawBackground && !Bouton.stylePlat()) {//On crée l'icone de rollover avec une ombre de l'icone normale
                     iconePassage = new Icone();
                     iconePassage.setImage(ImageTools.getShadowedImage(ImageTools.imageToBufferedImage(icone.getImage()),iconePassage.getImageObserver()));
                 }
@@ -130,7 +130,7 @@ class InfoBouton {
             if(icone!=null) {
                 iconeSelection = ImageManager.getIcone(balise + SELECTION, largeur, hauteur);
                 iconePassage = ImageManager.getIcone(balise + PASSAGE, largeur, hauteur);
-                if(iconePassage==null && !drawBackground) {//On crée l'icone de rollover avec une ombre de l'icone normale
+                if(iconePassage==null && !drawBackground && !Bouton.stylePlat()) {//On crée l'icone de rollover avec une ombre de l'icone normale
                     iconePassage = new Icone();
                     iconePassage.setImage(ImageTools.getShadowedImage(ImageTools.getScaledInstance(ImageTools.imageToBufferedImage(icone.getImage()), largeur, hauteur, ImageTools.Quality.FAST, Scalr.Mode.AUTOMATIC),iconePassage.getImageObserver()));
                 }

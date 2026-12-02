@@ -58,7 +58,7 @@ public class BoutonIcone extends JPanel implements MouseListener, Serializable{
 
     public BoutonIcone(String down, String up){
 
-        this.setBackground(ColorManager.get("color button background"));
+        this.setBackground(ColorManager.dynamique("color button background"));
         image = new JLabel(new Icone(up));
         this.add(image);
         this.setLayout(null);

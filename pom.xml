@@ -46,6 +46,13 @@
 			<version>3.5.4</version>
 		</dependency>
 
+		<!-- JNA : lecture et surveillance du réglage clair/sombre de Windows sans lancer de processus. -->
+		<dependency>
+			<groupId>net.java.dev.jna</groupId>
+			<artifactId>jna</artifactId>
+			<version>5.14.0</version>
+		</dependency>
+
 		<!-- JAXB was included in Java 8 but is absent from Java 11+ runtimes. -->
 		<dependency>
 			<groupId>javax.xml.bind</groupId>

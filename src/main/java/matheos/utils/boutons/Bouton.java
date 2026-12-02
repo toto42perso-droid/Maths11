@@ -35,6 +35,7 @@
 package matheos.utils.boutons;
 
 import java.awt.BasicStroke;
+import java.awt.Color;
 import java.awt.Component;
 import java.awt.Container;
 import java.awt.Dimension;
@@ -130,11 +131,7 @@ public class Bouton extends JPanel implements ProportionalComponent {
         });
         bouton.setFocusable(false);
 //        bouton.setBackground(ColorManager.get("color button background"));
-        bouton.setForeground(ColorManager.get("color button foreground"));
-        // Un thème peut imposer un fond de bouton : les icônes, dessinées en traits sombres, restent ainsi lisibles sur un thème sombre.
-        if(matheos.IHM.getThemeElement("color button tile") != null) {
-            bouton.setBackground(ColorManager.get("color button tile"));
-        }
+        bouton.setForeground(ColorManager.dynamique("color button foreground"));
 
         //active la touche enter pour les boutons
         bouton.registerKeyboardAction(
@@ -160,9 +157,18 @@ public class Bouton extends JPanel implements ProportionalComponent {
         bouton.addItemListener(new ItemListener() {
             @Override
             public void itemStateChanged(ItemEvent e) {
-                if(e.getStateChange()==ItemEvent.SELECTED) {
-                    Bouton.this.repaint();
-                }
+                // La mise en évidence est peinte par ce panneau : il se repeint à la sélection comme à la désélection.
+                Bouton.this.repaint();
+            }
+        });
+        bouton.getModel().addChangeListener(new javax.swing.event.ChangeListener() {
+            private boolean survol, appui;
+            @Override
+            public void stateChanged(javax.swing.event.ChangeEvent e) {
+                javax.swing.ButtonModel modele = bouton.getModel();
+                if(survol == modele.isRollover() && appui == modele.isPressed()) {return;}
+                survol = modele.isRollover(); appui = modele.isPressed();
+                if(!bouton.isContentAreaFilled()) {Bouton.this.repaint();}
             }
         });
 
@@ -544,13 +550,60 @@ public class Bouton extends JPanel implements ProportionalComponent {
     }
 
 
+    /**
+     * Vrai si le thème demande des boutons sans cadre, mis en évidence au survol ({@code button style::flat}).
+     * C'est le style des thèmes modernes ; les thèmes d'origine gardent leurs boutons en relief.
+     */
+    public static boolean stylePlat() {
+        return "flat".equals(matheos.IHM.getThemeElement("button style"));
+    }
+
+    /**
+     * Donne au bouton l'allure d'un bouton de barre d'outils : pas de cadre au repos, un fond au survol
+     * et à la sélection. Sans effet si le thème ne demande pas le style plat.
+     */
+    public final void setStyleBarre() {
+        if(stylePlat()) {bouton.putClientProperty("JButton.buttonType", "toolBarButton");}
+    }
+
+    private static Color couleurSurvol, couleurAppui, couleurSelection, couleurCadreSelection;
+    private static void chargerCouleursPlates() {
+        if(couleurSurvol != null) {return;}
+        couleurAppui = ColorManager.dynamique("color button pressed");
+        couleurSelection = ColorManager.dynamique("color button selected");
+        couleurCadreSelection = ColorManager.dynamique("color button selected border");
+        couleurSurvol = ColorManager.dynamique("color button hover");
+    }
+
     private static final int H_GAP = 2;
     private static final int V_GAP = 2;
     private static final int STROKE_SIZE = 2;
+    private static final int ARC_PLAT = 10;
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        if(bouton.isSelected() && !bouton.isContentAreaFilled()) {
+        if(bouton.isContentAreaFilled()) {return;}
+        if(stylePlat()) {
+            // Bouton sans fond d'un thème moderne : le survol, l'appui et la sélection se lisent par un fond arrondi.
+            chargerCouleursPlates();
+            javax.swing.ButtonModel modele = bouton.getModel();
+            Color fond = null;
+            if(bouton.isSelected()) {fond = couleurSelection;}
+            else if(modele.isEnabled() && modele.isPressed() && modele.isArmed()) {fond = couleurAppui;}
+            else if(modele.isEnabled() && modele.isRollover()) {fond = couleurSurvol;}
+            if(fond == null) {return;}
+            Graphics2D graphics = (Graphics2D) g.create();
+            graphics.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+            graphics.setColor(fond);
+            graphics.fillRoundRect(H_GAP, V_GAP, getWidth()-2*H_GAP, getHeight()-2*V_GAP, ARC_PLAT, ARC_PLAT);
+            if(bouton.isSelected()) {
+                graphics.setColor(couleurCadreSelection);
+                graphics.drawRoundRect(H_GAP, V_GAP, getWidth()-2*H_GAP-1, getHeight()-2*V_GAP-1, ARC_PLAT, ARC_PLAT);
+            }
+            graphics.dispose();
+            return;
+        }
+        if(bouton.isSelected()) {
             Dimension arcs = new Dimension(15,15);
             int width = getWidth();
             int height = getHeight();

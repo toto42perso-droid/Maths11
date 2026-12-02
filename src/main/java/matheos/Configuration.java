@@ -207,11 +207,23 @@ public final class Configuration {
                 CursorManager.reloadCursors();
             }
             themeCharge = fichier;
+            matheos.utils.managers.CouleurTheme.themeCharge();
         }
         if(!theme.equals(getTheme())) {
             userConfig.setProperty("theme", theme);
             if(profil!=null) profil.setTheme(theme);
         }
+    }
+
+    /**
+     * Vrai si le thème demandé utilise le look and feel moderne. Deux thèmes modernes ont les mêmes
+     * polices et le même contenu : on passe de l'un à l'autre sans reconstruire l'interface.
+     */
+    public static boolean estThemeModerne(String theme) {
+        String fichier = matheos.utils.managers.ThemeSysteme.resoudre(theme);
+        if(!themeExiste(fichier)) {return false;}
+        String laf = new FichierML(getDossierThemes() + fichier + "." + Adresse.EXTENSION_THEME).getContenu("laf");
+        return matheos.utils.managers.LaFModerne.estModerne(laf);
     }
 
     /** Nom du fichier de thème réellement chargé (« clair » ou « sombre » quand le thème choisi est automatique). */

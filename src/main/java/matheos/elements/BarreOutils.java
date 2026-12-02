@@ -84,11 +84,11 @@ public class BarreOutils extends JPanel {
      * Définit des GridLayout sur chaque panneau
      */
     public BarreOutils() {
-        setBorder(BorderFactory.createMatteBorder(2, 0, 2, 0, ColorManager.get("color tool bar border")));
+        setBorder(BorderFactory.createMatteBorder(2, 0, 2, 0, ColorManager.dynamique("color tool bar border")));
 
         //prépare la barre outil
         setLayout(new BarreOutilsLayout(this));
-        setBackground(ColorManager.get("color tool bar background"));
+        setBackground(ColorManager.dynamique("color tool bar background"));
         setPreferredSize(new Dimension(Integer.MAX_VALUE, TOOLBAR_HEIGHT));
         setMaximumSize(new Dimension(Integer.MAX_VALUE, TOOLBAR_HEIGHT));
     }
@@ -125,6 +125,7 @@ public class BarreOutils extends JPanel {
 
     public void addBouton(Bouton bouton, boolean side, String groupName) {
         bouton.setFont(POLICE_BOUTON);
+        bouton.setStyleBarre();
         addComponent(bouton, side);
         if(groupName!=null) {
             if(groupes==null) {groupes = new HashMap<>();}
@@ -160,7 +161,7 @@ public class BarreOutils extends JPanel {
         p.setLayout(new BoxLayout(p, BoxLayout.X_AXIS));
         p.add(Box.createHorizontalStrut(5));
         JSeparator separateur = new JSeparator(JSeparator.VERTICAL);
-        separateur.setBackground(ColorManager.get("color separator"));
+        separateur.setBackground(ColorManager.dynamique("color separator"));
 //        separateur.setForeground(Color.red);
         separateur.setOpaque(true);
         p.add(separateur);

@@ -45,7 +45,10 @@ import matheos.IHM;
 import matheos.utils.objets.Icone;
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.Map;
+import java.util.WeakHashMap;
 import java.util.List;
 import javax.swing.ImageIcon;
 import matheos.Configuration;
@@ -82,6 +85,10 @@ public abstract class ImageManager {
      * @return Une Icone
      */
     public static Icone getIcone(String balise) {
+        return suivre(creerIcone(balise), balise, 0, 0);
+    }
+
+    private static Icone creerIcone(String balise) {
         //Récupération de la source
         String source = IHM.getThemeElement(balise);
         if(source==null) {return null;}
@@ -95,7 +102,7 @@ public abstract class ImageManager {
             if(referenceBalise.equals("application")) {
                 source = Configuration.APPLICATION_ICON;
             } else {
-                Icone reference = getIcone(referenceBalise);
+                Icone reference = creerIcone(referenceBalise);
                 if(reference==null) {return null;}
                 return new Icone(reference, Icone.getTransformation(transformation));
             }
@@ -123,6 +130,48 @@ public abstract class ImageManager {
         return icone;
     }
 
+    /** Recette d'une icône distribuée : de quoi la redessiner quand le thème change. */
+    private static final class Recette {
+        private final String balise;
+        private final int largeur, hauteur;
+        private Recette(String balise, int largeur, int hauteur) {this.balise = balise; this.largeur = largeur; this.hauteur = hauteur;}
+    }
+
+    /** Icônes distribuées et encore utilisées. Icone ne redéfinit pas equals : les clés sont comparées par identité, et libérées avec leur icône. */
+    private static final Map<Icone, Recette> ICONES_SUIVIES = Collections.synchronizedMap(new WeakHashMap<Icone, Recette>());
+
+    private static Icone suivre(Icone icone, String balise, int largeur, int hauteur) {
+        if(icone != null) {ICONES_SUIVIES.put(icone, new Recette(balise, largeur, hauteur));}
+        return icone;
+    }
+
+    /**
+     * Redessine sur place toutes les icônes distribuées, à partir des sources du thème chargé.
+     * Les composants gardent leurs icônes : il suffit ensuite de les repeindre.
+     * @return le nombre d'icônes redessinées
+     */
+    public static int rafraichirIcones() {
+        Map<Icone, Recette> copie;
+        synchronized(ICONES_SUIVIES) {copie = new java.util.IdentityHashMap<>(ICONES_SUIVIES);}
+        iconesMap.clear();
+        sourceMap.clear();
+        int nombre = 0;
+        for(Map.Entry<Icone, Recette> entree : copie.entrySet()) {
+            Recette r = entree.getValue();
+            Icone neuve = r.largeur > 0 && r.hauteur > 0 ? creerIcone(r.balise, r.largeur, r.hauteur) : creerIcone(r.balise);
+            if(neuve == null || neuve.getImage() == null) {continue;}//le nouveau thème n'a pas cette icône : on garde l'ancienne
+            Icone ancienne = entree.getKey();
+            if(r.largeur == 0 && ancienne.getIconWidth() > 0 && ancienne.getIconHeight() > 0
+                    && (ancienne.getIconWidth() != neuve.getIconWidth() || ancienne.getIconHeight() != neuve.getIconHeight())) {
+                // L'icône a été redimensionnée après sa distribution : on respecte la taille qu'elle a aujourd'hui.
+                neuve.setSize(ancienne.getIconWidth(), ancienne.getIconHeight());
+            }
+            ancienne.setImage(neuve.getImage());
+            nombre++;
+        }
+        return nombre;
+    }
+
     /**
      * Retourne une icone dont la source est précisée dans le fichier de thème à la balise spécifiée et aux dimensions spécifiées.
      * L'ImageManager tente à tout prix de réutiliser les images pour réduire le temps de chargement
@@ -132,6 +181,10 @@ public abstract class ImageManager {
      * @return Une Icone à la bonne dimension
      */
     public static Icone getIcone(String balise,final int largeur, final int hauteur) {
+        return suivre(creerIcone(balise, largeur, hauteur), balise, largeur, hauteur);
+    }
+
+    private static Icone creerIcone(String balise,final int largeur, final int hauteur) {
         //Récupération de la source
         String source = IHM.getThemeElement(balise);
         if(source==null) {return null;}
@@ -144,7 +197,9 @@ public abstract class ImageManager {
             if(referenceBalise.equals("application")) {
                 source = Configuration.APPLICATION_ICON;
             } else {
-                return new Icone(getIcone(referenceBalise,largeur,hauteur), Icone.getTransformation(transformation));
+                Icone reference = creerIcone(referenceBalise,largeur,hauteur);
+                if(reference==null) {return null;}
+                return new Icone(reference, Icone.getTransformation(transformation));
             }
         }
 
@@ -161,7 +216,7 @@ public abstract class ImageManager {
         //Récupération d'une icone déjà chargée ou chargement d'une nouvelle icone
 //        Icone icone = iconesMap.get(source+largeur+":"+hauteur);//prenait trop de ressources
 //        if(icone==null || !source.equals(sourceMap.get(balise))) {//aucune image de cette taille ou source modifiée
-            Icone unsizedIcone = getIcone(balise);
+            Icone unsizedIcone = creerIcone(balise);
             if(unsizedIcone==null) {return null;}
             //On crée une image de la bonne dimension à partir de l'icone précédemment chargée
 //            icone = new Icone(ImageTools.getScaledInstance(ImageTools.imageToBufferedImage(unsizedIcone.getImage()), largeur, hauteur, ImageTools.Quality.AUTO, ImageTools.FIT_EXACT));

@@ -117,6 +117,8 @@ public abstract class OngletTexte extends OngletCours {
     public OngletTexte() {
         editeur = new Editeur();
         scrollPane = new JScrollPane(editeur, JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        // Thèmes modernes : la page n'est pas entourée d'un cadre de sélection, le curseur de saisie suffit.
+        if(matheos.utils.boutons.Bouton.stylePlat()) {scrollPane.setBorder(javax.swing.BorderFactory.createEmptyBorder());}
         scrollPane.getVerticalScrollBar().setUnitIncrement(100);
         scrollPane.setWheelScrollingEnabled(true);
         scrollPane.getViewport().addChangeListener(new ChangeListener() {
@@ -191,18 +193,17 @@ public abstract class OngletTexte extends OngletCours {
 
     /** Recherche et échange Markdown sur le chapitre actuellement ouvert. */
     private void installMaths11Actions() {
-        JButton search = new JButton("Rechercher");
-        search.setToolTipText("Rechercher dans cette page (Ctrl+F)");
-        search.addActionListener(e -> rechercherDansPage());
-        JButton importMarkdown = new JButton("Importer .md");
-        importMarkdown.setToolTipText("Remplacer le contenu de cette page par un fichier Markdown");
-        importMarkdown.addActionListener(e -> importerMarkdown());
-        JButton exportMarkdown = new JButton("Exporter .md");
-        exportMarkdown.setToolTipText("Exporter cette page en Markdown");
-        exportMarkdown.addActionListener(e -> exporterMarkdown());
-        barreOutils.addComponentOnLeft(search);
-        barreOutils.addComponentOnLeft(importMarkdown);
-        barreOutils.addComponentOnRight(exportMarkdown);
+        // Le nom, l'infobulle et l'icône viennent des fichiers de langue et de thème, comme pour les autres boutons.
+        // Un thème sans icône pour ces balises affiche le nom du bouton.
+        barreOutils.addBoutonOnLeft(new matheos.utils.boutons.ActionComplete("text search") {
+            @Override public void actionPerformed(ActionEvent e) { rechercherDansPage(); }
+        });
+        barreOutils.addBoutonOnLeft(new matheos.utils.boutons.ActionComplete("markdown import") {
+            @Override public void actionPerformed(ActionEvent e) { importerMarkdown(); }
+        });
+        barreOutils.addBoutonOnRight(new matheos.utils.boutons.ActionComplete("markdown export") {
+            @Override public void actionPerformed(ActionEvent e) { exporterMarkdown(); }
+        });
         editeur.getInputMap(javax.swing.JComponent.WHEN_ANCESTOR_OF_FOCUSED_COMPONENT)
                 .put(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_F, java.awt.event.InputEvent.CTRL_DOWN_MASK), "maths11.findInPage");
         editeur.getActionMap().put("maths11.findInPage", new javax.swing.AbstractAction() {

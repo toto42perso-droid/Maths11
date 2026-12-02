@@ -88,7 +88,7 @@ public class EcranPartage extends JSplitPane {
      * Demande que la barre de séparation se dirige plutôt vers le centre lors des redimensionnements.
      */
     public EcranPartage() {
-        setBorder(BorderFactory.createMatteBorder(1,0,1,0,ColorManager.get("color splitpane border")));
+        setBorder(BorderFactory.createMatteBorder(1,0,1,0,ColorManager.dynamique("color splitpane border")));
 
         //met en place les composants
         miseEnPlace();

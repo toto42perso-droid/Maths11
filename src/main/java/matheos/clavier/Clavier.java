@@ -82,7 +82,7 @@ public abstract class Clavier extends JDialog {
     protected PanelClavier panelClavier;
     protected static final int EPAISSEUR_BORDURE = 4;
     protected final Font POLICE = FontManager.get("font keyboard button",Font.BOLD);
-    protected final Color FOREGROUND = ColorManager.get("color button foreground");
+    protected final Color FOREGROUND = ColorManager.dynamique("color button foreground");
 
     /** Méthode static qui sert seulement à forcer l'instanciation de la classe Clavier afin que focusedText et focusedMathListener se mettent à jour **/
     public static void listenTextPanes() {}
@@ -111,7 +111,8 @@ public abstract class Clavier extends JDialog {
     protected static class PanelClavier extends JPanel {
         protected PanelClavier() {
             this.setFocusable(false);
-            this.setBorder(BorderFactory.createLineBorder(Color.BLACK, EPAISSEUR_BORDURE));
+            // Thèmes modernes : un cadre fin de la couleur du thème remplace l'épais cadre noir d'origine.
+            this.setBorder(BorderFactory.createLineBorder(ColorManager.dynamique("color keyboard border"), matheos.utils.boutons.Bouton.stylePlat() ? 2 : EPAISSEUR_BORDURE));
             DispatchMouseToParent dispatcher = new DispatchMouseToParent();
             this.addMouseListener(dispatcher);
             this.addMouseMotionListener(dispatcher);
@@ -122,9 +123,7 @@ public abstract class Clavier extends JDialog {
             super(action);
             this.setFocusable(false);
             this.setFont(POLICE);
-            this.setForeground(ColorManager.get("color button foreground"));
-            // Même fond que les boutons des barres d'outils : les touches restent lisibles sous un thème sombre.
-            if(matheos.IHM.getThemeElement("color button tile") != null) {this.setBackground(ColorManager.get("color button tile"));}
+            this.setForeground(ColorManager.dynamique("color button foreground"));
             DispatchMouseToParent dispatcher = new DispatchMouseToParent();
             this.addMouseListener(dispatcher);
             this.addMouseMotionListener(dispatcher);

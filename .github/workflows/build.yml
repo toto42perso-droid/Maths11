@@ -155,6 +155,67 @@ jobs:
               Write-Output "::warning title=Screenshot ($mode)::No screenshot could be taken on this runner."
             }
           }
+      - name: Follow the Windows light/dark setting while Maths11 is running
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $stage = Join-Path $PWD 'target/Maths11-portable'
+          $out = Join-Path $PWD 'target/desktop-check'
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          # The demonstration profile uses the automatic theme, and nothing forces light or dark here:
+          # Maths11 has to read the real Windows setting and to notice when it changes.
+          $demo = Join-Path $out 'demonstration-suivi.mts'
+          Copy-Item 'src/test/resources/profils/demonstration.mts' $demo -Force
+          $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize'
+          if (-not (Test-Path $key)) { New-Item -Path $key -Force | Out-Null }
+          $before = (Get-ItemProperty -Path $key -Name AppsUseLightTheme -ErrorAction SilentlyContinue).AppsUseLightTheme
+          Set-ItemProperty -Path $key -Name AppsUseLightTheme -Value 1 -Type DWord
+          $log = Join-Path $out 'console-suivi.log'
+          $java = Join-Path $stage 'runtime\bin\java.exe'
+          $arguments = @('-Dfile.encoding=UTF-8', '-jar', "`"$(Join-Path $stage 'Maths11.jar')`"", "`"$demo`"")
+          $process = Start-Process -FilePath $java -ArgumentList $arguments -WorkingDirectory $stage -PassThru `
+            -RedirectStandardOutput $log -RedirectStandardError "$log.err"
+          # Waits until the console log has $count lines matching $pattern; returns the last one.
+          function Wait-Line([string]$pattern, [int]$count, [int]$seconds) {
+            $limit = (Get-Date).AddSeconds($seconds)
+            while ((Get-Date) -lt $limit) {
+              if ($process.HasExited) { throw "Maths11 stopped (exit code $($process.ExitCode)) while waiting for '$pattern'." }
+              $found = @(Select-String -Path $log -Pattern $pattern -ErrorAction SilentlyContinue)
+              if ($found.Count -ge $count) { return $found[$count - 1].Line }
+              Start-Sleep -Milliseconds 200
+            }
+            throw "No line matching '$pattern' (occurrence $count) within $seconds seconds."
+          }
+          try {
+            $mode = Wait-Line 'theme systeme : suivi = ' 1 120
+            Write-Output $mode
+            if ($mode -notmatch 'notifications du registre') { throw "Maths11 does not listen to the registry: $mode" }
+            if (Select-String -Path $log -Pattern 'theme applique sur place' -Quiet) { throw 'The theme changed although the Windows setting did not.' }
+            $timings = @()
+            $step = 0
+            foreach ($target in @('sombre', 'clair', 'sombre', 'clair')) {
+              $step++
+              $occurrence = [int][math]::Ceiling($step / 2)
+              Start-Sleep -Seconds 2
+              $watch = [System.Diagnostics.Stopwatch]::StartNew()
+              Set-ItemProperty -Path $key -Name AppsUseLightTheme -Value $(if ($target -eq 'sombre') { 0 } else { 1 }) -Type DWord
+              $line = Wait-Line "theme applique sur place : $target " $occurrence 30
+              $timings += "$target=$($watch.ElapsedMilliseconds)ms"
+              Write-Output $line
+              if ($line -notmatch '\((\d+) icones') { throw "Unexpected line: $line" }
+              if ([int]$Matches[1] -lt 50) { throw "Only $($Matches[1]) icons were redrawn for the $target theme." }
+            }
+            Start-Sleep -Seconds 3
+            if ($process.HasExited) { throw "Maths11 stopped after the theme changes (exit code $($process.ExitCode))." }
+            $applied = @(Select-String -Path $log -Pattern 'theme applique sur place').Count
+            if ($applied -ne 4) { throw "Expected 4 theme changes, the log shows $applied." }
+            Write-Output "::notice title=Live system theme::$mode ; delay between the registry change and the restyled window: $($timings -join ' ')"
+          } finally {
+            if (-not $process.HasExited) { Stop-Process -Id $process.Id -Force }
+            if ($null -eq $before) { Remove-ItemProperty -Path $key -Name AppsUseLightTheme -ErrorAction SilentlyContinue }
+            else { Set-ItemProperty -Path $key -Name AppsUseLightTheme -Value $before -Type DWord }
+            if (Test-Path "$log.err") { Get-Content "$log.err" | Select-Object -First 40 | ForEach-Object { Write-Output "  $_" } }
+          }
       - uses: actions/upload-artifact@v7
         if: always()
         with:

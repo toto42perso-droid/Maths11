@@ -98,6 +98,7 @@ public abstract class Onglet extends JPanel implements Undoable, Enregistrable {
         addMouseListener(changeModeListener);
         // Le contenu d'un onglet est du papier : il reste clair sous un thème sombre.
         matheos.utils.managers.PapierClair.installer(this);
+        matheos.utils.managers.ThemeVivant.suivre(this);
     }
 
     public BarreOutils getBarreOutils() {
@@ -109,6 +110,7 @@ public abstract class Onglet extends JPanel implements Undoable, Enregistrable {
         firePropertyChange(BARRE_OUTILS, barreOutils, barre);
 //        IHM.changeBarreOutils(barre);
         barreOutils = barre;
+        matheos.utils.managers.ThemeVivant.suivre(barre);
     }
 
     public BarreMenu.Menu getMenuOptions() {
@@ -183,6 +185,7 @@ public abstract class Onglet extends JPanel implements Undoable, Enregistrable {
         public OngletCours() {
             super(ChangeModeListener.COURS);
             barreOutils = new IHM.BarreOutilsCours();
+            matheos.utils.managers.ThemeVivant.suivre(barreOutils);
             menuOptions = new IHM.MenuOptionsCours();
         }
 
@@ -373,6 +376,7 @@ public abstract class Onglet extends JPanel implements Undoable, Enregistrable {
         public OngletTP() {
             super(ChangeModeListener.TP);
             barreOutils = new IHM.BarreOutilsTP();
+            matheos.utils.managers.ThemeVivant.suivre(barreOutils);
             menuOptions = new IHM.MenuOptions();
         }
 

@@ -1,43 +1,233 @@
 === PARAMETERS ===
 laf::flatlaf-dark
+button style::flat
+content palette::light
+
+=== ICONES ===
+Section écrite par scripts/generate-modern-icons.py --themes : ne pas la modifier à la main.
+Les icônes absentes de cette liste sont celles du thème par défaut.
+cursor::images/moderne/curseurs/cursor.png
+cursor rightclic::images/moderne/curseurs/cursor-rightclic.png
+cursor horizontal::images/moderne/curseurs/cursor-horizontal.png
+undo::images/moderne/sombre/undo.png
+redo::images/moderne/sombre/redo.png
+cut::images/moderne/sombre/cut.png
+copy::images/moderne/sombre/copy.png
+overwright icon::images/moderne/sombre/overwright-icon.png
+paste::images/moderne/sombre/paste.png
+save all::images/moderne/sombre/save-all.png
+edit tp::images/moderne/sombre/edit-tp.png
+insert::images/moderne/sombre/insert.png
+new chapter::images/moderne/sombre/new-chapter.png
+new exercise::images/moderne/sombre/new-exercise.png
+new test::images/moderne/sombre/new-test.png
+special character::images/moderne/sombre/special-character.png
+contents::images/moderne/sombre/contents.png
+zoom+::images/moderne/sombre/zoom-plus.png
+zoom-::images/moderne/sombre/zoom-moins.png
+consultation::images/moderne/sombre/consultation.png
+calculator::images/moderne/sombre/calculator.png
+numeric keyboard::images/moderne/sombre/numeric-keyboard.png
+numeric keyboard selected::images/moderne/sombre/numeric-keyboard-selected.png
+right arrow::images/moderne/sombre/right-arrow.png
+left arrow::images/moderne/sombre/left-arrow.png
+graphic dot::images/moderne/sombre/graphic-dot.png
+graphic segment::images/moderne/sombre/graphic-segment.png
+graphic line::images/moderne/sombre/graphic-line.png
+geometry half-line::images/moderne/sombre/geometry-half-line.png
+geometry arc::images/moderne/sombre/geometry-arc.png
+geometry mark::images/moderne/sombre/geometry-mark.png
+graphic paint::images/moderne/sombre/graphic-paint.png
+graphic remove::images/moderne/sombre/graphic-remove.png
+graphic rename::images/moderne/sombre/graphic-rename.png
+graphic text::images/moderne/sombre/graphic-text.png
+geometry previous::images/moderne/sombre/geometry-previous.png
+geometry next::images/moderne/sombre/geometry-next.png
+geometry restart::images/moderne/sombre/geometry-restart.png
+geometry last::images/moderne/sombre/geometry-last.png
+function linear regression::images/moderne/sombre/function-linear-regression.png
+function interpolation::images/moderne/sombre/function-interpolation.png
+text bold::images/moderne/sombre/text-bold.png
+text italic::images/moderne/sombre/text-italic.png
+text underline::images/moderne/sombre/text-underline.png
+text strike::images/moderne/sombre/text-strike.png
+text left align::images/moderne/sombre/text-left-align.png
+text center align::images/moderne/sombre/text-center-align.png
+text title button::images/moderne/sombre/text-title-button.png
+text subtitle button::images/moderne/sombre/text-subtitle-button.png
+text correct::images/moderne/sombre/text-correct.png
+text insert mark::images/moderne/sombre/text-insert-mark.png
+text insert image::images/moderne/sombre/text-insert-image.png
+text search::images/moderne/sombre/text-search.png
+markdown import::images/moderne/sombre/markdown-import.png
+markdown export::images/moderne/sombre/markdown-export.png
+icon color ink1::images/moderne/sombre/icon-color-ink1.png
+icon color ink2::images/moderne/sombre/icon-color-ink2.png
+icon color ink3::images/moderne/sombre/icon-color-ink3.png
+icon color ink4::images/moderne/sombre/icon-color-ink4.png
+icon color drawing1::images/moderne/sombre/icon-color-drawing1.png
+icon color drawing2::images/moderne/sombre/icon-color-drawing2.png
+icon color drawing3::images/moderne/sombre/icon-color-drawing3.png
+icon color drawing4::images/moderne/sombre/icon-color-drawing4.png
+icon color drawing5::images/moderne/sombre/icon-color-drawing5.png
+lesson export::images/moderne/sombre/lesson-export.png
+lesson import::images/moderne/sombre/lesson-import.png
+exercise export::images/moderne/sombre/exercise-export.png
+exercise import::images/moderne/sombre/exercise-import.png
+test comments::images/moderne/sombre/test-comments.png
+test add solution::images/moderne/sombre/test-add-solution.png
+test change solution::images/moderne/sombre/test-change-solution.png
+test check solution::images/moderne/sombre/test-check-solution.png
+test edit solution::images/moderne/sombre/test-edit-solution.png
+test edit test::images/moderne/sombre/test-edit-test.png
+test export test::images/moderne/sombre/test-export-test.png
+test export solution::images/moderne/sombre/test-export-solution.png
+test remove solution::images/moderne/sombre/test-remove-solution.png
+test select test folder::images/moderne/sombre/test-select-test-folder.png
+test open student list::images/moderne/sombre/test-open-student-list.png
+test save and next::images/moderne/sombre/test-save-and-next.png
+test import statement::images/moderne/sombre/test-import-statement.png
+test import corrections::images/moderne/sombre/test-import-corrections.png
+table mode insertion::images/moderne/sombre/table-mode-insertion.png
+table mode suppression::images/moderne/sombre/table-mode-suppression.png
+table mode paint::images/moderne/sombre/table-mode-paint.png
+table mode arrow creation::images/moderne/sombre/table-mode-arrow-creation.png
+table mode arrow suppression::images/moderne/sombre/table-mode-arrow-suppression.png
+table suppression::images/moderne/sombre/table-suppression.png
+table arrow up::images/moderne/sombre/table-arrow-up.png
+table paint up::images/moderne/sombre/table-paint-up.png
+table paint left::images/moderne/sombre/table-paint-left.png
+table unpaint up::images/moderne/sombre/table-unpaint-up.png
+table unpaint left::images/moderne/sombre/table-unpaint-left.png
+table suppression rollover::images/moderne/sombre/table-suppression-rollover.png
+table arrow up rollover::images/moderne/sombre/table-arrow-up-rollover.png
+table paint up rollover::images/moderne/sombre/table-paint-up-rollover.png
+table paint left rollover::images/moderne/sombre/table-paint-left-rollover.png
+table unpaint up rollover::images/moderne/sombre/table-unpaint-up-rollover.png
+table unpaint left rollover::images/moderne/sombre/table-unpaint-left-rollover.png
+table suppression selected::images/moderne/sombre/table-suppression-selected.png
+table arrow up selected::images/moderne/sombre/table-arrow-up-selected.png
+table paint up selected::images/moderne/sombre/table-paint-up-selected.png
+table paint left selected::images/moderne/sombre/table-paint-left-selected.png
+table unpaint up selected::images/moderne/sombre/table-unpaint-up-selected.png
+table unpaint left selected::images/moderne/sombre/table-unpaint-left-selected.png
++::images/moderne/sombre/plus.png
+-::images/moderne/sombre/moins.png
+*::images/moderne/sombre/fois.png
+/::images/moderne/sombre/divise.png
+special sqrt::images/moderne/sombre/special-sqrt.png
+special fraction::images/moderne/sombre/special-fraction.png
+special parenthese::images/moderne/sombre/special-parenthese.png
+special equation::images/moderne/sombre/special-equation.png
+special angle mark::images/moderne/sombre/special-angle-mark.png
+special right angle::images/moderne/sombre/special-right-angle.png
+special angle::images/moderne/sombre/special-angle.png
+special equals::images/moderne/sombre/special-equals.png
+numeric x::images/moderne/sombre/numeric-x.png
+numeric y::images/moderne/sombre/numeric-y.png
+numeric a::images/moderne/sombre/numeric-a.png
+accolade::images/moderne/sombre/accolade.png
+new profile::images/moderne/sombre/new-profile.png
+open profile::images/moderne/sombre/open-profile.png
+manage notebooks::images/moderne/sombre/manage-notebooks.png
+export docx::images/moderne/sombre/export-docx.png
+export pdf::images/moderne/sombre/export-pdf.png
+import::images/moderne/sombre/import.png
+export::images/moderne/sombre/export.png
+layout::images/moderne/sombre/layout.png
+quick view::images/moderne/sombre/quick-view.png
+print::images/moderne/sombre/print.png
+help::images/moderne/sombre/help.png
+language::images/moderne/sombre/language.png
+theme::images/moderne/sombre/theme.png
+authorization force tool::images/moderne/sombre/authorization-force-tool.png
 
 ===== COLOR ======
 -- laf --
 Les clés commençant par @ sont les couleurs de base du look and feel : les autres couleurs en sont dérivées.
-Les autres clés sont des réglages Swing. La page des cahiers reste blanche dans les deux thèmes,
-parce que les couleurs d'encre des élèves sont enregistrées dans leurs documents.
+Les autres clés sont des réglages Swing.
 laf<
 @background::#202020
 @foreground::#f0f0f0
-@accentColor::#60cdff
-@menuBackground::#2c2c2c
-MenuBar.selectionBackground::#3d3d3d
-Menu.selectionBackground::#3d3d3d
-MenuItem.selectionBackground::#3d3d3d
-CheckBoxMenuItem.selectionBackground::#3d3d3d
-RadioButtonMenuItem.selectionBackground::#3d3d3d
+@accentColor::#4cc2ff
+@menuBackground::#2b2b2b
+@buttonBackground::#333333
+@componentBackground::#1b1b1b
+@disabledForeground::#737373
+@selectionInactiveBackground::#383838
+Component.borderColor::#3b3b3b
+Component.disabledBorderColor::#3b3b3b
+Button.borderColor::#474747
+Button.hoverBackground::#383838
+Button.pressedBackground::#444444
+Button.toolbar.hoverBackground::#383838
+Button.toolbar.pressedBackground::#444444
+Button.toolbar.selectedBackground::#153e59
+ToggleButton.toolbar.hoverBackground::#383838
+ToggleButton.toolbar.pressedBackground::#444444
+ToggleButton.toolbar.selectedBackground::#153e59
+ToggleButton.selectedBackground::#153e59
+ToggleButton.selectedForeground::#f0f0f0
+ToggleButton.hoverBackground::#383838
+ToggleButton.pressedBackground::#444444
 MenuBar.background::#202020
-TitlePane.background::#202020
+MenuBar.borderColor::#202020
+MenuBar.hoverBackground::#383838
+MenuBar.selectionBackground::#444444
 MenuBar.selectionForeground::#f0f0f0
+Menu.selectionBackground::#383838
 Menu.selectionForeground::#f0f0f0
+MenuItem.selectionBackground::#383838
 MenuItem.selectionForeground::#f0f0f0
+MenuItem.acceleratorForeground::#a8a8a8
+MenuItem.acceleratorSelectionForeground::#a8a8a8
+CheckBoxMenuItem.selectionBackground::#383838
 CheckBoxMenuItem.selectionForeground::#f0f0f0
+RadioButtonMenuItem.selectionBackground::#383838
 RadioButtonMenuItem.selectionForeground::#f0f0f0
-MenuItem.acceleratorSelectionForeground::#f0f0f0
+PopupMenu.borderColor::#3b3b3b
+Separator.foreground::#3b3b3b
+TitlePane.background::#202020
+TitlePane.unifiedBackground::false
+TabbedPane.background::#202020
+TabbedPane.contentAreaColor::#3b3b3b
+TabbedPane.underlineColor::#4cc2ff
+TabbedPane.inactiveUnderlineColor::#4cc2ff
+TabbedPane.hoverColor::#383838
+TabbedPane.focusColor::#383838
+TabbedPane.selectedBackground::#2b2b2b
+TabbedPane.tabHeight::40
+TabbedPane.tabSelectionHeight::3
+TabbedPane.showTabSeparators::false
+TabbedPane.tabArc::8
+TabbedPane.tabSelectionArc::3
+SplitPane.background::#202020
+SplitPaneDivider.draggingColor::#4cc2ff
+SplitPaneDivider.gripColor::#a8a8a8
+ScrollBar.track::#202020
+ScrollBar.thumb::#5a5a5a
+ScrollBar.hoverThumbColor::#8a8a8a
+ScrollBar.pressedThumbColor::#8a8a8a
+ScrollBar.thumbArc::999
+ScrollBar.thumbInsets::3,3,3,3
+ScrollBar.width::14
+ScrollBar.showButtons::false
+ToolTip.background::#2b2b2b
+ToolTip.foreground::#f0f0f0
+ToolTip.border::6,10,6,10,#3b3b3b
 Component.arc::8
 Button.arc::8
 CheckBox.arc::6
 TextComponent.arc::6
-ScrollBar.thumbArc::999
-ScrollBar.width::14
 Component.focusWidth::1
 Component.innerFocusWidth::1
+Component.focusColor::#4cc2ff
 Button.default.boldText::false
-TabbedPane.tabHeight::40
-TabbedPane.showTabSeparators::false
-TitlePane.unifiedBackground::false
-ToggleButton.selectedBackground::#8fd4f5
-ToggleButton.selectedForeground::#000000
+PopupMenu.borderCornerRadius::8
+MenuItem.selectionArc::6
+MenuItem.selectionInsets::2,4,2,4
+MenuBar.selectionArc::6
+MenuBar.selectionInsets::4,2,4,2
 TextPane.background::#ffffff
 TextPane.foreground::#000000
 TextPane.caretForeground::#000000
@@ -50,20 +240,35 @@ EditorPane.caretForeground::#000000
 EditorPane.selectionBackground::#cfe4f7
 EditorPane.selectionForeground::#000000
 >
+
 -- interface --
+Habillage de l'interface : seules ces couleurs (avec le bloc laf et les icônes) diffèrent entre le thème clair et le thème sombre.
 color window background::0xff202020
-color splitpane border::0xff3d3d3d
+color splitpane border::0xff3b3b3b
 color down bar::0xff202020
-color down bar border::0xff3d3d3d
+color down bar border::0xff3b3b3b
 color menu bar background::0xff202020
 color menu background::0xff202020
 color menu foreground::0xfff0f0f0
 color menu border::0xff202020
 color tool bar background::0xff2b2b2b
-color tool bar border::0xff3d3d3d
-color separator::0xff3d3d3d
-color button foreground::0xff1a1a1a
-color button foreground rollover::0xff005fb8
-color button background::0xffe6e6e6
-color button tile::0xffe6e6e6
-content palette::light
+color tool bar border::0xff3b3b3b
+color separator::0xff3b3b3b
+color button foreground::0xfff0f0f0
+color button foreground rollover::0xff4cc2ff
+color button hover::0xff383838
+color button pressed::0xff444444
+color button selected::0xff153e59
+color button selected border::0xff4cc2ff
+color keyboard border::0xff4d4d4d
+
+-- contenu --
+Le contenu des cahiers est du papier : ces couleurs sont les mêmes dans le thème clair et dans le thème sombre.
+Les couleurs absentes de cette liste (encres, retenues, figures) sont celles du thème par défaut.
+color panel operation::0xfff5f7fa
+color chiffre background::0xffffffff
+color table::0xfff5f7fa
+color cell focused::0xffcfe4f7
+color cell editing border::0xff0f6cbd
+color focused::0xff0f6cbd
+color element background::0xffe9eef5

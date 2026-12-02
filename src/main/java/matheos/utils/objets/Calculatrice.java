@@ -72,6 +72,8 @@ public class Calculatrice extends JDialog {
     private final String MARQUEUR_DECIMAL = Traducteur.traduire("decimal point");
     //paramètres d'affichage
     private final Font POLICE_BOUTON = FontManager.get("font calculator");
+    /** Les touches portent des chiffres lisibles, un peu plus petits que l'écran pour tenir dans la touche. */
+    private final Font POLICE_TOUCHE = POLICE_BOUTON.deriveFont(POLICE_BOUTON.getSize2D() * 0.8f);
     private final Dimension DIMENSION_CHIFFRE = new Dimension(50, 40);
     private final Dimension DIMENSION_OPERATION = new Dimension(45, 31);
     /**
@@ -139,6 +141,7 @@ public class Calculatrice extends JDialog {
             for (int i = 0; i < 12; i++) {
                 bouton = new Bouton(i == 11 ? new ActionReset() : new ActionChiffre(ELEMENTS[i]));
                 bouton.setPreferredSize(DIMENSION_CHIFFRE);
+                bouton.setFont(POLICE_TOUCHE);
                 panelChiffres.add(bouton);
             }
 
@@ -146,12 +149,13 @@ public class Calculatrice extends JDialog {
             for (int i = 11; i < 16; i++) {
                 bouton = new Bouton(i == 15 ? new ActionEgal() : new ActionOperateur(ELEMENTS[i]));
                 bouton.setPreferredSize(DIMENSION_OPERATION);
+                bouton.setFont(POLICE_TOUCHE);
                 panelOperateurs.add(bouton);
             }
 
             //prépare l'écran d'affichage
             panelEcran.add(ecran);
-            panelEcran.setBorder(BorderFactory.createLineBorder(Color.black));
+            panelEcran.setBorder(BorderFactory.createLineBorder(matheos.utils.managers.ColorManager.dynamique("color keyboard border")));
 
             //remplit le container
             this.add(panelEcran, BorderLayout.NORTH);

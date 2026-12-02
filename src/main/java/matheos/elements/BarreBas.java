@@ -106,8 +106,8 @@ public class BarreBas extends JPanel {
         //aspect
         setLayout(new GridLayout(1,CASES));
         setOpaque(true);
-        setBackground(ColorManager.get("color down bar"));
-        setBorder(BorderFactory.createMatteBorder(2,0,0,0,ColorManager.get("color down bar border")));
+        setBackground(ColorManager.dynamique("color down bar"));
+        setBorder(BorderFactory.createMatteBorder(2,0,0,0,ColorManager.dynamique("color down bar border")));
         setPreferredSize(new Dimension(Integer.MAX_VALUE,HAUTEUR_BOUTON));
         setMaximumSize(new Dimension(Integer.MAX_VALUE,HAUTEUR_BOUTON));
 
@@ -146,6 +146,7 @@ public class BarreBas extends JPanel {
 
     public Bouton addBouton(Bouton bouton, int position) {
         bouton.setFont(POLICE_BOUTON);
+        bouton.setStyleBarre();
         bouton.setSizePolicy(ProportionalComponent.SIZE_BY_HEIGHT);
         int hauteur = bouton.setSizeByHeight(HAUTEUR_BOUTON);
 //        IHM.addToSizeManager(bouton, largeur, HAUTEUR_BOUTON);

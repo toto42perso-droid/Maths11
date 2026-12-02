@@ -1,43 +1,233 @@
 === PARAMETERS ===
 laf::flatlaf-light
+button style::flat
+content palette::light
+
+=== ICONES ===
+Section écrite par scripts/generate-modern-icons.py --themes : ne pas la modifier à la main.
+Les icônes absentes de cette liste sont celles du thème par défaut.
+cursor::images/moderne/curseurs/cursor.png
+cursor rightclic::images/moderne/curseurs/cursor-rightclic.png
+cursor horizontal::images/moderne/curseurs/cursor-horizontal.png
+undo::images/moderne/clair/undo.png
+redo::images/moderne/clair/redo.png
+cut::images/moderne/clair/cut.png
+copy::images/moderne/clair/copy.png
+overwright icon::images/moderne/clair/overwright-icon.png
+paste::images/moderne/clair/paste.png
+save all::images/moderne/clair/save-all.png
+edit tp::images/moderne/clair/edit-tp.png
+insert::images/moderne/clair/insert.png
+new chapter::images/moderne/clair/new-chapter.png
+new exercise::images/moderne/clair/new-exercise.png
+new test::images/moderne/clair/new-test.png
+special character::images/moderne/clair/special-character.png
+contents::images/moderne/clair/contents.png
+zoom+::images/moderne/clair/zoom-plus.png
+zoom-::images/moderne/clair/zoom-moins.png
+consultation::images/moderne/clair/consultation.png
+calculator::images/moderne/clair/calculator.png
+numeric keyboard::images/moderne/clair/numeric-keyboard.png
+numeric keyboard selected::images/moderne/clair/numeric-keyboard-selected.png
+right arrow::images/moderne/clair/right-arrow.png
+left arrow::images/moderne/clair/left-arrow.png
+graphic dot::images/moderne/clair/graphic-dot.png
+graphic segment::images/moderne/clair/graphic-segment.png
+graphic line::images/moderne/clair/graphic-line.png
+geometry half-line::images/moderne/clair/geometry-half-line.png
+geometry arc::images/moderne/clair/geometry-arc.png
+geometry mark::images/moderne/clair/geometry-mark.png
+graphic paint::images/moderne/clair/graphic-paint.png
+graphic remove::images/moderne/clair/graphic-remove.png
+graphic rename::images/moderne/clair/graphic-rename.png
+graphic text::images/moderne/clair/graphic-text.png
+geometry previous::images/moderne/clair/geometry-previous.png
+geometry next::images/moderne/clair/geometry-next.png
+geometry restart::images/moderne/clair/geometry-restart.png
+geometry last::images/moderne/clair/geometry-last.png
+function linear regression::images/moderne/clair/function-linear-regression.png
+function interpolation::images/moderne/clair/function-interpolation.png
+text bold::images/moderne/clair/text-bold.png
+text italic::images/moderne/clair/text-italic.png
+text underline::images/moderne/clair/text-underline.png
+text strike::images/moderne/clair/text-strike.png
+text left align::images/moderne/clair/text-left-align.png
+text center align::images/moderne/clair/text-center-align.png
+text title button::images/moderne/clair/text-title-button.png
+text subtitle button::images/moderne/clair/text-subtitle-button.png
+text correct::images/moderne/clair/text-correct.png
+text insert mark::images/moderne/clair/text-insert-mark.png
+text insert image::images/moderne/clair/text-insert-image.png
+text search::images/moderne/clair/text-search.png
+markdown import::images/moderne/clair/markdown-import.png
+markdown export::images/moderne/clair/markdown-export.png
+icon color ink1::images/moderne/clair/icon-color-ink1.png
+icon color ink2::images/moderne/clair/icon-color-ink2.png
+icon color ink3::images/moderne/clair/icon-color-ink3.png
+icon color ink4::images/moderne/clair/icon-color-ink4.png
+icon color drawing1::images/moderne/clair/icon-color-drawing1.png
+icon color drawing2::images/moderne/clair/icon-color-drawing2.png
+icon color drawing3::images/moderne/clair/icon-color-drawing3.png
+icon color drawing4::images/moderne/clair/icon-color-drawing4.png
+icon color drawing5::images/moderne/clair/icon-color-drawing5.png
+lesson export::images/moderne/clair/lesson-export.png
+lesson import::images/moderne/clair/lesson-import.png
+exercise export::images/moderne/clair/exercise-export.png
+exercise import::images/moderne/clair/exercise-import.png
+test comments::images/moderne/clair/test-comments.png
+test add solution::images/moderne/clair/test-add-solution.png
+test change solution::images/moderne/clair/test-change-solution.png
+test check solution::images/moderne/clair/test-check-solution.png
+test edit solution::images/moderne/clair/test-edit-solution.png
+test edit test::images/moderne/clair/test-edit-test.png
+test export test::images/moderne/clair/test-export-test.png
+test export solution::images/moderne/clair/test-export-solution.png
+test remove solution::images/moderne/clair/test-remove-solution.png
+test select test folder::images/moderne/clair/test-select-test-folder.png
+test open student list::images/moderne/clair/test-open-student-list.png
+test save and next::images/moderne/clair/test-save-and-next.png
+test import statement::images/moderne/clair/test-import-statement.png
+test import corrections::images/moderne/clair/test-import-corrections.png
+table mode insertion::images/moderne/clair/table-mode-insertion.png
+table mode suppression::images/moderne/clair/table-mode-suppression.png
+table mode paint::images/moderne/clair/table-mode-paint.png
+table mode arrow creation::images/moderne/clair/table-mode-arrow-creation.png
+table mode arrow suppression::images/moderne/clair/table-mode-arrow-suppression.png
+table suppression::images/moderne/clair/table-suppression.png
+table arrow up::images/moderne/clair/table-arrow-up.png
+table paint up::images/moderne/clair/table-paint-up.png
+table paint left::images/moderne/clair/table-paint-left.png
+table unpaint up::images/moderne/clair/table-unpaint-up.png
+table unpaint left::images/moderne/clair/table-unpaint-left.png
+table suppression rollover::images/moderne/clair/table-suppression-rollover.png
+table arrow up rollover::images/moderne/clair/table-arrow-up-rollover.png
+table paint up rollover::images/moderne/clair/table-paint-up-rollover.png
+table paint left rollover::images/moderne/clair/table-paint-left-rollover.png
+table unpaint up rollover::images/moderne/clair/table-unpaint-up-rollover.png
+table unpaint left rollover::images/moderne/clair/table-unpaint-left-rollover.png
+table suppression selected::images/moderne/clair/table-suppression-selected.png
+table arrow up selected::images/moderne/clair/table-arrow-up-selected.png
+table paint up selected::images/moderne/clair/table-paint-up-selected.png
+table paint left selected::images/moderne/clair/table-paint-left-selected.png
+table unpaint up selected::images/moderne/clair/table-unpaint-up-selected.png
+table unpaint left selected::images/moderne/clair/table-unpaint-left-selected.png
++::images/moderne/clair/plus.png
+-::images/moderne/clair/moins.png
+*::images/moderne/clair/fois.png
+/::images/moderne/clair/divise.png
+special sqrt::images/moderne/clair/special-sqrt.png
+special fraction::images/moderne/clair/special-fraction.png
+special parenthese::images/moderne/clair/special-parenthese.png
+special equation::images/moderne/clair/special-equation.png
+special angle mark::images/moderne/clair/special-angle-mark.png
+special right angle::images/moderne/clair/special-right-angle.png
+special angle::images/moderne/clair/special-angle.png
+special equals::images/moderne/clair/special-equals.png
+numeric x::images/moderne/clair/numeric-x.png
+numeric y::images/moderne/clair/numeric-y.png
+numeric a::images/moderne/clair/numeric-a.png
+accolade::images/moderne/clair/accolade.png
+new profile::images/moderne/clair/new-profile.png
+open profile::images/moderne/clair/open-profile.png
+manage notebooks::images/moderne/clair/manage-notebooks.png
+export docx::images/moderne/clair/export-docx.png
+export pdf::images/moderne/clair/export-pdf.png
+import::images/moderne/clair/import.png
+export::images/moderne/clair/export.png
+layout::images/moderne/clair/layout.png
+quick view::images/moderne/clair/quick-view.png
+print::images/moderne/clair/print.png
+help::images/moderne/clair/help.png
+language::images/moderne/clair/language.png
+theme::images/moderne/clair/theme.png
+authorization force tool::images/moderne/clair/authorization-force-tool.png
 
 ===== COLOR ======
 -- laf --
 Les clés commençant par @ sont les couleurs de base du look and feel : les autres couleurs en sont dérivées.
-Les autres clés sont des réglages Swing. La page des cahiers reste blanche dans les deux thèmes,
-parce que les couleurs d'encre des élèves sont enregistrées dans leurs documents.
+Les autres clés sont des réglages Swing.
 laf<
 @background::#f3f3f3
-@foreground::#1a1a1a
-@accentColor::#005fb8
-@menuBackground::#f9f9f9
-MenuBar.selectionBackground::#e5e5e5
-Menu.selectionBackground::#e5e5e5
-MenuItem.selectionBackground::#e5e5e5
-CheckBoxMenuItem.selectionBackground::#e5e5e5
-RadioButtonMenuItem.selectionBackground::#e5e5e5
+@foreground::#1f1f1f
+@accentColor::#0f6cbd
+@menuBackground::#fbfbfb
+@buttonBackground::#ffffff
+@componentBackground::#ffffff
+@disabledForeground::#a0a0a0
+@selectionInactiveBackground::#e6e6e6
+Component.borderColor::#e0e0e0
+Component.disabledBorderColor::#e0e0e0
+Button.borderColor::#d1d1d1
+Button.hoverBackground::#e6e6e6
+Button.pressedBackground::#dadada
+Button.toolbar.hoverBackground::#e6e6e6
+Button.toolbar.pressedBackground::#dadada
+Button.toolbar.selectedBackground::#d3e6f8
+ToggleButton.toolbar.hoverBackground::#e6e6e6
+ToggleButton.toolbar.pressedBackground::#dadada
+ToggleButton.toolbar.selectedBackground::#d3e6f8
+ToggleButton.selectedBackground::#d3e6f8
+ToggleButton.selectedForeground::#1f1f1f
+ToggleButton.hoverBackground::#e6e6e6
+ToggleButton.pressedBackground::#dadada
 MenuBar.background::#f3f3f3
+MenuBar.borderColor::#f3f3f3
+MenuBar.hoverBackground::#e6e6e6
+MenuBar.selectionBackground::#dadada
+MenuBar.selectionForeground::#1f1f1f
+Menu.selectionBackground::#e6e6e6
+Menu.selectionForeground::#1f1f1f
+MenuItem.selectionBackground::#e6e6e6
+MenuItem.selectionForeground::#1f1f1f
+MenuItem.acceleratorForeground::#616161
+MenuItem.acceleratorSelectionForeground::#616161
+CheckBoxMenuItem.selectionBackground::#e6e6e6
+CheckBoxMenuItem.selectionForeground::#1f1f1f
+RadioButtonMenuItem.selectionBackground::#e6e6e6
+RadioButtonMenuItem.selectionForeground::#1f1f1f
+PopupMenu.borderColor::#e0e0e0
+Separator.foreground::#e0e0e0
 TitlePane.background::#f3f3f3
-MenuBar.selectionForeground::#1a1a1a
-Menu.selectionForeground::#1a1a1a
-MenuItem.selectionForeground::#1a1a1a
-CheckBoxMenuItem.selectionForeground::#1a1a1a
-RadioButtonMenuItem.selectionForeground::#1a1a1a
-MenuItem.acceleratorSelectionForeground::#1a1a1a
+TitlePane.unifiedBackground::false
+TabbedPane.background::#f3f3f3
+TabbedPane.contentAreaColor::#e0e0e0
+TabbedPane.underlineColor::#0f6cbd
+TabbedPane.inactiveUnderlineColor::#0f6cbd
+TabbedPane.hoverColor::#e6e6e6
+TabbedPane.focusColor::#e6e6e6
+TabbedPane.selectedBackground::#fbfbfb
+TabbedPane.tabHeight::40
+TabbedPane.tabSelectionHeight::3
+TabbedPane.showTabSeparators::false
+TabbedPane.tabArc::8
+TabbedPane.tabSelectionArc::3
+SplitPane.background::#f3f3f3
+SplitPaneDivider.draggingColor::#0f6cbd
+SplitPaneDivider.gripColor::#616161
+ScrollBar.track::#f3f3f3
+ScrollBar.thumb::#c2c2c2
+ScrollBar.hoverThumbColor::#8f8f8f
+ScrollBar.pressedThumbColor::#8f8f8f
+ScrollBar.thumbArc::999
+ScrollBar.thumbInsets::3,3,3,3
+ScrollBar.width::14
+ScrollBar.showButtons::false
+ToolTip.background::#fbfbfb
+ToolTip.foreground::#1f1f1f
+ToolTip.border::6,10,6,10,#e0e0e0
 Component.arc::8
 Button.arc::8
 CheckBox.arc::6
 TextComponent.arc::6
-ScrollBar.thumbArc::999
-ScrollBar.width::14
 Component.focusWidth::1
 Component.innerFocusWidth::1
+Component.focusColor::#0f6cbd
 Button.default.boldText::false
-TabbedPane.tabHeight::40
-TabbedPane.showTabSeparators::false
-TitlePane.unifiedBackground::false
-ToggleButton.selectedBackground::#cfe4f7
-ToggleButton.selectedForeground::#000000
+PopupMenu.borderCornerRadius::8
+MenuItem.selectionArc::6
+MenuItem.selectionInsets::2,4,2,4
+MenuBar.selectionArc::6
+MenuBar.selectionInsets::4,2,4,2
 TextPane.background::#ffffff
 TextPane.foreground::#000000
 TextPane.caretForeground::#000000
@@ -50,17 +240,35 @@ EditorPane.caretForeground::#000000
 EditorPane.selectionBackground::#cfe4f7
 EditorPane.selectionForeground::#000000
 >
+
 -- interface --
+Habillage de l'interface : seules ces couleurs (avec le bloc laf et les icônes) diffèrent entre le thème clair et le thème sombre.
 color window background::0xfff3f3f3
 color splitpane border::0xffe0e0e0
 color down bar::0xfff3f3f3
 color down bar border::0xffe0e0e0
 color menu bar background::0xfff3f3f3
 color menu background::0xfff3f3f3
-color menu foreground::0xff1a1a1a
+color menu foreground::0xff1f1f1f
 color menu border::0xfff3f3f3
-color tool bar background::0xfff9f9f9
+color tool bar background::0xfffbfbfb
 color tool bar border::0xffe0e0e0
 color separator::0xffe0e0e0
-color button foreground::0xff1a1a1a
-color button foreground rollover::0xff005fb8
+color button foreground::0xff1f1f1f
+color button foreground rollover::0xff0f6cbd
+color button hover::0xffe6e6e6
+color button pressed::0xffdadada
+color button selected::0xffd3e6f8
+color button selected border::0xff0f6cbd
+color keyboard border::0xffc4c4c4
+
+-- contenu --
+Le contenu des cahiers est du papier : ces couleurs sont les mêmes dans le thème clair et dans le thème sombre.
+Les couleurs absentes de cette liste (encres, retenues, figures) sont celles du thème par défaut.
+color panel operation::0xfff5f7fa
+color chiffre background::0xffffffff
+color table::0xfff5f7fa
+color cell focused::0xffcfe4f7
+color cell editing border::0xff0f6cbd
+color focused::0xff0f6cbd
+color element background::0xffe9eef5

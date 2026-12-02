@@ -191,7 +191,8 @@ public class InterfaceComplete {
             String[] T = s.split("::");
             if(T.length!=2) {continue;}
             String cle = T[0].trim(), valeur = T[1].trim();
-            if(cle.startsWith("@")) {variables.put(cle, valeur);}
+            // Le look and feel moderne lit lui-même toutes ses valeurs (couleurs, marges, bordures, arrondis).
+            if(cle.startsWith("@") || LaFModerne.estModerne(LaF)) {variables.put(cle, valeur);}
             else if(valeur.startsWith("#")) {reglages.put(cle, new javax.swing.plaf.ColorUIResource(ColorManager.getColorFromHexa(valeur)));}
             else if(valeur.equals("true") || valeur.equals("false")) {reglages.put(cle, Boolean.valueOf(valeur));}
             else if(valeur.matches("-?\\d+")) {reglages.put(cle, Integer.valueOf(valeur));}
@@ -244,6 +245,22 @@ public class InterfaceComplete {
             UIManager.put(reglage.getKey(), reglage.getValue());
             CLES_LAF_DU_THEME.add(reglage.getKey());
         }
+    }
+
+    /**
+     * Installe l'habillage du thème qui vient d'être chargé sur l'interface existante : look and feel,
+     * couleurs, icônes et curseurs. Les onglets et leur contenu ne sont ni reconstruits ni rechargés.
+     */
+    public void changerHabillage() {
+        long debut = System.nanoTime();
+        chargerLaF(IHM.getThemeElement("laf"));
+        int icones = matheos.utils.managers.ThemeVivant.appliquer();
+        changeCursors();
+        fenetre.validate();
+        fenetre.repaint();
+        // Message sans accent : il est relu par les contrôles automatiques.
+        System.out.println("theme applique sur place : " + matheos.Configuration.getThemeCharge()
+                + " (" + icones + " icones, " + (System.nanoTime() - debut) / 1000000L + " ms)");
     }
 
     private void changeCursors() {

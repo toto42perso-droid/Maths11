@@ -117,6 +117,9 @@ test open student list::images/liste_eleves.png
 test save and next::images/save_and_next.png
 test import statement::images/importer_devoir.png
 test import corrections::images/importer_corrections.png
+text search::images/moderne/clair/text-search.png
+markdown import::images/moderne/clair/markdown-import.png
+markdown export::images/moderne/clair/markdown-export.png
 
 -- Table --
 table mode insertion::images/fleche_tableau_haut_up.png
@@ -260,6 +263,7 @@ color menu bar background::0xffc8f0fa
 color menu background::0xffc8f0fa
 color menu foreground::0xff000000
 color menu border::0xffc0c0c0
+color keyboard border::0xff000000
 color tool bar background::0xff9696fa
 color tool bar border::0xff808080
 color separator::0xff000000

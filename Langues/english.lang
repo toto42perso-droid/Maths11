@@ -21,7 +21,7 @@ theme::Display...
 theme description::Light or dark theme, text size, animations
 display preferences title::Display
 display theme::Theme
-display theme help::Automatic: light or dark according to the system setting, read at startup.
+display theme help::Automatic: light or dark like the system, including when its setting changes.
 display scale::Interface text size
 display scale 85::Small
 display scale 100::Normal
@@ -168,6 +168,12 @@ table::Table
 operation::Operations
 
 == ONGLET TEXTE ==
+text search::Search
+text search description::Search in this page (Ctrl+F)
+markdown import::Import .md
+markdown import description::Replace the content of this page with a Markdown file
+markdown export::Export .md
+markdown export description::Export this page to Markdown
 text bold description::Bold
 text bold shortcut::ctrl+B
 text italic description::Italic

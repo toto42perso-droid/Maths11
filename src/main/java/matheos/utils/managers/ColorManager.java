@@ -54,6 +54,15 @@ public abstract class ColorManager {
         return new Color(intValue, true);
     }
 
+    /**
+     * Couleur d'habillage de l'interface, qui suit le thème chargé : voir {@link CouleurTheme}.
+     * @param balise clé de la couleur dans le fichier de thème
+     */
+    public static Color dynamique(String balise) {
+        String s = IHM.getThemeElement(balise,true);
+        return new CouleurTheme(balise, Long.decode(s).intValue());
+    }
+
     /** Transforme une chaîne hexa #XXXXXX en une couleur **/
     public static Color getColorFromHexa(String hexa) {
         return new Color((int) Long.decode(hexa).intValue());

@@ -18,7 +18,8 @@ import java.util.logging.Logger;
 
 /**
  * Le thème « systeme » n'a pas de fichier propre : il désigne le thème clair ou
- * le thème sombre selon le réglage du système, lu une fois au lancement.
+ * le thème sombre selon le réglage du système. Le réglage est lu au lancement, puis
+ * {@link SuiviThemeSysteme} le surveille pendant que le logiciel est ouvert.
  */
 public final class ThemeSysteme {
 
@@ -41,7 +42,7 @@ public final class ThemeSysteme {
         return estSombre() ? SOMBRE : CLAIR;
     }
 
-    /** Vrai si le système demande aux applications un affichage sombre. La réponse est lue une seule fois. */
+    /** Vrai si le système demande aux applications un affichage sombre. La réponse est mémorisée. */
     public static synchronized boolean estSombre() {
         if(sombre == null) {sombre = detecter();}
         return sombre;
@@ -50,25 +51,69 @@ public final class ThemeSysteme {
     /** Oublie la réponse mémorisée : la prochaine demande interrogera de nouveau le système. */
     public static synchronized void oublier() {sombre = null;}
 
+    /** Mémorise la réponse du système, apprise par la surveillance du réglage. */
+    static synchronized void definir(boolean estSombre) {sombre = estSombre;}
+
     private static boolean detecter() {
         String force = System.getProperty(PROPRIETE_FORCEE);
         if(force != null) {return SOMBRE.equalsIgnoreCase(force.trim()) || "dark".equalsIgnoreCase(force.trim());}
-        Boolean reponse = null;
+        Boolean reponse = interroger();
+        // Sans réponse exploitable, on reste sur l'affichage clair.
+        return reponse != null && reponse;
+    }
+
+    /** Vrai si le choix clair/sombre est imposé par la propriété {@link #PROPRIETE_FORCEE}. */
+    static boolean estForce() {return System.getProperty(PROPRIETE_FORCEE) != null;}
+
+    static boolean sousWindows() {
+        return System.getProperty("os.name", "").toLowerCase(Locale.ROOT).contains("win");
+    }
+
+    private static RegistreWindows registre;
+    private static boolean registreEssaye;
+
+    /** Accès direct au registre de Windows, ou null s'il est indisponible (autre système, bibliothèque absente). */
+    static synchronized RegistreWindows registre() {
+        if(!registreEssaye) {
+            registreEssaye = true;
+            if(sousWindows()) {
+                try {
+                    registre = new RegistreWindows();
+                } catch(LinkageError | RuntimeException ex) {
+                    Logger.getLogger(ThemeSysteme.class.getName()).log(Level.INFO, "Accès direct au registre indisponible", ex);
+                }
+            }
+        }
+        return registre;
+    }
+
+    /**
+     * Interroge le système, sans rien mémoriser.
+     * @return vrai pour un affichage sombre, faux pour un affichage clair, null si le système ne répond pas
+     */
+    static Boolean interroger() {
         try {
             String os = System.getProperty("os.name", "").toLowerCase(Locale.ROOT);
-            if(os.contains("win")) {
-                reponse = lireRegistreWindows(executer("reg", "query",
+            if(sousWindows()) {
+                RegistreWindows direct = registre();
+                if(direct != null) {
+                    try {
+                        return direct.lireSombre();
+                    } catch(LinkageError | RuntimeException ex) {
+                        Logger.getLogger(ThemeSysteme.class.getName()).log(Level.FINE, "Lecture directe du registre impossible", ex);
+                    }
+                }
+                return lireRegistreWindows(executer("reg", "query",
                         "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize", "/v", "AppsUseLightTheme"));
             } else if(os.contains("mac")) {
-                reponse = lireMacOS(executer("defaults", "read", "-g", "AppleInterfaceStyle"));
+                return lireMacOS(executer("defaults", "read", "-g", "AppleInterfaceStyle"));
             } else {
-                reponse = lireGnome(executer("gsettings", "get", "org.gnome.desktop.interface", "color-scheme"));
+                return lireGnome(executer("gsettings", "get", "org.gnome.desktop.interface", "color-scheme"));
             }
         } catch(RuntimeException ex) {
             Logger.getLogger(ThemeSysteme.class.getName()).log(Level.FINE, "Détection du thème système impossible", ex);
+            return null;
         }
-        // Sans réponse exploitable, on reste sur l'affichage clair.
-        return reponse != null && reponse;
     }
 
     /**

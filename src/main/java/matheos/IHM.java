@@ -207,27 +207,57 @@ public final class IHM {
 
     static void setTheme(String newTheme) {
         if(newTheme.equals(Configuration.getTheme())) {return;}
+        if(changerThemeSurPlace(newTheme)) {return;}
         if(!saveChanges()) {return;}
         Configuration.setTheme(newTheme);
         if (interfaceMathEOS != null) { resetInterface(); }
     }
 
     /**
-     * Applique les préférences d'affichage. L'interface est reconstruite, ce qui demande d'abord
-     * de mettre le travail en cours à l'abri (enregistrement proposé à l'utilisateur).
+     * Applique les préférences d'affichage. Passer du thème clair au thème sombre se fait sur place.
+     * Les autres changements reconstruisent l'interface, ce qui demande d'abord de mettre le travail
+     * en cours à l'abri (enregistrement proposé à l'utilisateur).
      */
     static void appliquerAffichage(String theme, int echelle, boolean animations) {
-        boolean inchange = theme.equals(Configuration.getTheme())
-                && echelle == Configuration.getEchelleInterface()
+        boolean memeReste = echelle == Configuration.getEchelleInterface()
                 && animations == Configuration.animationsActives();
-        if(inchange) {return;}
+        if(memeReste && theme.equals(Configuration.getTheme())) {return;}
+        // Choisir de nouveau le thème automatique relit le réglage clair/sombre du système.
+        matheos.utils.managers.ThemeSysteme.oublier();
+        if(memeReste && changerThemeSurPlace(theme)) {return;}
         if(!saveChanges()) {return;}
         Configuration.setEchelleInterface(echelle);
         Configuration.setAnimationsActives(animations);
-        // Choisir de nouveau le thème automatique relit le réglage clair/sombre du système.
-        matheos.utils.managers.ThemeSysteme.oublier();
         Configuration.setTheme(theme);
         if (interfaceMathEOS != null) { resetInterface(); }
+    }
+
+    /**
+     * Change de thème sans reconstruire l'interface : le travail en cours, le curseur et l'historique
+     * d'annulation restent en place, et rien n'est demandé à l'utilisateur. Possible seulement entre
+     * deux thèmes modernes, qui ne diffèrent que par l'habillage.
+     * @return faux si ce changement demande une reconstruction ; rien n'a alors été modifié
+     */
+    private static boolean changerThemeSurPlace(String theme) {
+        if(interfaceMathEOS == null || !interfaceReady) {return false;}
+        if(!Configuration.estThemeModerne(Configuration.getThemeCharge()) || !Configuration.estThemeModerne(theme)) {return false;}
+        String avant = Configuration.getThemeCharge();
+        Configuration.setTheme(theme);
+        if(!avant.equals(Configuration.getThemeCharge())) {interfaceMathEOS.changerHabillage();}
+        return true;
+    }
+
+    /**
+     * Le système vient de passer en affichage clair ou sombre. Maths11 suit ce réglage quand le
+     * thème choisi est « Automatique » ; un thème choisi explicitement n'est pas touché.
+     */
+    static void themeSystemeChange() {
+        if(!matheos.utils.managers.ThemeSysteme.AUTO.equals(Configuration.getTheme())) {return;}
+        if(interfaceMathEOS == null || !interfaceReady) {return;}//le lancement lit lui-même le réglage du moment
+        if(changerThemeSurPlace(matheos.utils.managers.ThemeSysteme.AUTO)) {return;}
+        // Look and feel moderne indisponible : l'habillage est tout de même rechargé, sans rien fermer.
+        Configuration.setTheme(matheos.utils.managers.ThemeSysteme.AUTO);
+        interfaceMathEOS.changerHabillage();
     }
 
     /**
@@ -1507,6 +1537,11 @@ public final class IHM {
         demarrerAutosauvegarde();
         setTaille(EcranPartage.MILIEU);
         interfaceReady();
+        // Le thème automatique suit le système pendant toute la séance, et pas seulement au lancement.
+        matheos.utils.managers.SuiviThemeSysteme.demarrer(new matheos.utils.managers.SuiviThemeSysteme.Ecouteur() {
+            @Override
+            public void themeSystemeChange(boolean sombre) {IHM.themeSystemeChange();}
+        });
         System.out.println("interface ready");
     }
     private static void initializeActions() {

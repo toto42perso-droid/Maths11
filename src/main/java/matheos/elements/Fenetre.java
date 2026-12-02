@@ -65,7 +65,7 @@ public class Fenetre extends JFrame {
 
         getContentPane().removeAll();
         getContentPane().setLayout(new BorderLayout());
-        getContentPane().setBackground(ColorManager.get("color window background"));
+        getContentPane().setBackground(ColorManager.dynamique("color window background"));
     }
 
     private void prepareWindow() {

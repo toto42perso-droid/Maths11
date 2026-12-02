@@ -96,7 +96,7 @@ public class BarreMenu extends JMenuBar {
     public BarreMenu() {
         setLayout(new BoxLayout(this, BoxLayout.LINE_AXIS));
         setOpaque(true);
-        setBackground(ColorManager.get("color menu bar background"));
+        setBackground(ColorManager.dynamique("color menu bar background"));
         setPreferredSize(new Dimension(Integer.MAX_VALUE,HAUTEUR_MENU));
         setMaximumSize(new Dimension(Integer.MAX_VALUE,HAUTEUR_MENU));
 
@@ -142,9 +142,9 @@ public class BarreMenu extends JMenuBar {
             setMinimumSize(new Dimension(LARGEUR_MENU,HAUTEUR_MENU));
             setMargin(new Insets(5, 30, 5, 30));//FIXME : Pk ça marche pas ça ?
             setBorderPainted(true);
-            setBorder(BorderFactory.createLineBorder(ColorManager.get("color menu border")));
-            setBackground(ColorManager.get("color menu background"));
-            setForeground(ColorManager.get("color menu foreground"));
+            setBorder(BorderFactory.createLineBorder(ColorManager.dynamique("color menu border")));
+            setBackground(ColorManager.dynamique("color menu background"));
+            setForeground(ColorManager.dynamique("color menu foreground"));
 
             addMouseListener(new MouseListener() {
                 public void mouseClicked(MouseEvent e) {}

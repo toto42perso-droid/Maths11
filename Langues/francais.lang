@@ -21,7 +21,7 @@ theme::Affichage...
 theme description::Thème clair ou sombre, taille des textes, animations
 display preferences title::Affichage
 display theme::Thème
-display theme help::Automatique : clair ou sombre selon le réglage du système, lu au lancement.
+display theme help::Automatique : clair ou sombre comme le système, y compris quand son réglage change.
 display scale::Taille des textes de l'interface
 display scale 85::Petite
 display scale 100::Normale
@@ -167,6 +167,12 @@ table::Tableau
 operation::Opération
 
 == ONGLET TEXTE ==
+text search::Rechercher
+text search description::Rechercher dans cette page (Ctrl+F)
+markdown import::Importer .md
+markdown import description::Remplacer le contenu de cette page par un fichier Markdown
+markdown export::Exporter .md
+markdown export description::Exporter cette page en Markdown
 text bold description::Gras
 text bold shortcut::ctrl+G
 text italic description::Italique

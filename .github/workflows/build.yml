@@ -26,7 +26,8 @@ jobs:
         shell: pwsh
         run: |
           $classpath = 'target/Maths11-1.4.4.1-with-dep.jar;target/test-classes'
-          $output = & (Join-Path $env:JAVA_HOME 'bin/java.exe') -Djava.awt.headless=true -cp $classpath matheos.utils.texte.JaxbRuntimeSmokeMain 2>&1
+          $java = Join-Path $env:JAVA_HOME 'bin/java.exe'
+          $output = & $java '-Djava.awt.headless=true' '-cp' $classpath 'matheos.utils.texte.JaxbRuntimeSmokeMain' 2>&1
           $exitCode = $LASTEXITCODE
           $output | ForEach-Object { Write-Output $_ }
           if ($exitCode -ne 0) {

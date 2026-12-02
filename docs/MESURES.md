@@ -81,4 +81,13 @@ powercfg /batteryreport /output "$env:USERPROFILE\Documents\rapport-batterie.htm
 
 ## Ce qui reste à faire
 
-Les outils ont été essayés sur la machine de construction du dépôt (une machine virtuelle Windows, sans batterie), où ils servent de test de démarrage. Aucune mesure n'a encore été faite sur un PC portable réel : les scénarios ci-dessus restent à exécuter, et leurs chiffres à noter ici.
+Aucune mesure n'a encore été faite sur un PC portable réel : les scénarios ci-dessus restent à exécuter, et leurs chiffres à noter ici.
+
+Les outils sont exécutés à chaque construction du dépôt sur une machine virtuelle Windows (4 cœurs, pas de batterie), où ils servent de test de démarrage : un profil de démonstration est ouvert pendant 40 secondes, sans aucune saisie. Relevé du 2 décembre 2026, à titre d'ordre de grandeur seulement :
+
+| Thème | Mémoire de travail max. | Mémoire privée max. | Tas Java utilisé (fin) | Processeur moyen (démarrage compris) | Processeur au dernier relevé | Délai max. de l'interface | Erreurs |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Clair | 172,9 Mo | 199,6 Mo | 41,7 Mo | 14,4 % d'un cœur | 1,2 % d'un cœur | 58 ms | 0 |
+| Sombre | 186,7 Mo | 213,9 Mo | 31,9 Mo | 14,8 % d'un cœur | 0,3 % d'un cœur | 72 ms | 0 |
+
+Ces chiffres ne disent rien de la batterie, d'une séance longue ni d'un ordinateur d'élève.

@@ -126,8 +126,12 @@ jobs:
               Get-Content $errorLog.FullName | Select-Object -First 60 | ForEach-Object { Write-Output $_ }
               Write-Output "::warning title=Uncaught errors ($mode)::$((Get-Content $errorLog.FullName | Select-Object -First 3) -join ' | ')"
             }
+            # Java logging writes its warnings to the error stream: without that file the check below proves nothing.
             $console = Join-Path $out "console-$mode.log.err"
-            if ((Test-Path $console) -and (Select-String -Path $console -Pattern 'Look and feel moderne indisponible' -Quiet)) {
+            if (-not (Test-Path $console)) { throw "The $mode run did not capture the error stream of Maths11." }
+            Write-Output "Error stream of the $mode run: $(@(Get-Content $console).Count) lines"
+            Get-Content $console | Select-Object -First 40 | ForEach-Object { Write-Output "  $_" }
+            if (Select-String -Path $console -Pattern 'Look and feel moderne indisponible' -Quiet) {
               throw "The modern look and feel could not be installed in the $mode run."
             }
 

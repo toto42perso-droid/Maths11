@@ -3,10 +3,14 @@
 ## À faire ensuite
 
 - [x] **Importer et enregistrer les profils avec les boîtes de dialogue natives de Windows** (Explorateur Windows : Ouvrir/Enregistrer sous), avec filtre `.mts` / `.bmc`.
-- [ ] Permettre plusieurs cahiers indépendants par matière, avec gestion des chapitres.
-- [ ] Moderniser l'interface vers Windows 11 et proposer un thème clair/sombre qui suit le thème système.
-- [ ] Ajouter des préférences visuelles et rendre les animations désactivables.
-- [ ] Mesurer la stabilité, la mémoire et l'impact batterie sur de vrais PC Windows.
+- [x] Permettre plusieurs cahiers indépendants par matière, avec gestion des chapitres (`Fichier > Mes cahiers...`).
+- [x] Proposer un thème clair et un thème sombre au style de Windows 11, avec un thème automatique qui suit le réglage de Windows (lu au lancement).
+- [x] Ajouter des préférences visuelles (`Options > Affichage...` : thème, taille des textes) et rendre les animations désactivables.
+- [x] Fournir les outils de mesure : mode diagnostic, `scripts/measure-windows.ps1`, procédure dans `docs/MESURES.md`.
+- [ ] **Mesurer la stabilité, la mémoire et l'impact batterie sur de vrais PC Windows** en suivant `docs/MESURES.md`. Les seuls chiffres disponibles viennent de la machine de construction (machine virtuelle, sans batterie, 40 secondes).
+- [ ] Relire les thèmes clair et sombre sur un PC Windows 11 : barre de titre, mise à l'échelle 125 % / 150 %, tous les outils (géométrie, fonctions, évaluations).
+- [ ] Redessiner les icônes héritées de MathEOS dans le style de Windows 11.
+- [ ] Suivre un changement clair/sombre de Windows pendant que Maths11 est ouvert (aujourd'hui : au lancement suivant).
 
 ## Corrigé dans cette passe
 

@@ -2,7 +2,9 @@
  * Maths11 — palette claire pour le contenu des cahiers sous un thème sombre.
  *
  * Ce fichier fait partie de Maths11, dérivé de MathEOS. Il est distribué
- * sous les termes de la licence CeCILL, comme le reste du logiciel.
+ * sous les termes de la licence publique générale GNU (GPL) version 3, avec
+ * les conditions additionnelles de MathEOS (voir LICENSE.TXT et
+ * LICENSE_FR.TXT), comme le reste du logiciel.
  */
 package matheos.utils.managers;
 

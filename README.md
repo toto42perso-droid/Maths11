@@ -18,8 +18,21 @@ MathEOS a été réalisé par **François Billioud**, avec la participation de *
 - Import et export de la page active en Markdown (`.md`). Les titres, paragraphes, emphases, listes simples, liens, citations et blocs de code courants sont pris en charge. Les objets mathématiques/illustrations propres à MathEOS ne sont pas représentés dans le Markdown.
 - Sauvegarde automatique du profil actif toutes les dix minutes et à la fermeture, avec copies horodatées sous `Documents/Autosave-Maths11`.
 - Lanceur Windows autonome avec runtime Java inclus ; le workflow de livraison cible Windows uniquement.
+- **Plusieurs cahiers par matière** : `Fichier > Mes cahiers...` (`Ctrl+Maj+O`) permet de créer, ouvrir, renommer et supprimer des cahiers. Chaque cahier a ses propres chapitres de cours, d'exercices, d'évaluations et de règles ; le travail en cours est enregistré avant de changer de cahier. Un profil qui n'a qu'un cahier garde l'ancien format de fichier.
+- **Thèmes clair et sombre** au style de Windows 11 (bibliothèque FlatLaf). Le thème « Automatique » suit le réglage clair/sombre de Windows ; il est choisi par défaut, y compris pour les profils qui portaient le thème d'origine de MathEOS. Les thèmes d'origine restent disponibles sous les noms « Classique ».
+- **Options > Affichage...** : choix du thème, taille des textes de l'interface (quatre tailles) et animations. Sans animation, le curseur de saisie et le cadre d'aide du bouton de création ne clignotent plus.
+- Les boutons des dialogues standard (Oui / Non / Annuler) suivent la langue du logiciel.
+- **Mode diagnostic** et script `scripts\measure-windows.ps1` pour relever mémoire, processeur, réactivité, erreurs et batterie ; la procédure est décrite dans `docs/MESURES.md`.
 
-Les thèmes et dessins de l'interface hérités de MathEOS ne sont pas encore entièrement adaptés aux codes visuels de Windows 11. La gestion de plusieurs cahiers distincts par matière (au-delà du cahier de règles autonome), l'import/export des profils depuis un écran dédié (les profils peuvent toutefois déjà être ouverts et enregistrés au format `.mts`), le suivi automatisé de la consommation RAM/batterie ainsi qu'un thème système clair/sombre et des animations désactivables restent des chantiers à réaliser. Ces fonctions ne sont pas présentées comme terminées.
+### Limites connues
+
+- Le thème automatique lit le réglage de Windows au lancement. Un changement fait pendant que Maths11 est ouvert est pris en compte au lancement suivant, ou en validant de nouveau `Options > Affichage...`.
+- Sous le thème sombre, la page des cahiers et les zones de travail (opérations, tableaux, figures) restent claires : les couleurs d'encre sont enregistrées dans les documents de l'élève.
+- Les icônes sont celles de MathEOS ; elles n'ont pas été redessinées.
+- Les éléments des menus déroulants ne sont pas agrandis par la taille « Grande » ou « Très grande », pour que les menus tiennent sur l'écran.
+- Les thèmes ont été contrôlés sur un écran virtuel pendant le développement, et le démarrage en clair et en sombre est vérifié à chaque construction sur une machine Windows (l'application reste ouverte, le look and feel moderne s'installe ; les couleurs dominantes de la capture d'écran et les erreurs non rattrapées sont relevées dans le journal). Aucune relecture visuelle n'a encore été faite sur un PC Windows 11 : la barre de titre et les écrans à forte mise à l'échelle restent à regarder.
+- Les mesures de stabilité, de mémoire et de batterie sur de vrais PC portables restent à faire ; seuls les outils sont livrés.
+- L'import/export des profils depuis un écran dédié n'existe pas (les profils s'ouvrent et s'enregistrent au format `.mts`).
 
 ## Construire et exécuter
 
@@ -31,13 +44,17 @@ Les thèmes et dessins de l'interface hérités de MathEOS ne sont pas encore en
 mvn -B clean package
 ```
 
-Les versions portables publiées par ce dépôt ciblent **Windows uniquement**. Le workflow GitHub Actions publie l'artefact `Maths11-portable-Windows` dans **Actions → Artifacts**. Il contient `Maths11.jar`, les dossiers `Langues`, `Themes`, `images`, le script de dialogue Windows, les licences et son runtime Java 17 autonome. Extraire une seule fois l'artefact puis lancer `run-windows.bat` ; aucune installation préalable de Java n'est requise. Les dialogues de profils utilisent Windows PowerShell et Windows Forms, intégrés aux versions Windows prises en charge. Le fichier `.bat` conserve la fenêtre ouverte pour afficher les erreurs. Les ZIP d'artefact contiennent directement les fichiers de Maths11, sans ZIP Maths11 imbriqué.
+Les versions portables publiées par ce dépôt ciblent **Windows uniquement**. Le workflow GitHub Actions publie l'artefact `Maths11-portable-Windows` dans **Actions → Artifacts**. Il contient `Maths11.jar`, les dossiers `Langues`, `Themes`, `images`, les scripts Windows (dialogue de fichiers, mesures), les licences et son runtime Java 17 autonome. Extraire une seule fois l'artefact puis lancer `run-windows.bat` ; aucune installation préalable de Java n'est requise. Les dialogues de profils utilisent Windows PowerShell et Windows Forms, intégrés aux versions Windows prises en charge. Le fichier `.bat` conserve la fenêtre ouverte pour afficher les erreurs. Les ZIP d'artefact contiennent directement les fichiers de Maths11, sans ZIP Maths11 imbriqué.
 
 Les données utilisateur et les fichiers de sauvegarde restent hors du dossier portable.
 
 ## Tests et vérifications
 
-`mvn test` exécute les tests de conversion Markdown et de présence de JAXB. Le workflow Windows compile sous Java 8, construit le runtime autonome Java 17 et publie l'artefact Windows. Les tests interactifs de l'interface et les tests prolongés de stabilité, mémoire/batterie et fermeture doivent encore être effectués sur un vrai PC Windows ; le dépôt ne prétend pas remplacer ces vérifications matérielles.
+`mvn test` exécute les tests automatiques : conversion Markdown, présence de JAXB, fichiers de profil, cahiers multiples, thèmes et détection du réglage clair/sombre, taille des textes, mode diagnostic.
+
+Le workflow Windows compile et teste sous Java 8, construit le runtime autonome Java 17, puis lance l'application portable sur le bureau de la machine de construction, une fois en thème clair et une fois en thème sombre, pendant 40 secondes. Il échoue si l'application s'arrête ou si le look and feel moderne ne s'installe pas, et publie les relevés et les captures d'écran dans l'artefact `Maths11-desktop-check`.
+
+Ces contrôles ne remplacent pas un essai sur un vrai PC : les séances prolongées, la batterie et la relecture visuelle sous Windows 11 restent à faire (voir `docs/MESURES.md` et `TODO.md`).
 
 ## Licence
 

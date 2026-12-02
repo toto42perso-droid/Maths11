@@ -131,6 +131,10 @@ public class Bouton extends JPanel implements ProportionalComponent {
         bouton.setFocusable(false);
 //        bouton.setBackground(ColorManager.get("color button background"));
         bouton.setForeground(ColorManager.get("color button foreground"));
+        // Un thème peut imposer un fond de bouton : les icônes, dessinées en traits sombres, restent ainsi lisibles sur un thème sombre.
+        if(matheos.IHM.getThemeElement("color button tile") != null) {
+            bouton.setBackground(ColorManager.get("color button tile"));
+        }
 
         //active la touche enter pour les boutons
         bouton.registerKeyboardAction(

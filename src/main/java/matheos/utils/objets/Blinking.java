@@ -37,41 +37,63 @@
 
 package matheos.utils.objets;
 
-import matheos.utils.managers.ColorManager;
 import java.awt.Color;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import javax.swing.BorderFactory;
 import javax.swing.JComponent;
+import javax.swing.SwingUtilities;
+import javax.swing.Timer;
 import javax.swing.border.EtchedBorder;
+import matheos.Configuration;
+import matheos.utils.managers.ColorManager;
 
 /**
- * Classe permettant de faire clignoter un cadre rouge autour d'un composant Swing
+ * Signale un composant Swing par un cadre rouge. Le cadre clignote si les animations sont autorisées
+ * dans les préférences d'affichage ; sinon il reste affiché sans clignoter.
+ * Toutes les modifications du composant sont faites sur le fil d'exécution de Swing.
  * @author François Billioud
  */
-public class Blinking extends Thread {
-    private volatile boolean continuer=true;
-    private JComponent composant;
-    public Blinking(JComponent composant) {this.composant = composant;}
-    @Override
-    public void run() {
-        while(continuer) {
-            composant.setBorder(BorderFactory.createEtchedBorder(EtchedBorder.RAISED, Color.red, Color.red.brighter()));
-            try {
-                Thread.sleep(500);
-            } catch (InterruptedException ex) {
-                Logger.getLogger(Loading.class.getName()).log(Level.SEVERE, null, ex);
-                break;
-            }
-            composant.setBorder(BorderFactory.createEtchedBorder(EtchedBorder.RAISED, ColorManager.transparent(), ColorManager.transparent()));
-            try {
-                Thread.sleep(500);
-            } catch (InterruptedException ex) {
-                Logger.getLogger(Loading.class.getName()).log(Level.SEVERE, null, ex);
-                break;
-            }
-        }
+public class Blinking {
+    private static final int PERIODE_MS = 500;
+    private final JComponent composant;
+    private final Timer minuteur;
+    private boolean visible = false;
+    private volatile boolean arrete = false;
+
+    public Blinking(JComponent composant) {
+        this.composant = composant;
+        this.minuteur = new Timer(PERIODE_MS, new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {basculer();}
+        });
     }
-    public void arreter() {continuer=false;}
-    //public void demarrer() {continuer=true;if(!isAlive()) this.start();}
+
+    private void basculer() {
+        visible = !visible;
+        Color c1 = visible ? Color.red : ColorManager.transparent();
+        Color c2 = visible ? Color.red.brighter() : ColorManager.transparent();
+        composant.setBorder(BorderFactory.createEtchedBorder(EtchedBorder.RAISED, c1, c2));
+    }
+
+    /** Affiche le cadre ; peut être appelé depuis n'importe quel fil d'exécution. */
+    public void start() {
+        arrete = false;
+        Runnable demarrage = new Runnable() {
+            @Override
+            public void run() {
+                if(arrete) {return;}
+                visible = false;
+                basculer();//le cadre rouge apparaît tout de suite
+                if(Configuration.animationsActives()) {minuteur.start();}
+            }
+        };
+        if(SwingUtilities.isEventDispatchThread()) {demarrage.run();} else {SwingUtilities.invokeLater(demarrage);}
+    }
+
+    /** Arrête le clignotement. Le cadre est laissé tel quel : l'appelant le retire s'il le souhaite. */
+    public void arreter() {
+        arrete = true;
+        minuteur.stop();
+    }
 }

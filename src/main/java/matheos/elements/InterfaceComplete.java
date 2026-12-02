@@ -46,6 +46,7 @@ import matheos.utils.boutons.ActionComplete;
 import matheos.utils.interfaces.Editable;
 import matheos.utils.interfaces.Undoable;
 import matheos.utils.managers.ColorManager;
+import matheos.utils.managers.LaFModerne;
 import matheos.utils.managers.CursorManager;
 import matheos.utils.managers.FontManager;
 import java.awt.BorderLayout;
@@ -159,30 +160,66 @@ public class InterfaceComplete {
         changeCursors();
     }
 
+    /** Clés de couleur posées par le thème précédent : elles sont retirées avant d'en charger un autre. */
+    private static final java.util.Set<String> CLES_LAF_DU_THEME = new java.util.HashSet<>();
+
+    private static String classeLaF(String laf) {
+        for(UIManager.LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
+            //récupère le look and feel lu dans le fichier de thème
+            if(info.getClassName().toLowerCase().contains(laf)) {return info.getClassName();}
+        }
+        return UIManager.getCrossPlatformLookAndFeelClassName();
+    }
+
+    private static void installerLaFJava(String classe) {
+        try {
+            UIManager.setLookAndFeel(classe);
+        } catch(ClassNotFoundException | InstantiationException | IllegalAccessException | UnsupportedLookAndFeelException e) {
+            Logger.getLogger(Fenetre.class.getName()).log(Level.SEVERE, null, e);
+        }
+    }
+
     private void chargerLaF(String LaF) {
+        // Les réglages du thème précédent ne doivent pas déteindre sur le nouveau (ex : couleurs Nimbus sous FlatLaf).
+        for(String cle : CLES_LAF_DU_THEME) {UIManager.put(cle, null);}
+        CLES_LAF_DU_THEME.clear();
+
+        // Lecture du bloc « laf » du thème : réglages du look and feel, et variables de couleur (clés en « @ »).
+        java.util.Map<String, Object> reglages = new java.util.LinkedHashMap<>();
+        java.util.Map<String, String> variables = new java.util.LinkedHashMap<>();
+        for(String s : IHM.getThemeElementBloc("laf")) {
+            String[] T = s.split("::");
+            if(T.length!=2) {continue;}
+            String cle = T[0].trim(), valeur = T[1].trim();
+            if(cle.startsWith("@")) {variables.put(cle, valeur);}
+            else if(valeur.startsWith("#")) {reglages.put(cle, new javax.swing.plaf.ColorUIResource(ColorManager.getColorFromHexa(valeur)));}
+            else if(valeur.equals("true") || valeur.equals("false")) {reglages.put(cle, Boolean.valueOf(valeur));}
+            else if(valeur.matches("-?\\d+")) {reglages.put(cle, Integer.valueOf(valeur));}
+        }
+
+        // Préférence « animations » : elle règle aussi les effets propres au look and feel.
+        boolean animations = matheos.Configuration.animationsActives();
+        System.setProperty("flatlaf.animation", String.valueOf(animations));
 
         //charge le L&F
-        UIManager.LookAndFeelInfo plafinfo[] = UIManager.getInstalledLookAndFeels();
-        boolean LaFfound=false;
-        int LaFindex=0;
-
-        for (int look = 0; look < plafinfo.length && !LaFfound; look++)
-        {//récupère le look and feels lu dans le fichie de thème
-            if(plafinfo[look].getClassName().toLowerCase().contains(LaF))
-            {
-                LaFfound=true;
-                LaFindex=look;
+        if(LaFModerne.estModerne(LaF)) {
+            boolean installe = false;
+            try {
+                installe = LaFModerne.installer(LaF, variables);
+            } catch(LinkageError | RuntimeException e) {
+                Logger.getLogger(Fenetre.class.getName()).log(Level.WARNING, "Look and feel moderne indisponible", e);
             }
+            // Bibliothèque absente ou inutilisable : on démarre quand même, avec le look and feel d'origine.
+            if(!installe) {installerLaFJava(classeLaF("nimbus"));}
+        } else {
+            installerLaFJava(classeLaF(LaF));
         }
-
-        try {
-            if(LaFfound) {
-                UIManager.setLookAndFeel(plafinfo[LaFindex].getClassName());
-            }
-            else {UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());}
-        }
-        catch(ClassNotFoundException | InstantiationException | IllegalAccessException | UnsupportedLookAndFeelException e){
-            Logger.getLogger(Fenetre.class.getName()).log(Level.SEVERE, null, e);
+        // La préférence « taille des textes » s'applique aussi à la police par défaut du look and feel moderne.
+        int echelle = matheos.Configuration.getEchelleInterface();
+        Font policeParDefaut = UIManager.getLookAndFeelDefaults().getFont("defaultFont");
+        if(policeParDefaut != null && echelle != 100) {
+            UIManager.put("defaultFont", new javax.swing.plaf.FontUIResource(policeParDefaut.deriveFont(policeParDefaut.getSize2D() * echelle / 100f)));
+            CLES_LAF_DU_THEME.add("defaultFont");
         }
         UIManager.getLookAndFeel().getDefaults().put("ToolTip.font", TOOLTIP_FONT);
         ToolTipManager.sharedInstance().setInitialDelay(0);
@@ -190,22 +227,23 @@ public class InterfaceComplete {
         UIManager.put("ToolTip.font", TOOLTIP_FONT);
         UIManager.put("OptionPane.messageFont", OPTION_PANE_MESSAGE_FONT);
         UIManager.put("OptionPane.buttonFont", OPTION_PANE_BUTTON_FONT);
-        String[] lafParameters = IHM.getThemeElementBloc("laf");
-        for(String s : lafParameters) {
-            String[] T = s.split("::");
-            if(T.length==2) UIManager.put(T[0], ColorManager.getColorFromHexa(T[1]));
+        // Les boutons des dialogues standard suivent la langue du logiciel et non celle du système.
+        String[][] boutons = {{"OptionPane.okButtonText", "ok"}, {"OptionPane.cancelButtonText", "cancel"}, {"OptionPane.yesButtonText", "yes"}, {"OptionPane.noButtonText", "no"}};
+        for(String[] bouton : boutons) {
+            String texte = matheos.utils.managers.Traducteur.traduire(bouton[1]);
+            if(texte != null && !texte.isEmpty()) {UIManager.put(bouton[0], texte);}
         }
-//        UIManager.put("nimbusFocus", Color.RED);//couleur du cadre autour de l'élément porteur du focus
-//        UIManager.put("nimbusInfoBlue", Color.RED);
-//        UIManager.put("control", new Color(255,128,0));//couleur de l'arriere du splitPane
-//        UIManager.put("nimbusBase", new Color(200,130,0));//Couleur générale des JTabbedPane
-//        UIManager.put("nimbusBlueGrey", new Color((float)0.5,(float)0.5,(float)1.,(float)0.5));//Couleur générale des fonds
-//        UIManager.put("nimbusBlueGrey", new Color(255,255,255));//Couleur générale des fonds
-//        UIManager.put("nimbusSelection", new Color(200,0,00));//couleur du menu selectionné
-//        UIManager.put("nimbusSelectionBackground", new Color(200,200,00));//Couleur de l'item comboBox survolé
-//        UIManager.put("nimbusLightBackground", new Color(0,200,00));//Couleur du fond des champs de texte
-//        UIManager.put("textForeground", new Color(0,200,00));//Couleur des traits
-//        UIManager.put("TabbedPane.background", new Color(0,200,00));
+        // La barre de menus reste sous la barre de titre : elle porte aussi les boutons d'édition.
+        UIManager.put("TitlePane.menuBarEmbedded", Boolean.FALSE);
+        // Clignotement du curseur de saisie dans tous les champs de texte.
+        Integer clignotement = animations ? null : Integer.valueOf(0);
+        for(String champ : new String[] {"TextField", "FormattedTextField", "PasswordField", "TextArea", "TextPane", "EditorPane"}) {
+            UIManager.put(champ + ".caretBlinkRate", clignotement);
+        }
+        for(java.util.Map.Entry<String, Object> reglage : reglages.entrySet()) {
+            UIManager.put(reglage.getKey(), reglage.getValue());
+            CLES_LAF_DU_THEME.add(reglage.getKey());
+        }
     }
 
     private void changeCursors() {

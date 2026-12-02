@@ -96,6 +96,8 @@ public abstract class Onglet extends JPanel implements Undoable, Enregistrable {
         //setFocusable(true);
         changeModeListener = new ChangeModeListener(mode);
         addMouseListener(changeModeListener);
+        // Le contenu d'un onglet est du papier : il reste clair sous un thème sombre.
+        matheos.utils.managers.PapierClair.installer(this);
     }
 
     public BarreOutils getBarreOutils() {

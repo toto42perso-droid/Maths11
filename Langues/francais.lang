@@ -17,7 +17,25 @@ edit::Edition
 option::Options
 help::Aide
 
-theme::Thème d'affichage
+theme::Affichage...
+theme description::Thème clair ou sombre, taille des textes, animations
+display preferences title::Affichage
+display theme::Thème
+display theme help::Automatique : clair ou sombre selon le réglage du système, lu au lancement.
+display scale::Taille des textes de l'interface
+display scale 85::Petite
+display scale 100::Normale
+display scale 115::Grande
+display scale 130::Très grande
+display animations::Animations (clignotements)
+display animations help::Sans animation, le curseur de saisie et les cadres d'aide restent fixes.
+theme name systeme::Automatique (suit le système)
+theme name clair::Clair
+theme name sombre::Sombre
+theme name default::Classique MathEOS
+theme name blue::Classique bleu
+theme name orange::Classique orange
+theme name matheos::Classique foncé
 language::Langue
 manage notebooks::Mes cahiers...
 manage notebooks description::Ouvrir, créer, renommer ou supprimer un cahier

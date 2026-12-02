@@ -324,10 +324,10 @@ public abstract class OngletTexte extends OngletCours {
 
         //on gère l'état du bouton de création
 //        creation.setEnabled(true);//On active le bouton de création uniquement
+        if(blinking != null) {blinking.arreter();}
         if(b) {
             blinking = new Blinking(creation);blinking.start();
         } else {
-            blinking.arreter();
             creation.setBorder(null);
         }
     }

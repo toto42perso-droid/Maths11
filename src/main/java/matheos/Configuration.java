@@ -52,6 +52,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import matheos.utils.managers.CursorManager;
 import matheos.utils.managers.FontManager;
+import matheos.utils.managers.ThemeSysteme;
 
 /**
  * Gère le matching entre la configuration par défaut, les paramètres de la
@@ -73,6 +74,10 @@ public final class Configuration {
     private static final String USER_PARAMETERS_FILENAME = "user.ini";  //adresse configuration initiale du logiciel
     private static final String THEME_DEFAULT = "default";              //theme par defaut
     private static final String LANGUE_DEFAULT = "francais";            //langue par defaut
+    private static final String PREF_ANIMATIONS = "animations";         //préférence : animations de l'interface
+    private static final String PREF_ECHELLE = "echelleInterface";      //préférence : taille des textes de l'interface
+    private static final String MARQUE_APPARENCE = "apparence";         //présent dès que le thème a été enregistré par cette version
+    private static String themeCharge = THEME_DEFAULT;                  //fichier de thème actuellement fusionné dans fSources
 
     private static String dossierCourant = null;   //contient le dossier parent du fichier en cours d'utilisation
     private static final FichierConfig userConfig;       //contient les paramètres du dernier utilisateur. Il contient toujours le thème et la langue actuellement utilisés par l'interface
@@ -170,19 +175,66 @@ public final class Configuration {
     }
     public static FichierML getFichierLangue() {return fLangue;}
 
+    /** Vrai si le fichier de thème existe dans le dossier des thèmes. */
+    private static boolean themeExiste(String fichier) {
+        return new File(getDossierThemes() + fichier + "." + Adresse.EXTENSION_THEME).isFile();
+    }
+
+    /**
+     * Interprète un thème lu dans un fichier écrit avant l'arrivée des thèmes clair et sombre :
+     * le thème d'origine, qui n'était pas un choix, devient le thème automatique.
+     */
+    private static String themeHerite(String theme) {
+        return theme == null || theme.isEmpty() || THEME_DEFAULT.equals(theme) ? ThemeSysteme.AUTO : theme;
+    }
+
     static void setTheme(String theme) {
-        if (!getTheme().equals(theme)) {
-            if(!getTheme().equals(THEME_DEFAULT)) {fSources.chargement();}//On réinitialise les sources par défaut (fSource étant final, il point toujours vers le fichier par défaut)
-            if(!theme.equals(THEME_DEFAULT)) {//on modifie les données avec celles du nouveau fichier
-                fSources.fusionner(new FichierML(getDossierThemes()+ theme + "." + Adresse.EXTENSION_THEME));
+        if(theme == null || theme.isEmpty()) {theme = ThemeSysteme.AUTO;}
+        String fichier = ThemeSysteme.resoudre(theme);
+        if(!themeExiste(fichier)) {
+            // Thème inconnu sur cet ordinateur (profil venu d'ailleurs, fichier supprimé) : on ne bloque pas le lancement.
+            System.out.println("theme "+fichier+" not found");
+            theme = ThemeSysteme.AUTO;
+            fichier = ThemeSysteme.resoudre(theme);
+            if(!themeExiste(fichier)) {theme = THEME_DEFAULT; fichier = THEME_DEFAULT;}
+        }
+        if(!fichier.equals(themeCharge)) {
+            if(!themeCharge.equals(THEME_DEFAULT)) {fSources.chargement();}//On réinitialise les sources par défaut (fSource étant final, il point toujours vers le fichier par défaut)
+            if(!fichier.equals(THEME_DEFAULT)) {//on modifie les données avec celles du nouveau fichier
+                fSources.fusionner(new FichierML(getDossierThemes()+ fichier + "." + Adresse.EXTENSION_THEME));
                 String[] customFonts = fSources.getContenuBloc("custom fonts");
                 for(String font : customFonts) {FontManager.loadFont(font);}
                 CursorManager.reloadCursors();
             }
+            themeCharge = fichier;
+        }
+        if(!theme.equals(getTheme())) {
             userConfig.setProperty("theme", theme);
             if(profil!=null) profil.setTheme(theme);
         }
     }
+
+    /** Nom du fichier de thème réellement chargé (« clair » ou « sombre » quand le thème choisi est automatique). */
+    public static String getThemeCharge() {return themeCharge;}
+
+    /** Vrai si les animations de l'interface (clignotements) sont autorisées. */
+    public static boolean animationsActives() {return !"false".equals(userConfig.getProperty(PREF_ANIMATIONS));}
+    static void setAnimationsActives(boolean actives) {userConfig.setProperty(PREF_ANIMATIONS, String.valueOf(actives));}
+
+    /** Tailles proposées pour les textes des menus, des boutons et des dialogues, en pourcentage. */
+    public static final int[] ECHELLES_INTERFACE = {85, 100, 115, 130};
+
+    /** Taille des textes de l'interface, en pourcentage de la taille prévue par le thème. */
+    public static int getEchelleInterface() {
+        try {
+            int echelle = Integer.parseInt(String.valueOf(userConfig.getProperty(PREF_ECHELLE)).trim());
+            return Math.max(ECHELLES_INTERFACE[0], Math.min(ECHELLES_INTERFACE[ECHELLES_INTERFACE.length-1], echelle));
+        } catch(NumberFormatException ex) {
+            return 100;
+        }
+    }
+    static void setEchelleInterface(int echelle) {userConfig.setProperty(PREF_ECHELLE, String.valueOf(echelle));}
+
     static public FichierML getFichierTheme() {return fSources;}
 
 //    private static String getDonneeConfig(String s) {return userConfig.getContenu(s); }
@@ -210,7 +262,7 @@ public final class Configuration {
                 System.out.println(installConfigFile+" not found");
                 Map<String, String> properties = new HashMap<>();
                 properties.put("langue", LANGUE_DEFAULT);
-                properties.put("theme", THEME_DEFAULT);
+                properties.put("theme", ThemeSysteme.AUTO);
                 properties.put("dossierThemes", "Themes"+Adresse.separatorChar);
                 properties.put("dossierLangues", "Langues"+Adresse.separatorChar);
                 properties.put("dossierUtilisateur", System.getProperty("user.home")+Adresse.separatorChar+"Maths11"+Adresse.separatorChar);
@@ -244,14 +296,20 @@ public final class Configuration {
             properties.put("profil", "default");
             properties.put("langue", LANGUE_DEFAULT);//langue actuel
             properties.put("theme", THEME_DEFAULT);//theme actuel
+            properties.put(MARQUE_APPARENCE, "1");
             properties.put("dossierUtilisateur", installConfig.getProperty("dossierUtilisateur"));
             userConfig.setProperties(properties);
             setLangue(installConfig.getProperty("langue"));
-            setTheme(installConfig.getProperty("theme"));
+            setTheme(themeHerite(installConfig.getProperty("theme")));
         } else {
             //HACK userConfig doit toujours refléter exactement le Theme et la langue actuels.
             String userLangue = userConfig.getProperty("langue");
             String userTheme = userConfig.getProperty("theme");
+            if(userConfig.getProperty(MARQUE_APPARENCE) == null) {
+                // Préférences écrites par une version sans thème clair ni sombre.
+                userTheme = themeHerite(userTheme);
+                userConfig.setProperty(MARQUE_APPARENCE, "1");
+            }
             userConfig.setProperty("langue", LANGUE_DEFAULT);//langue actuel
             userConfig.setProperty("theme", THEME_DEFAULT);//theme actuel
             //On charge le thème et la langue de l'utilisateur

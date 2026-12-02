@@ -52,6 +52,10 @@ public class DataProfil extends DataObject implements Serializable {
     static final String VERSION = "version";
     private static final String THEME = "theme";
     private static final String LANGUE = "langue";
+    /** Thème choisi sous Maths11 ; le champ historique {@link #THEME} reste lisible par MathEOS. */
+    private static final String THEME_MATHS11 = "_maths11_theme";
+    private static final String THEME_ORIGINE = "default";
+    private static final java.util.Set<String> THEMES_HISTORIQUES = new java.util.HashSet<>(java.util.Arrays.asList("default", "blue", "orange", "matheos"));
     static final String NOM = "nom";
     static final String PRENOM = "prenom";
     static final String NIVEAU = "niveau";
@@ -74,7 +78,16 @@ public class DataProfil extends DataObject implements Serializable {
 
     public long getVersion() {return Long.parseLong(getElement(VERSION));}
     public static long getCurrentVersionID() {return serialVersionUID;}
-    public String getTheme() {return getElement(THEME);}
+    /**
+     * Thème choisi pour ce profil. Un profil qui n'a jamais reçu de choix sous Maths11 et qui porte le thème
+     * d'origine de MathEOS est affiché avec le thème automatique (clair ou sombre selon le système).
+     */
+    public String getTheme() {
+        String choix = getElement(THEME_MATHS11);
+        if(choix != null && !choix.isEmpty()) {return choix;}
+        String ancien = getElement(THEME);
+        return ancien == null || ancien.isEmpty() || THEME_ORIGINE.equals(ancien) ? matheos.utils.managers.ThemeSysteme.AUTO : ancien;
+    }
     public String getLangue() {return getElement(LANGUE);}
     public String getNom() {return getElement(NOM);}
     public String getPrenom() {return getElement(PRENOM);}
@@ -85,7 +98,14 @@ public class DataProfil extends DataObject implements Serializable {
     public int getLastNotificationID() {return getElement(LAST_NOTIFICATION_ID)==null ? 0 : Integer.parseInt(getElement(LAST_NOTIFICATION_ID));}
 
     private void setVersion(long version) {putElement(VERSION, version+"");}
-    public void setTheme(String theme) {putElement(THEME, theme);}
+    /**
+     * Enregistre le thème choisi. Le champ historique ne reçoit que des thèmes connus de MathEOS,
+     * afin qu'une ancienne version puisse toujours ouvrir le profil.
+     */
+    public void setTheme(String theme) {
+        putElement(THEME_MATHS11, theme);
+        putElement(THEME, THEMES_HISTORIQUES.contains(theme) ? theme : THEME_ORIGINE);
+    }
     public void setLangue(String langue) {putElement(LANGUE, langue);}
     public void setLastNotificationID(int id) {putElement(LAST_NOTIFICATION_ID, id+"");sauvegarder();}
     //paramètres
@@ -97,7 +117,7 @@ public class DataProfil extends DataObject implements Serializable {
         putElement(CLASSE_ID,classeID);
 
         putElement(LANGUE,langue);
-        putElement(THEME, theme);
+        setTheme(theme);
 
         putElement(VERSION, serialVersionUID+"");
     }

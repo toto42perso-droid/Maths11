@@ -39,6 +39,13 @@
 			<scope>test</scope>
 		</dependency>
 
+		<!-- FlatLaf : look and feel moderne (thèmes Windows 11 clair et sombre), compatible Java 8. -->
+		<dependency>
+			<groupId>com.formdev</groupId>
+			<artifactId>flatlaf</artifactId>
+			<version>3.5.4</version>
+		</dependency>
+
 		<!-- JAXB was included in Java 8 but is absent from Java 11+ runtimes. -->
 		<dependency>
 			<groupId>javax.xml.bind</groupId>

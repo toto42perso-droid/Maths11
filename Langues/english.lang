@@ -17,7 +17,25 @@ edit::Edit
 option::Options
 help::Help
 
-theme::Theme
+theme::Display...
+theme description::Light or dark theme, text size, animations
+display preferences title::Display
+display theme::Theme
+display theme help::Automatic: light or dark according to the system setting, read at startup.
+display scale::Interface text size
+display scale 85::Small
+display scale 100::Normal
+display scale 115::Large
+display scale 130::Extra large
+display animations::Animations (blinking)
+display animations help::Without animations, the text cursor and the help frames stay still.
+theme name systeme::Automatic (follows the system)
+theme name clair::Light
+theme name sombre::Dark
+theme name default::Classic MathEOS
+theme name blue::Classic blue
+theme name orange::Classic orange
+theme name matheos::Classic dark
 language::Language
 manage notebooks::My notebooks...
 manage notebooks description::Open, create, rename or delete a notebook

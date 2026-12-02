@@ -213,6 +213,24 @@ public final class IHM {
     }
 
     /**
+     * Applique les préférences d'affichage. L'interface est reconstruite, ce qui demande d'abord
+     * de mettre le travail en cours à l'abri (enregistrement proposé à l'utilisateur).
+     */
+    static void appliquerAffichage(String theme, int echelle, boolean animations) {
+        boolean inchange = theme.equals(Configuration.getTheme())
+                && echelle == Configuration.getEchelleInterface()
+                && animations == Configuration.animationsActives();
+        if(inchange) {return;}
+        if(!saveChanges()) {return;}
+        Configuration.setEchelleInterface(echelle);
+        Configuration.setAnimationsActives(animations);
+        // Choisir de nouveau le thème automatique relit le réglage clair/sombre du système.
+        matheos.utils.managers.ThemeSysteme.oublier();
+        Configuration.setTheme(theme);
+        if (interfaceMathEOS != null) { resetInterface(); }
+    }
+
+    /**
      * Renvoie la chaine lue dans le fichier de thème pour la balise spécifiée
      * @param balise clé à chercher dans le fichier de thème
      * @return la chaine lue, ou null si non trouvée
@@ -1128,14 +1146,7 @@ public final class IHM {
 
         @Override
         public void actionPerformed(ActionEvent e) {
-            String[] themes = (new Adresse(Configuration.getDossierThemes())).listeNomFichiers(Adresse.EXTENSION_THEME);
-            String title = Traducteur.traduire("dialog theme title");
-            String message = Traducteur.traduire("dialog theme message");
-            String theme = (String) JOptionPane.showInputDialog(null, message,
-                title, JOptionPane.QUESTION_MESSAGE, null,
-                themes, // Array of choices
-                Configuration.getTheme()); // Initial choice
-            if(theme!=null) setTheme(theme);
+            PreferencesAffichage.afficher(getMainWindow());
         }
     }
 

@@ -57,10 +57,39 @@ public abstract class FontManager {
         return get(balise,Font.PLAIN);
     }
 
+    /**
+     * Polices du contenu des documents : leur taille fait partie du travail de l'élève et se règle avec le zoom,
+     * elles ne suivent donc pas la préférence « taille des textes de l'interface ».
+     */
+    private static final String[] POLICES_DE_CONTENU = {
+        "font text editor", "font math component", "font dialog math", "font graphic", "font repere", "font table"
+    };
+
+    static boolean estPoliceDeContenu(String balise) {
+        for(String prefixe : POLICES_DE_CONTENU) {
+            if(balise.startsWith(prefixe)) {return true;}
+        }
+        return false;
+    }
+
+    /**
+     * Échelle retenue pour une police d'interface. Les éléments des menus déroulants, déjà très grands,
+     * ne sont pas agrandis : un menu plus haut que l'écran ne serait plus utilisable.
+     */
+    static int echellePour(String balise, int echelle) {
+        return "font item menubar".equals(balise) ? Math.min(echelle, 100) : echelle;
+    }
+
+    /** Applique l'échelle (en pourcentage) à une taille de police d'interface, sans descendre sous 8 points. */
+    static int appliquerEchelle(int taille, int echelle) {
+        return Math.max(8, Math.round(taille * echelle / 100f));
+    }
+
     public static Font get(String balise, int type) {
         String[] T = IHM.getThemeElement(balise,true).split("/");
         String nom = T[0];
-        int taille = Integer.parseInt(T[1]);
+        int taille = Integer.parseInt(T[1].trim());
+        if(!estPoliceDeContenu(balise)) {taille = appliquerEchelle(taille, echellePour(balise, Configuration.getEchelleInterface()));}
         return new Font(nom, type, taille);
     }
 

@@ -171,7 +171,7 @@ public abstract class JMathTextPane extends JTextPane implements Editable, Undoa
 
 //        this.setContentType("text/html");
         setCaret(new ComposedTextCaret());
-        getCaret().setBlinkRate(500);
+        getCaret().setBlinkRate(matheos.Configuration.animationsActives() ? 500 : 0);
         addCaretListener(new StyleUpdater());
 
         undo = new CompositeUndoManager();

@@ -123,6 +123,8 @@ public abstract class Clavier extends JDialog {
             this.setFocusable(false);
             this.setFont(POLICE);
             this.setForeground(ColorManager.get("color button foreground"));
+            // Même fond que les boutons des barres d'outils : les touches restent lisibles sous un thème sombre.
+            if(matheos.IHM.getThemeElement("color button tile") != null) {this.setBackground(ColorManager.get("color button tile"));}
             DispatchMouseToParent dispatcher = new DispatchMouseToParent();
             this.addMouseListener(dispatcher);
             this.addMouseMotionListener(dispatcher);

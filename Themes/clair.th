@@ -1,0 +1,66 @@
+=== PARAMETERS ===
+laf::flatlaf-light
+
+===== COLOR ======
+-- laf --
+Les clés commençant par @ sont les couleurs de base du look and feel : les autres couleurs en sont dérivées.
+Les autres clés sont des réglages Swing. La page des cahiers reste blanche dans les deux thèmes,
+parce que les couleurs d'encre des élèves sont enregistrées dans leurs documents.
+laf<
+@background::#f3f3f3
+@foreground::#1a1a1a
+@accentColor::#005fb8
+@menuBackground::#f9f9f9
+MenuBar.selectionBackground::#e5e5e5
+Menu.selectionBackground::#e5e5e5
+MenuItem.selectionBackground::#e5e5e5
+CheckBoxMenuItem.selectionBackground::#e5e5e5
+RadioButtonMenuItem.selectionBackground::#e5e5e5
+MenuBar.background::#f3f3f3
+TitlePane.background::#f3f3f3
+MenuBar.selectionForeground::#1a1a1a
+Menu.selectionForeground::#1a1a1a
+MenuItem.selectionForeground::#1a1a1a
+CheckBoxMenuItem.selectionForeground::#1a1a1a
+RadioButtonMenuItem.selectionForeground::#1a1a1a
+MenuItem.acceleratorSelectionForeground::#1a1a1a
+Component.arc::8
+Button.arc::8
+CheckBox.arc::6
+TextComponent.arc::6
+ScrollBar.thumbArc::999
+ScrollBar.width::14
+Component.focusWidth::1
+Component.innerFocusWidth::1
+Button.default.boldText::false
+TabbedPane.tabHeight::40
+TabbedPane.showTabSeparators::false
+TitlePane.unifiedBackground::false
+ToggleButton.selectedBackground::#cfe4f7
+ToggleButton.selectedForeground::#000000
+TextPane.background::#ffffff
+TextPane.foreground::#000000
+TextPane.caretForeground::#000000
+TextPane.selectionBackground::#cfe4f7
+TextPane.selectionForeground::#000000
+TextPane.inactiveForeground::#6e6e6e
+EditorPane.background::#ffffff
+EditorPane.foreground::#000000
+EditorPane.caretForeground::#000000
+EditorPane.selectionBackground::#cfe4f7
+EditorPane.selectionForeground::#000000
+>
+-- interface --
+color window background::0xfff3f3f3
+color splitpane border::0xffe0e0e0
+color down bar::0xfff3f3f3
+color down bar border::0xffe0e0e0
+color menu bar background::0xfff3f3f3
+color menu background::0xfff3f3f3
+color menu foreground::0xff1a1a1a
+color menu border::0xfff3f3f3
+color tool bar background::0xfff9f9f9
+color tool bar border::0xffe0e0e0
+color separator::0xffe0e0e0
+color button foreground::0xff1a1a1a
+color button foreground rollover::0xff005fb8

@@ -36,7 +36,7 @@ Windows (PowerShell) :
 mvn -B clean package
 ```
 
-L'archive générée par le script est `target/Maths11-1.4.4.1-portable.zip`. Extraire directement son contenu puis lancer `run-windows.bat`, `run-linux.sh` ou `run-macos.command`. Une fois le JAR construit, il peut aussi être lancé directement avec `java -jar Maths11.jar`. Le workflow GitHub publie le **dossier portable décompressé**, plutôt que cette archive ZIP : l'archive téléchargée depuis **Actions → Artifacts** s'extrait une seule fois et contient directement le lanceur, le JAR et les ressources (aucun ZIP de Maths11 à l'intérieur).
+L'archive générée par le script est `target/Maths11-1.4.4.1-portable.zip`. Extraire directement son contenu puis lancer `run-linux.sh` ou `run-macos.command`. Une fois le JAR construit, il peut aussi être lancé avec `java -jar Maths11.jar` si Java est installé. Le workflow GitHub publie deux dossiers prêts à extraire dans **Actions → Artifacts** : `Maths11-portable-Windows` contient son propre runtime Java et se lance avec `run-windows.bat` ; `Maths11-portable-Linux` utilise le Java installé sur la machine. Chaque artefact est un seul téléchargement ZIP contenant directement les fichiers du dossier, sans ZIP Maths11 imbriqué.
 
 L'archive contient `Maths11.jar`, les dossiers `Langues`, `Themes`, `images` et les licences. Les données utilisateur et les fichiers de sauvegarde restent hors de ce dossier portable.
 

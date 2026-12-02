@@ -6,21 +6,58 @@ on:
   workflow_dispatch:
 
 jobs:
-  package:
+  linux-portable:
+    name: Linux portable app
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '8'
           cache: maven
       - name: Build and package portable app
         run: ./scripts/package-portable.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
-          name: Maths11-portable
-          # Upload the ready-to-run folder, not the ZIP. GitHub's artifact is itself
-          # a ZIP, so uploading the generated ZIP would make users unzip twice.
+          name: Maths11-portable-Linux
+          # Upload the ready-to-run folder, not the generated ZIP: GitHub artifacts
+          # are ZIP downloads themselves. This avoids a ZIP inside another ZIP.
+          path: target/Maths11-portable/
+          if-no-files-found: error
+
+  windows-portable:
+    name: Windows portable app (runtime included)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Build and test Maths11
+        run: mvn -B clean package
+      - name: Assemble self-contained Windows folder
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $stage = Join-Path $PWD 'target/Maths11-portable'
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          Copy-Item 'target/Maths11-1.4.4.1-with-dep.jar' (Join-Path $stage 'Maths11.jar')
+          foreach ($folder in @('Themes', 'Langues', 'images')) {
+            Copy-Item -Path $folder -Destination $stage -Recurse
+          }
+          Copy-Item -Path @('README.md', 'LICENSE.TXT', 'LICENSE_FR.TXT', 'TODO.md') -Destination $stage
+          Copy-Item 'scripts/run-windows.bat' -Destination $stage
+          $jlink = Join-Path $env:JAVA_HOME 'bin/jlink.exe'
+          & $jlink --add-modules ALL-MODULE-PATH --strip-debug --no-man-pages --no-header-files --compress=2 --output (Join-Path $stage 'runtime')
+          if ($LASTEXITCODE -ne 0) { throw "jlink failed with exit code $LASTEXITCODE" }
+          if (-not (Test-Path (Join-Path $stage 'runtime/bin/java.exe'))) { throw 'Bundled Java runtime was not created.' }
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Maths11-portable-Windows
+          # This folder contains Maths11.jar plus runtime/bin/java.exe. Downloading
+          # the Actions artifact gives one ZIP; its contents are ready to extract.
           path: target/Maths11-portable/
           if-no-files-found: error

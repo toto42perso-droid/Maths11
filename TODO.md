@@ -13,3 +13,4 @@
 - [x] Une sélection de fichier de profil invalide affiche désormais une erreur au lieu d'échouer silencieusement.
 - [x] Annuler l'enregistrement pendant la création d'un profil interrompt proprement le flux et revient au choix de départ.
 - [x] L'artefact téléchargeable GitHub contient directement le dossier portable. Pas de ZIP portable imbriqué dans l'archive d'artefact.
+- [x] Le paquet Windows embarque désormais un runtime Java autonome ; le lanceur garde la console ouverte et affiche les erreurs.

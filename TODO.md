@@ -1,0 +1,15 @@
+# Liste des tâches Maths11
+
+## À faire ensuite
+
+- [ ] **Importer et enregistrer les profils avec les boîtes de dialogue natives de Windows** (Explorateur Windows : Ouvrir/Importer et Enregistrer sous), et vérifier les filtres `.mts` / `.bmc`.
+- [ ] Permettre plusieurs cahiers indépendants par matière, avec gestion des chapitres.
+- [ ] Moderniser l'interface vers Windows 11 et proposer un thème clair/sombre qui suit le thème système.
+- [ ] Ajouter des préférences visuelles et rendre les animations désactivables.
+- [ ] Mesurer la stabilité, la mémoire et l'impact batterie sur de vrais PC Windows.
+
+## Corrigé dans cette passe
+
+- [x] Une sélection de fichier de profil invalide affiche désormais une erreur au lieu d'échouer silencieusement.
+- [x] Annuler l'enregistrement pendant la création d'un profil interrompt proprement le flux et revient au choix de départ.
+- [x] L'artefact téléchargeable GitHub contient directement le dossier portable. Pas de ZIP portable imbriqué dans l'archive d'artefact.

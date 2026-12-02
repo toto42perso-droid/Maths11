@@ -1,0 +1,26 @@
+name: Build portable Maths11
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+          cache: maven
+      - name: Build and package portable app
+        run: ./scripts/package-portable.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Maths11-portable
+          # Upload the ready-to-run folder, not the ZIP. GitHub's artifact is itself
+          # a ZIP, so uploading the generated ZIP would make users unzip twice.
+          path: target/Maths11-portable/
+          if-no-files-found: error

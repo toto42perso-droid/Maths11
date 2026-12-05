@@ -40,14 +40,8 @@ special fraction::images/elegance/Fraction.png
 special parenthese::images/elegance/Grande_Parenthese.png
 special equation::images/elegance/Systeme_Equation.png
 special angle mark::images/elegance/Chapeau_Angle.png
-special right angle::images/elegance/Angle_Droit.png
-special angle::images/elegance/Angle.png
-special equals::images/elegance/Longueurs_Egales.png
 
 -- Numeric pad --
-numeric x::images/elegance/x.png
-numeric y::images/elegance/y.png
-numeric a::images/elegance/a.png
 
 -- Bottom toolbar --
 contents::images/elegance/contents.png
@@ -79,12 +73,8 @@ text insert image::images/elegance/insert_image.png
 
 text correct::images/elegance/correction.png
 text correct background::no
-lesson export::images/elegance/export.png
-lesson export background::no
 lesson import::images/elegance/import.png
 lesson import background::no
-exercise export::images/elegance/export.png
-exercise export background::no
 exercise import::images/elegance/import.png
 exercise import background::no
 test comments::images/elegance/comments.png
@@ -135,7 +125,6 @@ graphic text background::no
 -- geometry --
 geometry half-line::images/elegance/halfline.png
 geometry arc::images/elegance/arc.png
-geometry mark background::no
 
 geometry construction::images/elegance/construction.png
 geometry construction background::no

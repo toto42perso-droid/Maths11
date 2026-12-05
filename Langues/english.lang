@@ -240,7 +240,6 @@ rename shortcut::ctrl+R
 -- lesson --
 new chapter description::Create a new chapter
 new chapter shortcut::ctrl+shift+C
-lesson export description::Export a chapter for sending
 lesson import description::Import a chapter from .mef file
 lesson import::Lesson into this notebook (.mef)...
 
@@ -248,7 +247,6 @@ lesson import::Lesson into this notebook (.mef)...
 new exercise description::Create a new exercise
 new exercise shortcut::ctrl+shift+E
 exercises of chapter::Chapter exercises
-exercise export description::Export your exercices for sending
 exercise import description::Import a sheet of exercises from .mef file
 exercise import::Exercise sheet into this notebook (.mef)...
 

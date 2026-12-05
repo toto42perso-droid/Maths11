@@ -44,7 +44,6 @@ graphic segment::images/moderne/sombre/graphic-segment.png
 graphic line::images/moderne/sombre/graphic-line.png
 geometry half-line::images/moderne/sombre/geometry-half-line.png
 geometry arc::images/moderne/sombre/geometry-arc.png
-geometry mark::images/moderne/sombre/geometry-mark.png
 graphic paint::images/moderne/sombre/graphic-paint.png
 graphic drag::images/moderne/sombre/graphic-drag.png
 graphic drag selected::images/moderne/sombre/graphic-drag-selected.png
@@ -55,8 +54,6 @@ geometry previous::images/moderne/sombre/geometry-previous.png
 geometry next::images/moderne/sombre/geometry-next.png
 geometry restart::images/moderne/sombre/geometry-restart.png
 geometry last::images/moderne/sombre/geometry-last.png
-function linear regression::images/moderne/sombre/function-linear-regression.png
-function interpolation::images/moderne/sombre/function-interpolation.png
 text bold::images/moderne/sombre/text-bold.png
 text italic::images/moderne/sombre/text-italic.png
 text underline::images/moderne/sombre/text-underline.png
@@ -80,9 +77,7 @@ icon color drawing2::images/moderne/sombre/icon-color-drawing2.png
 icon color drawing3::images/moderne/sombre/icon-color-drawing3.png
 icon color drawing4::images/moderne/sombre/icon-color-drawing4.png
 icon color drawing5::images/moderne/sombre/icon-color-drawing5.png
-lesson export::images/moderne/sombre/lesson-export.png
 lesson import::images/moderne/sombre/lesson-import.png
-exercise export::images/moderne/sombre/exercise-export.png
 exercise import::images/moderne/sombre/exercise-import.png
 test comments::images/moderne/sombre/test-comments.png
 test add solution::images/moderne/sombre/test-add-solution.png
@@ -130,12 +125,6 @@ special fraction::images/moderne/sombre/special-fraction.png
 special parenthese::images/moderne/sombre/special-parenthese.png
 special equation::images/moderne/sombre/special-equation.png
 special angle mark::images/moderne/sombre/special-angle-mark.png
-special right angle::images/moderne/sombre/special-right-angle.png
-special angle::images/moderne/sombre/special-angle.png
-special equals::images/moderne/sombre/special-equals.png
-numeric x::images/moderne/sombre/numeric-x.png
-numeric y::images/moderne/sombre/numeric-y.png
-numeric a::images/moderne/sombre/numeric-a.png
 accolade::images/moderne/sombre/accolade.png
 new profile::images/moderne/sombre/new-profile.png
 open profile::images/moderne/sombre/open-profile.png

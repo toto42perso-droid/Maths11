@@ -69,7 +69,6 @@ import matheos.utils.managers.PermissionManager;
 @SuppressWarnings("serial")
 public class OngletCahierDExercice extends OngletTexte {
     private final Bouton nouvelExercice;
-    private Bouton exporterCours;
     private Bouton importerCours;
 
     //XXX penser à supprimer ce système si les exercices deviennent indépendants
@@ -129,7 +128,6 @@ public class OngletCahierDExercice extends OngletTexte {
         if(isNouveauCahier()==b) {return;}
         super.setCahierViergeState(b);
         nouvelExercice.setEnabled(!b);
-        if(exporterCours!=null) exporterCours.setEnabled(!b);
     }
 
     private boolean outilsProfEnabled = false;
@@ -143,20 +141,13 @@ public class OngletCahierDExercice extends OngletTexte {
             outilsProfEnabled = activer;
 
             //création
-            if(activer) {
-                // L'export de ce cahier est la fonction Fichier > Exporter > Fichier Maths11 (.mef), la même pour tous.
-                exporterCours = null;
-            } else {
-                importerCours = addFonctionImport(new ActionImporterCours());
-            }
+            // L'export de ce cahier est la fonction Fichier > Exporter > Fichier Maths11 (.mef), la même pour tous.
+            if(!activer) {importerCours = addFonctionImport(new ActionImporterCours());}
             if(!outilsInitialises) {outilsInitialises = true;} else {
                 //nettoyage
                 if(activer) {
                     removeFonctionEchange(importerCours);
                     importerCours = null;
-                } else {
-                    getBarreOutils().removeComponent(exporterCours);
-                    exporterCours = null;
                 }
             }
             getBarreOutils().revalidate();
@@ -232,11 +223,6 @@ public class OngletCahierDExercice extends OngletTexte {
         }
     }
 
-    private class ActionExporterCours extends ActionComplete {
-        private ActionExporterCours() {super("exercise export");}
-        @Override
-        public void actionPerformed(ActionEvent e) {IHM.choixFichierExport(exporter());}
-    }
     private class ActionImporterCours extends ActionComplete {
         private ActionImporterCours() {super("exercise import");}
         @Override

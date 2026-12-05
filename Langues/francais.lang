@@ -239,7 +239,6 @@ rename shortcut::ctrl+R
 -- Cours --
 new chapter description::Crée un nouveau chapitre
 new chapter shortcut::ctrl+shift+C
-lesson export description::Exporter un cours pour l'envoyer
 lesson import description::Importer un cours depuis un fichier .mef
 lesson import::Cours dans ce cahier (.mef)...
 
@@ -247,7 +246,6 @@ lesson import::Cours dans ce cahier (.mef)...
 new exercise description::Crée un nouvel exercice
 new exercise shortcut::ctrl+shift+E
 exercises of chapter::Exercices du chapitre
-exercise export description::Exporter vos exercices pour les envoyer
 exercise import description::Importer une feuille d'exercices depuis un fichier .mef
 exercise import::Feuille d'exercices dans ce cahier (.mef)...
 

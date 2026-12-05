@@ -244,7 +244,7 @@ public class OngletCahierDEvaluation extends OngletTexte {
                 String date = DateFormat.getDateTimeInstance(DateFormat.LONG, DateFormat.MEDIUM, Locale.getDefault()).format(new Date());
                 String labelLastMod = Traducteur.traduire("test header last modified");
                 Component c = editeur.getComponentMap().get("12s");
-                if(c!=null) {
+                if(c instanceof JLabelText) {//un élément que le chargement n'a pas su relire reste tel quel
                     JLabelText lastMod = (JLabelText)c;
                     lastMod.setText(labelLastMod + " : "+date);
                 }
@@ -524,8 +524,10 @@ public class OngletCahierDEvaluation extends OngletTexte {
 
                 //rend la date éditable en cas de devoir maison
                 if(authorizations.get("hometest").equals(Boolean.TRUE)) {
-                    ((JLabelText)editeur.getComponentMap().get("11s")).setEditable(true);
-                    ((JLabelText)editeur.getComponentMap().get("12s")).setEditable(true);
+                    for(String id : new String[] {"11s", "12s"}) {
+                        Component date = editeur.getComponentMap().get(id);
+                        if(date instanceof JLabelText) {((JLabelText)date).setEditable(true);}
+                    }
                 }
             }
         });

@@ -139,7 +139,11 @@ public abstract class EditeurIO {
                     }
                     htmlElement = ((ComposantTexte)c).getHTMLRepresentation(svgAllowed, mathMLAllowed);
                 }
-                else {htmlElement = " ";System.out.println("composant non trouvé!");}
+                else {
+                    //Ne devrait plus arriver : le chargement garde un ComposantReserve pour chaque élément illisible.
+                    htmlElement = " ";
+                    System.out.println("element absent a l'enregistrement : " + spanID);
+                }
             }
             e.html(htmlElement);
         }
@@ -289,6 +293,9 @@ public abstract class EditeurIO {
                     else if(isHeader) {composant = JHeader.creerJHeaderFromHTML(html);}
                 }
                 if(composant==null && isMath) {composant = MathTools.creerJMathComponentFromHTML(html);}
+                //Une formule lisible mais impossible à dessiner échouerait plus bas, une fois sa balise retirée du
+                //document : elle serait alors perdue à l'enregistrement. On la fait donc dessiner ici, à blanc.
+                if(composant instanceof JMathComponent) {MathTools.essayerMiseEnPage((JMathComponent) composant);}
             } catch(Exception | LinkageError | StackOverflowError ex) {
                 BufferedImage image = null;
                 Data tp = null;

@@ -305,9 +305,6 @@ add('graphic line', lambda: line(2.5, 20, 21.5, 4, w=1.9) + dot(8.2, 15.2, 2.0, 
 add('geometry half-line', lambda: line(6, 17.5, 21.5, 4.6, w=1.9) + dot(6, 17.5, 2.3, 'acc'))
 add('geometry arc', lambda: line(18.5, 19, 5, 19, 'mute', 1.2, '1.6 2.2') + line(18.5, 19, 18.5, 5.5, 'mute', 1.2, '1.6 2.2')
     + p('M5 19 A13.5 13.5 0 0 1 18.5 5.5', w=1.9) + dot(18.5, 19, 2.0, 'acc'))
-add('geometry mark', lambda: p('M4.5 19.5 H21', w=1.8) + p('M18.6 17.1 L21 19.5 L18.6 21.9', w=1.8)
-    + p('M4.5 19.5 V3', w=1.8) + p('M2.1 5.4 L4.5 3 L6.9 5.4', w=1.8)
-    + ''.join(line(xx, 18.3, xx, 20.7, w=1.3) for xx in (9.3, 14.1)) + ''.join(line(3.3, yy, 5.7, yy, w=1.3) for yy in (9.9, 14.7)))
 add('graphic paint', palette)
 
 
@@ -328,10 +325,6 @@ add('geometry previous', lambda: p('M15.6 6 L7.4 12 L15.6 18 Z', 'acc', 1.8, 'ac
 add('geometry next', lambda: p('M8.4 6 L16.6 12 L8.4 18 Z', 'acc', 1.8, 'acc'))
 add('geometry restart', lambda: line(5.8, 6, 5.8, 18, 'acc', 2.4) + p('M18 6 L9.8 12 L18 18 Z', 'acc', 1.8, 'acc'))
 add('geometry last', lambda: line(18.2, 6, 18.2, 18, 'acc', 2.4) + p('M6 6 L14.2 12 L6 18 Z', 'acc', 1.8, 'acc'))
-add('function linear regression', lambda: line(3.5, 18.8, 20.5, 5.2, 'acc', 2.0)
-    + ''.join(dot(x, y, 1.5) for x, y in ((5.6, 14.2), (9.4, 16.2), (11.6, 10), (15.6, 11.6), (17.4, 5.2))))
-add('function interpolation', lambda: p('M4.5 7.5 C6 13 7.3 16.2 9 16.2 C11 16.2 12 13.6 14 12.6 C16.4 11.4 18 8.6 19.5 5', 'acc', 2.0)
-    + ''.join(dot(x, y, 1.7) for x, y in ((4.5, 7.5), (9, 16.2), (14, 12.6), (19.5, 5))))
 
 # -- text formatting
 add('text bold', lambda: txt('a', 12, 19, 23, bold=1.5))
@@ -366,9 +359,7 @@ for _key, _colour in SWATCHES.items():
     SIZES[_key] = ('0 0 40 20', 80, 40)
 
 # -- notebooks: import and export
-add('lesson export', lambda: over(doc, arrow_out))
 add('lesson import', lambda: over(doc, arrow_in))
-add('exercise export', lambda: over(lambda: doc(fill='accf', lines='acc'), arrow_out))
 add('exercise import', lambda: over(lambda: doc(fill='accf', lines='acc'), arrow_in))
 
 # -- tests
@@ -423,12 +414,6 @@ add('special parenthese', lambda: p('M6.6 2.8 C3.2 7.4 3.2 16.6 6.6 21.2', w=1.7
 add('special equation', lambda: p('M9 3 C6.6 3 6.6 5 6.6 7 V9.6 C6.6 11 5.6 12 4 12 C5.6 12 6.6 13 6.6 14.4 V17 C6.6 19 6.6 21 9 21', w=1.7)
     + line(11.4, 7.6, 20.5, 7.6, w=2.0) + line(11.4, 16.4, 20.5, 16.4, w=2.0))
 add('special angle mark', lambda: p('M4.6 8.4 L12 3.4 L19.4 8.4', w=1.7) + txt('ABC', 12, 19.6, 9.6, bold=0.5))
-add('special right angle', lambda: p('M5 3.8 V19.5 H20.6', w=2.0) + p('M5 14.3 H10.2 V19.5', w=1.4))
-add('special angle', lambda: p('M20 5.4 L4.4 19 H20.6', w=2.0) + p('M11.6 12.7 A8.6 8.6 0 0 1 13.2 19', w=1.5))
-add('special equals', lambda: line(3.2, 12, 20.8, 12, w=2.0) + line(10.6, 8, 9, 16, w=1.7) + line(14.8, 8, 13.2, 16, w=1.7))
-add('numeric x', lambda: txt('x', 12, 18.6, 22, italic=True, bold=0.5))
-add('numeric y', lambda: txt('y', 12, 16.6, 22, italic=True, bold=0.5))
-add('numeric a', lambda: txt('a', 12, 18.6, 22, italic=True, bold=0.5))
 
 # -- dialogs
 add('accolade', lambda: p('M6.6 1 C3.9 1 3.9 3 3.9 5 V16.6 C3.9 18.6 3 20 1.2 20 C3 20 3.9 21.4 3.9 23.4 V35 C3.9 37 3.9 39 6.6 39', w=0.9))

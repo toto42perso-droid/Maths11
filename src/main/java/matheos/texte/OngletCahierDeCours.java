@@ -60,7 +60,6 @@ import matheos.utils.managers.PermissionManager;
 @SuppressWarnings("serial")
 public class OngletCahierDeCours extends OngletTexte {
 
-    private Bouton exporterCours;
     private Bouton importerCours;
 
     public OngletCahierDeCours() {
@@ -127,7 +126,6 @@ public class OngletCahierDeCours extends OngletTexte {
         if(isNouveauCahier()==b) {return;}
         super.setCahierViergeState(b);
 //        if(importerCours!=null) importerCours.setEnabled(!b);
-        if(exporterCours!=null) exporterCours.setEnabled(!b);
     }
 
     private boolean outilsProfEnabled = false;
@@ -141,31 +139,19 @@ public class OngletCahierDeCours extends OngletTexte {
             outilsProfEnabled = activer;
 
             //création
-            if(activer) {
-                // L'export de ce cahier est la fonction Fichier > Exporter > Fichier Maths11 (.mef), la même pour tous.
-                exporterCours = null;
-            } else {
-                importerCours = addFonctionImport(new ActionImporterCours());
-            }
+            // L'export de ce cahier est la fonction Fichier > Exporter > Fichier Maths11 (.mef), la même pour tous.
+            if(!activer) {importerCours = addFonctionImport(new ActionImporterCours());}
             if(!outilsInitialises) {outilsInitialises = true;} else {
                 //nettoyage
                 if(activer) {
                     removeFonctionEchange(importerCours);
                     importerCours = null;
-                } else {
-                    getBarreOutils().removeComponent(exporterCours);
-                    exporterCours = null;
                 }
             }
             getBarreOutils().revalidate();
         }
     }
 
-    private class ActionExporterCours extends ActionComplete {
-        private ActionExporterCours() {super("lesson export");}
-        @Override
-        public void actionPerformed(ActionEvent e) {IHM.choixFichierExport(exporter());}
-    }
     private class ActionImporterCours extends ActionComplete {
         private ActionImporterCours() {super("lesson import");}
         @Override

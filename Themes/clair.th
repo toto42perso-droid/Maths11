@@ -44,7 +44,6 @@ graphic segment::images/moderne/clair/graphic-segment.png
 graphic line::images/moderne/clair/graphic-line.png
 geometry half-line::images/moderne/clair/geometry-half-line.png
 geometry arc::images/moderne/clair/geometry-arc.png
-geometry mark::images/moderne/clair/geometry-mark.png
 graphic paint::images/moderne/clair/graphic-paint.png
 graphic drag::images/moderne/clair/graphic-drag.png
 graphic drag selected::images/moderne/clair/graphic-drag-selected.png
@@ -55,8 +54,6 @@ geometry previous::images/moderne/clair/geometry-previous.png
 geometry next::images/moderne/clair/geometry-next.png
 geometry restart::images/moderne/clair/geometry-restart.png
 geometry last::images/moderne/clair/geometry-last.png
-function linear regression::images/moderne/clair/function-linear-regression.png
-function interpolation::images/moderne/clair/function-interpolation.png
 text bold::images/moderne/clair/text-bold.png
 text italic::images/moderne/clair/text-italic.png
 text underline::images/moderne/clair/text-underline.png
@@ -80,9 +77,7 @@ icon color drawing2::images/moderne/clair/icon-color-drawing2.png
 icon color drawing3::images/moderne/clair/icon-color-drawing3.png
 icon color drawing4::images/moderne/clair/icon-color-drawing4.png
 icon color drawing5::images/moderne/clair/icon-color-drawing5.png
-lesson export::images/moderne/clair/lesson-export.png
 lesson import::images/moderne/clair/lesson-import.png
-exercise export::images/moderne/clair/exercise-export.png
 exercise import::images/moderne/clair/exercise-import.png
 test comments::images/moderne/clair/test-comments.png
 test add solution::images/moderne/clair/test-add-solution.png
@@ -130,12 +125,6 @@ special fraction::images/moderne/clair/special-fraction.png
 special parenthese::images/moderne/clair/special-parenthese.png
 special equation::images/moderne/clair/special-equation.png
 special angle mark::images/moderne/clair/special-angle-mark.png
-special right angle::images/moderne/clair/special-right-angle.png
-special angle::images/moderne/clair/special-angle.png
-special equals::images/moderne/clair/special-equals.png
-numeric x::images/moderne/clair/numeric-x.png
-numeric y::images/moderne/clair/numeric-y.png
-numeric a::images/moderne/clair/numeric-a.png
 accolade::images/moderne/clair/accolade.png
 new profile::images/moderne/clair/new-profile.png
 open profile::images/moderne/clair/open-profile.png

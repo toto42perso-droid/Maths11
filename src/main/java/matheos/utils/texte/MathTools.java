@@ -729,6 +729,20 @@ public abstract class MathTools {
         return chargerMathComponent(mathElement.html(), color, size, fontSize, yAlign, id);
     }
 
+    /**
+     * Construit à blanc la mise en page d'une formule, comme le fera son affichage. Lève ici l'erreur que
+     * l'affichage lèverait (bibliothèque manquante, formule que JEuclid ne sait pas dessiner), pendant qu'il est
+     * encore temps de garder la formule telle qu'elle est dans le fichier.
+     */
+    public static void essayerMiseEnPage(JMathComponent mathComponent) {
+        java.awt.Graphics2D brouillon = new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB).createGraphics();
+        try {
+            new net.sourceforge.jeuclid.layout.JEuclidView(mathComponent.getDocument(), mathComponent.getParameters(), brouillon).getWidth();
+        } finally {
+            brouillon.dispose();
+        }
+    }
+
     private static JMathComponent chargerMathComponent(String contenuHTML, Color foreground, Dimension size, Float fontSize, Float alignmentY, Long id) {
         JMathComponent mathComponent = creerMathComponent(contenuHTML);
         if(foreground!=null) mathComponent.setForeground(foreground);

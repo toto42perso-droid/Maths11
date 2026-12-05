@@ -64,7 +64,6 @@ graphic text::images/titre.png
 -- Geometry tab --
 geometry half-line::images/demi-droite.png
 geometry arc::images/arc.png
-geometry mark::images/repere.png
 
 geometry restart::images/retour_debut.png
 geometry previous::images/precedent.png
@@ -72,8 +71,6 @@ geometry next::images/suivant.png
 geometry last::images/retour_fin.png
 
 -- Function tab --
-function linear regression::images/fonctions_regression.png
-function interpolation::images/fonctions_interpolation.png
 
 -- Text edition --
 text bold::images/gras.png
@@ -89,9 +86,7 @@ text title button::images/titre2.png
 text subtitle button::images/sous_titre2.png
 text insert image::images/images.png
 
-lesson export::images/exporter_cours.png
 lesson import::images/importer_cours.png
-exercise export::images/exporter_exos.png
 exercise import::images/importer_exos.png
 
 test comments::images/commentaires.png
@@ -158,9 +153,6 @@ table unpaint left rollover::images/paletteCroix_tableau_up_ombre.png
 table unpaint left selected::images/paletteCroix_tableau_down_ombre.png
 table unpaint left background::no
 
-table prop arrow start::images/flechep_tableau_debut_horiz_droite.png
-table prop arrow middle::images/flechep_tableau_haut_milieu.png
-table prop arrow end::images/flechep_tableau_haut_fin_gauche.png
 
 -- Operation tab --
 +::images/plus2.png
@@ -174,18 +166,11 @@ special fraction::images/Fraction.png
 special parenthese::images/Grande_Parenthese.png
 special equation::images/Systeme_Equation.png
 special angle mark::images/Chapeau_Angle.png
-special right angle::images/Angle_Droit.png
-special angle::images/Angle.png
-special equals::images/Longueurs_Egales.png
 
 -- Numeric pad --
-numeric x::images/x.png
-numeric y::images/y.png
-numeric a::images/a.png
 
 -- Math Dialog --
 accolade::images/accolade.png
-low accolade::images/accoladeBasse.png
 
 -- Other Dialogs --
 overwright icon::images/copier.png

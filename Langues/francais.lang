@@ -85,11 +85,13 @@ save all::Enregistrer
 save all description::Enregistrer tous les onglets de cours
 save all shortcut::ctrl+S
 import::Importer
-import description::Importe le contenu d'un traitement de texte depuis un fichier indépendant (.mef)
+import description::Importer dans le cahier affiché
 export::Exporter
-export description::Exporte le contenu du traitement de texte dans un fichier indépendant (.mef)
-export docx::Générer .docx
-export pdf::Générer .pdf
+export description::Exporter le cahier affiché
+import maths11::Fichier Maths11 (.mef)...
+export maths11::Fichier Maths11 (.mef)...
+export docx::Word (.docx)...
+export pdf::PDF (.pdf)...
 print::Imprimer...
 print shortcut::ctrl+shift+P
 layout::Mise en page
@@ -191,9 +193,9 @@ operation::Opération
 == ONGLET TEXTE ==
 text search::Rechercher
 text search description::Rechercher dans cette page (Ctrl+F)
-markdown import::Importer .md
+markdown import::Markdown (.md)...
 markdown import description::Remplacer le contenu de cette page par un fichier Markdown
-markdown export::Exporter .md
+markdown export::Markdown (.md)...
 markdown export description::Exporter cette page en Markdown
 text bold description::Gras
 text bold shortcut::ctrl+G
@@ -239,6 +241,7 @@ new chapter description::Crée un nouveau chapitre
 new chapter shortcut::ctrl+shift+C
 lesson export description::Exporter un cours pour l'envoyer
 lesson import description::Importer un cours depuis un fichier .mef
+lesson import::Cours dans ce cahier (.mef)...
 
 -- Exercices --
 new exercise description::Crée un nouvel exercice
@@ -246,6 +249,7 @@ new exercise shortcut::ctrl+shift+E
 exercises of chapter::Exercices du chapitre
 exercise export description::Exporter vos exercices pour les envoyer
 exercise import description::Importer une feuille d'exercices depuis un fichier .mef
+exercise import::Feuille d'exercices dans ce cahier (.mef)...
 
 -- Tests --
 new test description::Préparer une nouvelle évaluation
@@ -262,14 +266,18 @@ test change solution::Changer le corrigé
 test edit solution description::Créer/éditer le corrigé
 test edit test description::Revenir au devoir
 test export test description::Exporter le devoir pour pouvoir l'envoyer
+test export test::Devoir (.mef)...
 test export solution description::Exporter le corrigé pour pouvoir l'envoyer
+test export solution::Corrigé (.mef)...
 test remove solution description::Supprimer le corrigé
 test comments description::Commentaires sur l'évaluation
 test select test folder description::Choisir le dossier contenant les fichiers élèves
 test open student list description::Ouvrir la liste des devoirs des élèves
 test save and next description::Sauvegarder la correction et passer à l'élève suivant
 test import statement description::Importer l'énoncé d'un devoir (.mef)
+test import statement::Énoncé d'un devoir (.mef)...
 test import corrections description::Importer la correction de votre devoir (.mef)
+test import corrections::Correction de mon devoir (.mef)...
 test add auto solution::Ajout corrigé auto
 test add auto solution description::Ajouter automatiquement le corrigé aux copies lors de la correction
 
@@ -423,6 +431,12 @@ yes::Oui
 no::Non
 warning::Attention !
 error::Erreur !
+load problems title::Page chargée en partie
+load problems intro::Éléments de cette page (titres, formules, images ou figures) qui n'ont pas pu être affichés : %d.
+load problems kept::Gardés intacts dans le fichier, bien qu'illisibles pour cette version de Maths11 : %d. Vous pouvez enregistrer sans les perdre.
+load problems empty::Déjà vides dans le fichier, à la suite d'un enregistrement fait pendant une panne : %d. Leur texte n'y est plus ; une copie plus ancienne se trouve peut-être dans le dossier Documents\Autosave-Maths11.
+load problems lost::Impossibles à replacer dans la page : %d. Tant que vous n'enregistrez pas, le fichier garde son état actuel.
+load problems log::Le détail est noté dans le journal maths11.log (dossier Maths11 de votre dossier personnel).
 choose directory::Choisir le dossier
 
 

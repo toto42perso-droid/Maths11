@@ -141,6 +141,24 @@ jobs:
           $output | ForEach-Object { Write-Output $_ }
           if ($exitCode -ne 0) { throw "The Windows file dialog check failed with exit code $exitCode" }
           Write-Output "::notice title=Windows file dialog::Open (no file name) and Save prepared by Windows PowerShell through the command line of Maths11"
+      - name: Draw formulas, load a page and export it to Word with the delivered Maths11.jar and runtime
+        shell: pwsh
+        run: |
+          # The JUnit tests run under Java 8. The start-up error, the formulas that could not be drawn and the
+          # headings lost after a formula only exist with the Java 17 that is delivered: check them there,
+          # started the way Maths11 starts (same class loader, same XML parsers).
+          $stage = Join-Path $PWD 'target/Maths11-portable'
+          $java = Join-Path $stage 'runtime/bin/java.exe'
+          $classpath = "$(Join-Path $stage 'Maths11.jar');target/test-classes"
+          $output = & $java '-Dfile.encoding=UTF-8' '-Dmaths11.journal=non' '-cp' $classpath 'matheos.utils.texte.FormulesSmokeMain' 2>&1
+          $exitCode = $LASTEXITCODE
+          $output | Select-Object -Last 80 | ForEach-Object { Write-Output $_ }
+          $summary = @($output | Where-Object { "$_" -like 'formulas smoke *' }) | Select-Object -Last 1
+          if ($exitCode -ne 0) {
+            Write-Output "::error title=Formulas::$summary"
+            throw "The formula check failed with exit code $exitCode"
+          }
+          Write-Output "::notice title=Formulas (delivered jar and runtime)::$summary"
       - name: Launch the portable app on the Windows desktop (light and dark themes)
         shell: pwsh
         run: |
@@ -181,6 +199,19 @@ jobs:
             Get-Content $console | Select-Object -First 40 | ForEach-Object { Write-Output "  $_" }
             if (Select-String -Path $console -Pattern 'Look and feel moderne indisponible' -Quiet) {
               throw "The modern look and feel could not be installed in the $mode run."
+            }
+            # Every heading, formula and picture of the demonstration notebook has to be loaded: a formula that
+            # cannot be drawn used to stop the loading and the next save erased the headings that followed it.
+            $standard = Join-Path $out "console-$mode.log"
+            $loaded = @(Select-String -Path $standard -Pattern 'elements charges : (\d+) sur (\d+)' -ErrorAction SilentlyContinue)
+            $unloaded = @(Select-String -Path $standard -Pattern 'element non charge' -ErrorAction SilentlyContinue)
+            Write-Output "::notice title=Notebook elements ($mode)::$(($loaded | ForEach-Object { $_.Matches[0].Value }) -join ' ; ') ; not loaded: $($unloaded.Count)"
+            if ($unloaded.Count -gt 0) {
+              $unloaded | Select-Object -First 10 | ForEach-Object { Write-Output $_.Line }
+              throw "The $mode run could not load $($unloaded.Count) element(s) of the demonstration notebook."
+            }
+            if (@($loaded | Where-Object { $_.Matches[0].Groups[1].Value -eq '41' -and $_.Matches[0].Groups[2].Value -eq '41' }).Count -eq 0) {
+              throw "The $mode run did not report the 41 elements of the exercise notebook as loaded."
             }
 
             # The screenshot cannot be viewed from the job log: report its dominant colours instead.

@@ -190,6 +190,26 @@ public class BarreMenu extends JMenuBar {
         }
     }
 
+    /**
+     * Ajoute un sous-menu à un menu de la barre.
+     * @param balise nom du sous-menu dans les fichiers de langue (titre) et de thème (icône)
+     */
+    public SousMenu addSousMenu(String balise, Categorie menuCategorie) {
+        SousMenu sousMenu = new SousMenu(balise);
+        menuCategorie.menu.add(sousMenu);
+        return sousMenu;
+    }
+
+    /** Sous-menu présenté comme les éléments du menu : même police, même taille d'icône. */
+    public class SousMenu extends JMenu {
+        public SousMenu(String balise) {
+            super(Traducteur.traduire(balise));
+            setIcon(ImageManager.getIcone(balise,TAILLE_ICONES_ITEMS,TAILLE_ICONES_ITEMS));
+            setFont(POLICE_ITEM);
+        }
+        public JMenuItem addElement(Action a) { return add(new Element(a)); }
+    }
+
     public class Element extends JMenuItem {
         public Element(Action a) {
             setAction(a);

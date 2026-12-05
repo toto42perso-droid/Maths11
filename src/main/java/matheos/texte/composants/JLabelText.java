@@ -75,7 +75,7 @@ public class JLabelText extends JLabel implements ComposantTexte {
 
     private org.jsoup.nodes.Element span;
 //    private org.jsoup.nodes.Element htmlRepresentation;
-    private long id = System.currentTimeMillis();
+    private long id = matheos.utils.managers.Identifiants.nouveau();
 
     private boolean selected = false;
     private boolean stroken = false;

@@ -58,7 +58,7 @@ import org.jsoup.nodes.Element;
 public abstract class SVGComponent extends SVGPanel implements ComposantTexte.Image {
 
     private Element svg;
-    private long id = System.currentTimeMillis();// L'id unique du JLabelImage permettant de l'identifier
+    private long id = matheos.utils.managers.Identifiants.nouveau();// L'id unique du JLabelImage permettant de l'identifier
     private boolean selected = false;
     private int largeurMax = Integer.MAX_VALUE;
     private int largeurInitiale;

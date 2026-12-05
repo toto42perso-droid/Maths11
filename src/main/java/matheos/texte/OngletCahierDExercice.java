@@ -144,14 +144,15 @@ public class OngletCahierDExercice extends OngletTexte {
 
             //création
             if(activer) {
-                exporterCours = getBarreOutils().addBoutonOnRight(new ActionExporterCours());
+                // L'export de ce cahier est la fonction Fichier > Exporter > Fichier Maths11 (.mef), la même pour tous.
+                exporterCours = null;
             } else {
-                importerCours = getBarreOutils().addBoutonOnRight(new ActionImporterCours());
+                importerCours = addFonctionImport(new ActionImporterCours());
             }
             if(!outilsInitialises) {outilsInitialises = true;} else {
                 //nettoyage
                 if(activer) {
-                    getBarreOutils().removeComponent(importerCours);
+                    removeFonctionEchange(importerCours);
                     importerCours = null;
                 } else {
                     getBarreOutils().removeComponent(exporterCours);
@@ -169,7 +170,7 @@ public class OngletCahierDExercice extends OngletTexte {
         nombreDExos++;
         try {
 //            String couleurExercice = ColorManager.getRGBHexa("color exercise chapter");
-            long id = System.currentTimeMillis();
+            long id = matheos.utils.managers.Identifiants.nouveau();
             int fontSizeExo = EditeurKit.TAILLES_PT[1];
             Color couleurExercice = ColorManager.get("color exercise chapter");
             new HTMLEditorKit().insertHTML(editeur.getHTMLdoc(), editeur.getLength(), "<HR />", 1, 0, Tag.HR);
@@ -197,7 +198,7 @@ public class OngletCahierDExercice extends OngletTexte {
         int fontSizeChapitre = EditeurKit.TAILLES_PT[2];
         int fontSizeExo = EditeurKit.TAILLES_PT[1];
         int fontSize = EditeurKit.TAILLES_PT[0];
-        long id = System.currentTimeMillis();
+        long id = matheos.utils.managers.Identifiants.nouveau();
 //        String enTete = "<p id='title' style='text-align:center;color:"+couleurChapitre+";font-size:"+fontSizeChapitre+"pt;'><b><u>"+titre+"</u></b></p>"
 //                +"<p style='text-align:left;font-size:"+fontSizeExo+"pt;color:"+couleurExercice+"'><b><u>"+Traducteur.traduire("exercise") + " 1</u></b></p>"
 //                +"<p style='text-align:left;color:#000000;font-size:"+fontSize+"pt;'>&nbsp;</p>";

@@ -85,11 +85,13 @@ save all::Save all
 save all description::Save all open documents
 save all shortcut::ctrl+S
 import::Import
-import description::Import the text editor content from an independant file (.mef)
+import description::Import into the displayed notebook
 export::Export
-export description::Export the text editor content to an independant file (.mef)
-export docx::Generate .docx
-export pdf::Generate .pdf
+export description::Export the displayed notebook
+import maths11::Maths11 file (.mef)...
+export maths11::Maths11 file (.mef)...
+export docx::Word (.docx)...
+export pdf::PDF (.pdf)...
 print::Print...
 print shortcut::ctrl+shift+P
 layout::Layout
@@ -192,9 +194,9 @@ operation::Operations
 == ONGLET TEXTE ==
 text search::Search
 text search description::Search in this page (Ctrl+F)
-markdown import::Import .md
+markdown import::Markdown (.md)...
 markdown import description::Replace the content of this page with a Markdown file
-markdown export::Export .md
+markdown export::Markdown (.md)...
 markdown export description::Export this page to Markdown
 text bold description::Bold
 text bold shortcut::ctrl+B
@@ -240,6 +242,7 @@ new chapter description::Create a new chapter
 new chapter shortcut::ctrl+shift+C
 lesson export description::Export a chapter for sending
 lesson import description::Import a chapter from .mef file
+lesson import::Lesson into this notebook (.mef)...
 
 -- exercises --
 new exercise description::Create a new exercise
@@ -247,6 +250,7 @@ new exercise shortcut::ctrl+shift+E
 exercises of chapter::Chapter exercises
 exercise export description::Export your exercices for sending
 exercise import description::Import a sheet of exercises from .mef file
+exercise import::Exercise sheet into this notebook (.mef)...
 
 -- tests --
 new test description::Start a new evaluation
@@ -263,14 +267,18 @@ test change solution::Change the correct version file
 test edit solution description::Create/Edit the correct version file
 test edit test description::Go back to the test
 test export test description::Export the test to send it
+test export test::Test (.mef)...
 test export solution description::Export the correct version to send it
+test export solution::Solution (.mef)...
 test remove solution description::Remove correct version
 test comments description::Comments about the test
 test select test folder description::Select the students file's folder
 test open student list description::Open the students works
 test save and next description::Save your correction and go to the next student's work
 test import statement description::Import a statement (.mef)
+test import statement::Statement of a test (.mef)...
 test import corrections description::Import the corrections of your work (.mef)
+test import corrections::Correction of my test (.mef)...
 test add auto solution::Auto correct version
 test add auto solution description::Add automatically the correct version to your student files while correcting.
 
@@ -423,6 +431,12 @@ yes::Yes
 no::No
 warning::Warning !
 error::Error !
+load problems title::Page partly loaded
+load problems intro::Items of this page (headings, formulas, pictures or figures) that could not be displayed: %d.
+load problems kept::Kept untouched in the file, although this version of Maths11 cannot read them: %d. You can save without losing them.
+load problems empty::Already empty in the file, after a save made while something was broken: %d. Their text is gone; an older copy may still be in the Documents\Autosave-Maths11 folder.
+load problems lost::Impossible to put back in the page: %d. As long as you do not save, the file keeps its current state.
+load problems log::Details are written to the maths11.log journal (Maths11 folder of your home folder).
 choose directory::Choose directory
 
 

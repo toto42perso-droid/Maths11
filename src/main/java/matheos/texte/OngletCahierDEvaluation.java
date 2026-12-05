@@ -120,8 +120,8 @@ public class OngletCahierDEvaluation extends OngletTexte {
     public OngletCahierDEvaluation() {
         creation = getBarreOutils().addBoutonOnRight(new ActionNouvelleEvaluation());
         getBarreOutils().addBoutonOnRight(special = new Bouton(Bouton.BOUTON));
-        getBarreOutils().addSeparateurOnRight();
-        exporterDevoir = getBarreOutils().addBoutonOnRight(new ActionExporterDevoir());
+        // Les imports et les exports de l'évaluation sont proposés dans le menu Fichier > Importer / Exporter.
+        exporterDevoir = addFonctionExport(new ActionExporterDevoir());
     }
 
     @Override
@@ -312,7 +312,7 @@ public class OngletCahierDEvaluation extends OngletTexte {
             //création
             if(activer) {
                 //Outils profs
-                exporterCorrige = getBarreOutils().addBoutonOnRight(new ActionExporterCorrige());
+                exporterCorrige = addFonctionExport(new ActionExporterCorrige());
                 supprimerCorrige = getBarreOutils().addBoutonOnRight(new ActionSupprimerCorrige());
                 separateur = getBarreOutils().addSeparateurOnRight();
                 commentaires = getBarreOutils().addBoutonOnRight(new ActionCommentaires());
@@ -322,19 +322,19 @@ public class OngletCahierDEvaluation extends OngletTexte {
                 JMenuItem item = getMenuOptions().addCheckBox(ajoutAutoCorrige);
                 item.setToolTipText((String) ajoutAutoCorrige.getValue(Action.SHORT_DESCRIPTION));//On force l'apparition du tooltip
             } else {
-                importerDevoir = getBarreOutils().addBoutonOnRight(new ActionImporterDevoir());
-                importerCorrections = getBarreOutils().addBoutonOnRight(new ActionImporterCorrections());
+                importerDevoir = addFonctionImport(new ActionImporterDevoir());
+                importerCorrections = addFonctionImport(new ActionImporterCorrections());
             }
 
             if(!outilsInitialises) {outilsInitialises = true;} else {
                 //nettoyage
                 if(activer) {
-                    getBarreOutils().removeComponent(importerCorrections);
+                    removeFonctionEchange(importerCorrections);
                     importerCorrections = null;
-                    getBarreOutils().removeComponent(importerDevoir);
+                    removeFonctionEchange(importerDevoir);
                     importerDevoir = null;
                 } else {
-                    getBarreOutils().removeComponent(exporterCorrige);
+                    removeFonctionEchange(exporterCorrige);
                     exporterCorrige = null;
                     getBarreOutils().removeComponent(supprimerCorrige);
                     supprimerCorrige = null;

@@ -73,8 +73,13 @@ public class Main {
      * @param args : parametres du pogramme (vide)
      */
     public static void main(String[] args) {
+        // Java 9 et suivants : Maths11 se relance à travers son propre chargeur de classes, sans quoi les
+        // formules ne peuvent pas être affichées (voir ChargeurMaths11). Rien d'autre ne doit précéder cet appel.
+        if(matheos.utils.managers.ChargeurMaths11.relancer(Main.class, args)) {return;}
         // Maths11 est lancé sans terminal : la sortie console est aussi enregistrée dans un fichier journal.
         matheos.utils.managers.Journal.installer();
+        // Les formules et les figures sont lues en XML : imposer les analyseurs de Java (voir ParseursXml).
+        matheos.utils.managers.ParseursXml.installer();
         try {
             demarrer(args);
         } catch(Throwable ex) {
@@ -148,9 +153,12 @@ public class Main {
         System.exit(code);
     }
 
+    /**
+     * Signale un élément de page qui n'a pas pu être chargé. Le détail part dans le journal ; l'utilisateur
+     * ne voit qu'une fenêtre de bilan par chargement (voir ProblemesChargement).
+     */
     public static void erreurDetectee(Exception ex, String id) {
-        if(ex!=null) {Logger.getLogger(Main.class.getName()).log(Level.SEVERE, null, ex);}
-        DialogueBloquant.error(Traducteur.traduire("error"), "le chargement du composant : "+id+" a échoué\nMerci d'envoyez votre fichier à f.billioud@gmail.com pour debuggage.\nN'enregistrez surtout pas avant cet envoi.\nUne fois le fichier envoyé, vous pouvez poursuivre normalement votre travail.");
+        matheos.utils.texte.ProblemesChargement.signaler(matheos.utils.texte.ProblemesChargement.Nature.PERDU, id, ex);
     }
 
 }

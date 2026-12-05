@@ -109,7 +109,7 @@ public class Formule extends JPanel implements ComposantTexte {
         mathComponent.setBackground(ColorManager.transparent());
         mathComponent.setCursor(Cursor.getPredefinedCursor(Cursor.TEXT_CURSOR));
 
-        id = System.currentTimeMillis();
+        id = matheos.utils.managers.Identifiants.nouveau();
         foregroundColor = mathComponent.getForeground();
 
         //On ajoute les attributs lus dans le html

@@ -55,6 +55,12 @@ import matheos.utils.librairies.JsoupTools;
 import matheos.utils.managers.ColorManager;
 import java.awt.Component;
 import java.awt.Cursor;
+import java.awt.image.BufferedImage;
+import java.util.HashSet;
+import java.util.Set;
+import matheos.sauvegarde.Data;
+import matheos.texte.composants.ComposantReserve;
+import matheos.utils.managers.Identifiants;
 import java.io.File;
 import java.io.IOException;
 import java.io.StringReader;
@@ -94,6 +100,16 @@ import org.jsoup.select.Elements;
 public abstract class EditeurIO {
 
     private static final String CLASS_MATHEOS = JMathTextPane.SPECIAL_COMPONENT;
+    /** Attribut provisoire : id d'origine d'un élément renuméroté pendant le chargement (copie ou doublon). */
+    private static final String ANCIEN_ID = "oldId";
+
+    /** Signale au générateur d'identifiants celui d'un élément lu dans un fichier (de la forme "1790237198835s"). */
+    private static void noterIdentifiant(String spanID) {
+        if(spanID.length()<2 || !spanID.endsWith("s")) {return;}
+        try {
+            Identifiants.connu(Long.parseLong(spanID.substring(0, spanID.length()-1)));
+        } catch(NumberFormatException ex) {/* id non numérique : rien à réserver */}
+    }
 
     /** Transforme le contenu en un objet DataTexte permettant de reconstruire les données créées avec MathEOS.
      * Les composants sont convertis en html pur ou en mix html/donnée. Les données sont enregistrées dans une
@@ -108,6 +124,13 @@ public abstract class EditeurIO {
             Component c = componentMap.get(spanID);
             String htmlElement;
             if(c instanceof JMathComponent) {htmlElement = MathTools.getHTMLRepresentation((JMathComponent)c, svgAllowed, mathMLAllowed); }
+            else if(c instanceof ComposantReserve) {
+                //élément que le chargement n'a pas su reconstruire : on le réécrit tel qu'il était dans le fichier
+                ComposantReserve reserve = (ComposantReserve) c;
+                if(reserve.getImage()!=null) {donnees.putImage(spanID, reserve.getImage());}
+                if(reserve.getTP()!=null) {donnees.putTP(spanID, reserve.getTP());}
+                htmlElement = reserve.getHTML();
+            }
             else {
                 if(c instanceof ComposantTexte) {
                     if(c instanceof JLabelImage) {donnees.putImage(spanID, ((JLabelImage)c).getImageInitiale());}//information impossible à insérer dans le html
@@ -143,7 +166,6 @@ public abstract class EditeurIO {
     /** lis les données MathEOS contenues dans le DataTexte et restitue le contenu de l'éditeur **/
     private static void insererDonneesMathEOS(JMathTextPane jtp, DataTexte donnees, int offset, boolean copie) {
         int tailleInitiale = jtp.getLength();
-        long tempId = System.currentTimeMillis();//va servir pour les éléments créés durant le processus
         boolean isFullDocument = isFullDocument(donnees.getContenuHTML());//définit le type d'import à effectuer : total ou partiel
 
         //analyse des styles afin de forcer leur assimilation correcte par le jtp
@@ -158,16 +180,22 @@ public abstract class EditeurIO {
         //HACK : on enregistre le innerHTML des spans matheos car le HTMLDocument a tendance à
         //transformer <span id='X'><span id='Y'>content</span></span> en <span id='Y'>content</span>
         HashMap<String, String> componentHTML = new HashMap<>();//map : spanId -> innerSpanHTML
+        Set<String> dejaVides = new HashSet<>();//éléments qui n'ont plus de contenu dans le fichier
         for(Element e : elements) {
-            //en cas de copie, on doit donner un nouvel id à ces éléments et enregistrer l'ancien pour retrouver les données
-            if(copie) {
-                long newId = tempId++;
-                e.attr("oldId",e.attr("id"));
+            //En cas de copie, on doit donner un nouvel id à ces éléments et enregistrer l'ancien pour retrouver les données.
+            //De même si le fichier contient deux éléments de même id : l'éditeur range ses éléments par id et n'en
+            //garderait qu'un, l'autre laissant une ligne vide.
+            if(copie || componentHTML.containsKey(e.attr("id"))) {
+                long newId = Identifiants.nouveau();
+                e.attr(ANCIEN_ID,e.attr("id"));
                 e.attr("id",JMathTextPane.getSpanId(newId));
                 Element innerSpan = e.children().first();
                 if(innerSpan==null) {System.out.println("element vide : "+e.outerHtml());}
                 else {innerSpan.attr("id", newId+"");}
+            } else {
+                noterIdentifiant(e.attr("id"));
             }
+            if(e.children().isEmpty() && e.text().replace('\u00a0', ' ').trim().isEmpty()) {dejaVides.add(e.attr("id"));}
             componentHTML.put(e.attr("id"),e.html());
             e.html("&nbsp;");//le noeud ne doit pas être vide sous peine d'être supprimé par le HTMLDocument
         }
@@ -202,7 +230,7 @@ public abstract class EditeurIO {
             //sinon, on enregistre l'élément
             String eltID = e.attr("id");
             if(eltID.isEmpty()) {
-                eltID="temp"+(tempId++);
+                eltID="temp"+Identifiants.nouveau();
                 e.attr("id",eltID);
             }
             stylesMap.put(eltID,stylesToCorrect);
@@ -221,67 +249,92 @@ public abstract class EditeurIO {
         else {insertHTMLContent(jtp, isFullDocument ? doc.html() : doc.body().html(), offset);}
 
         //fait le lien entre le html, le htmlDoc, et les composants
+        boolean accepteLabels = Editeur.class.isInstance(jtp);
+        int charges = 0;
         for(Element e : elements) {
             String spanID = e.attr("id");//l'id de l'élément considéré
-            String sourceId = spanID;//en cas de copie, l'id de l'élément source
-            if(copie) {sourceId = e.attr("oldId");e.removeAttr("oldId");}
+            String sourceId = spanID;//si l'id a été changé (copie, doublon), l'id de l'élément source
+            if(e.hasAttr(ANCIEN_ID)) {sourceId = e.attr(ANCIEN_ID);e.removeAttr(ANCIEN_ID);}
             javax.swing.text.Element element = jtp.getHTMLdoc().getElement(spanID);
 
-            if(element==null) {System.out.println("le chargement du component : "+spanID+" a échoué");Main.erreurDetectee(null, spanID);}
-            else {
-                //On simule un insert classique. Les anciennes balises sont supprimées
-                int position = element.getStartOffset();
-                jtp.getHTMLdoc().removeElement(element);
-                jtp.setCaretPosition(position);
+            if(element==null) {
+                System.out.println("le chargement du component : "+spanID+" a échoué");
+                ProblemesChargement.signaler(ProblemesChargement.Nature.PERDU, spanID, null);
+                continue;
+            }
 
-                //Si le jtp accepte les labels, on insère le composant
-                if(Editeur.class.isInstance(jtp)) {
+            //L'élément n'a plus de contenu dans le fichier : rien à charger. On retire sa balise, la ligne reste.
+            if(dejaVides.contains(spanID)) {
+                jtp.getHTMLdoc().setCharacterAttributes(element.getStartOffset(), element.getEndOffset()-element.getStartOffset(), new SimpleAttributeSet(), true);
+                ProblemesChargement.signaler(ProblemesChargement.Nature.VIDE, spanID, null);
+                continue;
+            }
+
+            String html = componentHTML.get(spanID);
+            boolean isImage = e.hasClass(JLabelImage.JLABEL_IMAGE), isTP = e.hasClass(JLabelTP.JLABEL_TP);
+            boolean isText = e.hasClass(JLabelText.JLABEL_TEXTE), isNote = e.hasClass(JLabelNote.JLABEL_NOTE);
+            boolean isHeader = e.hasClass(JHeader.JHEADER), isMath = e.hasClass(MathTools.MATH_COMPONENT);
+
+            //On construit le composant AVANT de toucher au document. S'il est illisible, sa balise reste en place
+            //et son contenu d'origine est mis en réserve : il sera réécrit tel quel à l'enregistrement.
+            //On intercepte aussi les Error : une bibliothèque manquante ne doit pas arrêter le chargement de la page.
+            Component composant = null;
+            try {
+                if(accepteLabels) {
+                    //XXX Envisager de charger le tp en tant qu'image en cas de pb de chargement
+                    if(isImage) {composant = JLabelImage.creerJLabelImageFromHTML(html, donnees.getImage(sourceId));}
+                    else if(isTP) {composant = JLabelTP.creerJLabelTPFromHTML(html, donnees.getTP(sourceId));}
+                    else if(isText) {composant = JLabelText.creerJLabelTextFromHTML(html);}
+                    else if(isNote) {composant = JLabelNote.creerJLabelNoteFromHTML(html);}
+                    else if(isHeader) {composant = JHeader.creerJHeaderFromHTML(html);}
+                }
+                if(composant==null && isMath) {composant = MathTools.creerJMathComponentFromHTML(html);}
+            } catch(Exception | LinkageError | StackOverflowError ex) {
+                BufferedImage image = null;
+                Data tp = null;
+                try {
+                    if(isImage) {image = donnees.getImage(sourceId);}
+                    if(isTP) {tp = donnees.getTP(sourceId);}
+                } catch(RuntimeException ex2) {/* la réserve gardera au moins le html */}
+                jtp.getComponentMap().put(spanID, new ComposantReserve(html, image, tp));
+                ProblemesChargement.signaler(ProblemesChargement.Nature.CONSERVE, spanID, ex);
+                continue;
+            }
+
+            //On simule un insert classique. Les anciennes balises sont supprimées
+            int position = element.getStartOffset();
+            jtp.getHTMLdoc().removeElement(element);
+            jtp.setCaretPosition(position);
+
+            //Etiquette dans une zone de texte qui n'en accepte pas, ou type inconnu : la balise est simplement retirée
+            //XXX pas idéal comme façon de déterminer si le noeud est de type Label
+            //TODO ajouter un label global pour les JLabel
+            if(composant==null) {
+                if(isImage || isTP || isText || isHeader) {e.remove();}
+                continue;
+            }
+
+            try {
+                if(composant instanceof JMathComponent) {
+                    jtp.insererJMathComponent((JMathComponent) composant);
+                } else {
                     Editeur editeur = (Editeur) jtp;
-                    if(e.hasClass(JLabelImage.JLABEL_IMAGE)) {
-                        try {
-                            JLabelImage image = JLabelImage.creerJLabelImageFromHTML(componentHTML.get(spanID), donnees.getImage(sourceId));
-                            editeur.insererImage(image);
-                        } catch(Exception ex) {Main.erreurDetectee(ex, spanID);e.unwrap();}
-                    } else if(e.hasClass(JLabelTP.JLABEL_TP)) {
-                        try {
-                            //XXX Envisager de charger le tp en tant qu'image en cas de pb de chargement
-                            JLabelTP tp = JLabelTP.creerJLabelTPFromHTML(componentHTML.get(spanID), donnees.getTP(sourceId));
-                            editeur.insererTP(tp);
-                        } catch(Exception ex) {Main.erreurDetectee(ex, spanID);e.unwrap();}
-                    } else if(e.hasClass(JLabelText.JLABEL_TEXTE)) {
-                        try {
-                            JLabelText text = JLabelText.creerJLabelTextFromHTML(componentHTML.get(spanID));
-                            if(copie) {text.setRemovable(true);}//HACK pour éviter de copier des éléments non suppressibles
-                            editeur.insererLabel(text);
-                        } catch(Exception ex) {Main.erreurDetectee(ex, spanID);e.unwrap();}
-                    } else if(e.hasClass(JLabelNote.JLABEL_NOTE)) {
-                        try {
-                            JLabelNote note = JLabelNote.creerJLabelNoteFromHTML(componentHTML.get(spanID));
-                            editeur.insererNote(note);
-                        } catch(Exception ex) {Main.erreurDetectee(ex, spanID);e.unwrap();}
-                    } else if(e.hasClass(JHeader.JHEADER)) {
-                        try {
-                            JHeader header = JHeader.creerJHeaderFromHTML(componentHTML.get(spanID));
-                            editeur.insererHeader(header);
-                        } catch(Exception ex) {Main.erreurDetectee(ex, spanID);e.unwrap();}
+                    if(isImage) {editeur.insererImage((JLabelImage) composant);}
+                    else if(isTP) {editeur.insererTP((JLabelTP) composant);}
+                    else if(isText) {
+                        if(copie) {((JLabelText) composant).setRemovable(true);}//HACK pour éviter de copier des éléments non suppressibles
+                        editeur.insererLabel((JLabelText) composant);
                     }
-                } else {//Sinon on supprime le noeud
-                    //XXX pas idéal comme façon de déterminer si le noeud est de type Label
-                    //TODO ajouter un label global pour les JLabel
-                    if(e.hasClass(JLabelImage.JLABEL_IMAGE) || e.hasClass(JLabelTP.JLABEL_TP) || e.hasClass(JLabelText.JLABEL_TEXTE) || e.hasClass(JHeader.JHEADER)) {
-                        e.remove();
-                    }
+                    else if(isNote) {editeur.insererNote((JLabelNote) composant);}
+                    else if(isHeader) {editeur.insererHeader((JHeader) composant);}
                 }
-                //s'il s'agit d'un JMathComponent :
-                if(e.hasClass(MathTools.MATH_COMPONENT)) {
-                    try {
-                        JMathComponent math = MathTools.creerJMathComponentFromHTML(componentHTML.get(spanID));
-//                        if(copie) {MathTools.setId(math, tempId++);}
-                        jtp.insererJMathComponent(math);
-                    } catch(Exception ex) {Main.erreurDetectee(ex, spanID);e.unwrap();}
-                }
+                charges++;
+            } catch(RuntimeException | LinkageError ex) {
+                ProblemesChargement.signaler(ProblemesChargement.Nature.PERDU, spanID, ex);
             }
         }
+        //Ligne relue par les essais automatiques : tous les éléments de la page doivent être chargés
+        if(!elements.isEmpty()) {System.out.println("elements charges : "+charges+" sur "+elements.size());}
         jtp.removeHead();//HACK permettant d'assurer que le body commence à la position 0
 
         //HACK suite : applique les styles manuellement

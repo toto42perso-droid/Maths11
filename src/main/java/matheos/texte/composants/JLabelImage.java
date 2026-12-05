@@ -102,7 +102,7 @@ public class JLabelImage extends JLabel implements ComposantTexte.Image {
     private Icone iconeSelection; //Image sélectionnée
     private boolean selected = false;
 
-    private long id = System.currentTimeMillis();// L'id unique du JLabelImage permettant de l'identifier
+    private long id = matheos.utils.managers.Identifiants.nouveau();// L'id unique du JLabelImage permettant de l'identifier
 
     private int largeurInitiale;
     private double coef;

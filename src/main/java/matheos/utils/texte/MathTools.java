@@ -107,6 +107,12 @@ import org.w3c.dom.DOMImplementation;
  */
 public abstract class MathTools {
 
+    static {
+        // Les formules sont lues en MathML : sans cela, un ancien analyseur XML des dépendances est choisi
+        // et ne se charge plus depuis Java 9 (voir ParseursXml).
+        matheos.utils.managers.ParseursXml.installer();
+    }
+
     /** balise utilisée pour reconnaître les JMathComponent **/
     public static final String MATH_COMPONENT = "jMathComponent";
 
@@ -132,7 +138,7 @@ public abstract class MathTools {
         math.setFont(FontManager.get("font math component"));
         math.setOpaque(false);
 
-        math.setName(""+System.currentTimeMillis());//sert d'ID pour le MathComponent
+        math.setName(""+matheos.utils.managers.Identifiants.nouveau());//sert d'ID pour le MathComponent
         //permet de changer la couleur d'un composant sélectionné
         math.addPropertyChangeListener(Parameter.MATHCOLOR.name(), new PropertyChangeListener() {
             public void propertyChange(PropertyChangeEvent evt) {

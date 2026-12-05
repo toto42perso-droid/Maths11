@@ -70,7 +70,7 @@ public class JHeader extends JPanel implements ComposantTexte {
     /** Constante permettant d'identifier un JHeader **/
     public static final String JHEADER = "headerComponent";
 
-    private long id = System.currentTimeMillis();
+    private long id = matheos.utils.managers.Identifiants.nouveau();
 
     public JHeader() {
         setLayout(new BorderLayout());

@@ -68,6 +68,7 @@ import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.imageio.ImageIO;
+import javax.swing.Action;
 import javax.swing.JFileChooser;
 import javax.swing.JButton;
 import javax.swing.JOptionPane;
@@ -197,19 +198,14 @@ public abstract class OngletTexte extends OngletCours {
         installMaths11Actions();
     }
 
-    /** Recherche et échange Markdown sur le chapitre actuellement ouvert. */
+    /** Recherche dans le chapitre actuellement ouvert. */
     private void installMaths11Actions() {
         // Le nom, l'infobulle et l'icône viennent des fichiers de langue et de thème, comme pour les autres boutons.
         // Un thème sans icône pour ces balises affiche le nom du bouton.
         barreOutils.addBoutonOnLeft(new matheos.utils.boutons.ActionComplete("text search") {
             @Override public void actionPerformed(ActionEvent e) { rechercherDansPage(); }
         });
-        barreOutils.addBoutonOnLeft(new matheos.utils.boutons.ActionComplete("markdown import") {
-            @Override public void actionPerformed(ActionEvent e) { importerMarkdown(); }
-        });
-        barreOutils.addBoutonOnRight(new matheos.utils.boutons.ActionComplete("markdown export") {
-            @Override public void actionPerformed(ActionEvent e) { exporterMarkdown(); }
-        });
+        // L'import et l'export Markdown sont dans le menu Fichier > Importer / Exporter (voir IHM).
         editeur.getInputMap(javax.swing.JComponent.WHEN_ANCESTOR_OF_FOCUSED_COMPONENT)
                 .put(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_F, java.awt.event.InputEvent.CTRL_DOWN_MASK), "maths11.findInPage");
         editeur.getActionMap().put("maths11.findInPage", new javax.swing.AbstractAction() {
@@ -245,7 +241,54 @@ public abstract class OngletTexte extends OngletCours {
         return -1;
     }
 
-    private void importerMarkdown() {
+    // ------------------------------------------------------------------ import / export
+
+    private final java.util.List<Bouton> fonctionsImport = new java.util.ArrayList<>();
+    private final java.util.List<Bouton> fonctionsExport = new java.util.ArrayList<>();
+
+    /**
+     * Déclare une fonction d'import propre à ce cahier. Elle est proposée dans le menu Fichier &gt; Importer,
+     * et non dans la barre d'outils.
+     * @return un bouton qui n'est jamais affiché : comme auparavant, {@code setVisible} et {@code setEnabled}
+     * disent si la fonction est proposée et si elle est utilisable.
+     */
+    protected Bouton addFonctionImport(Action action) {
+        Bouton etat = new Bouton(action);
+        fonctionsImport.add(etat);
+        return etat;
+    }
+
+    /** Déclare une fonction d'export propre à ce cahier, proposée dans le menu Fichier &gt; Exporter. */
+    protected Bouton addFonctionExport(Action action) {
+        Bouton etat = new Bouton(action);
+        fonctionsExport.add(etat);
+        return etat;
+    }
+
+    /** Retire une fonction déclarée par addFonctionImport ou addFonctionExport. */
+    protected void removeFonctionEchange(Bouton etat) {
+        fonctionsImport.remove(etat);
+        fonctionsExport.remove(etat);
+    }
+
+    /** @return les fonctions d'import propres à ce cahier, proposées en ce moment */
+    public java.util.List<Action> getFonctionsImport() {return proposees(fonctionsImport);}
+
+    /** @return les fonctions d'export propres à ce cahier, proposées en ce moment */
+    public java.util.List<Action> getFonctionsExport() {return proposees(fonctionsExport);}
+
+    private static java.util.List<Action> proposees(java.util.List<Bouton> etats) {
+        java.util.List<Action> actions = new java.util.ArrayList<>();
+        for(Bouton etat : etats) {
+            if(!etat.isVisible() || etat.getAction()==null) {continue;}
+            etat.getAction().setEnabled(etat.isEnabled());
+            actions.add(etat.getAction());
+        }
+        return actions;
+    }
+
+    /** Remplace le contenu de la page ouverte par celui d'un fichier Markdown choisi par l'utilisateur. */
+    public void importerMarkdown() {
         JFileChooser chooser = new JFileChooser();
         chooser.setFileFilter(new FileNameExtensionFilter("Markdown (*.md)", "md", "markdown"));
         if (chooser.showOpenDialog(IHM.getMainWindow()) != JFileChooser.APPROVE_OPTION) return;
@@ -261,7 +304,8 @@ public abstract class OngletTexte extends OngletCours {
         }
     }
 
-    private void exporterMarkdown() {
+    /** Enregistre la page ouverte dans un fichier Markdown choisi par l'utilisateur. */
+    public void exporterMarkdown() {
         JFileChooser chooser = new JFileChooser();
         chooser.setFileFilter(new FileNameExtensionFilter("Markdown (*.md)", "md"));
         if (chooser.showSaveDialog(IHM.getMainWindow()) != JFileChooser.APPROVE_OPTION) return;

@@ -644,10 +644,24 @@ public final class IHM {
         menu.addElement(new ActionOuvrir(), BarreMenu.FICHIER);
         menu.addElement(actionSauvegarde, BarreMenu.FICHIER);
         menu.addElement(actionGererCahiers, BarreMenu.FICHIER);
-        menu.addElement(new ActionDocx(), BarreMenu.FICHIER);
-        menu.addElement(new ActionPDF(), BarreMenu.FICHIER);
-        menu.addElement(new ActionImport(), BarreMenu.FICHIER);
-        menu.addElement(new ActionExport(), BarreMenu.FICHIER);
+        // Toutes les fonctions d'import et d'export sont réunies dans les sous-menus Importer et Exporter.
+        final BarreMenu.SousMenu menuImporter = menu.addSousMenu("import", BarreMenu.FICHIER);
+        final BarreMenu.SousMenu menuExporter = menu.addSousMenu("export", BarreMenu.FICHIER);
+        final Action[] imports = {new ActionImport(), new ActionMarkdownImport()};
+        final Action[] exports = {new ActionExport(), new ActionMarkdownExport(), new ActionDocx(), new ActionPDF()};
+        remplirMenuEchange(menuImporter, imports, true);
+        remplirMenuEchange(menuExporter, exports, false);
+        // Les fonctions propres au cahier affiché changent avec lui : la liste est refaite à chaque ouverture.
+        menuImporter.addMenuListener(new javax.swing.event.MenuListener() {
+            @Override public void menuSelected(javax.swing.event.MenuEvent e) {remplirMenuEchange(menuImporter, imports, true);}
+            @Override public void menuDeselected(javax.swing.event.MenuEvent e) {}
+            @Override public void menuCanceled(javax.swing.event.MenuEvent e) {}
+        });
+        menuExporter.addMenuListener(new javax.swing.event.MenuListener() {
+            @Override public void menuSelected(javax.swing.event.MenuEvent e) {remplirMenuEchange(menuExporter, exports, false);}
+            @Override public void menuDeselected(javax.swing.event.MenuEvent e) {}
+            @Override public void menuCanceled(javax.swing.event.MenuEvent e) {}
+        });
         menu.addElement(new ActionMiseEnPage(), BarreMenu.FICHIER);
         menu.addElement(new ActionApercu(), BarreMenu.FICHIER);
         menu.addElement(new ActionImprimer(), BarreMenu.FICHIER);
@@ -662,6 +676,24 @@ public final class IHM {
          * /boutons menu.add(interfaceMathEOS.boutonCouper); menu.add(interfaceMathEOS.boutonCopier); menu.add(interfaceMathEOS.boutonColler); menu.add(interfaceMathEOS.boutonAnnuler); menu.add(interfaceMathEOS.boutonRefaire);
          */
 
+    }
+
+    /**
+     * Remplit le sous-menu Importer ou Exporter du menu Fichier : d'abord les fonctions communes à tous les cahiers,
+     * puis, sous un trait, celles du cahier affiché (énoncé d'un devoir, corrigé...).
+     * @param communes les fonctions toujours proposées
+     * @param imports true pour le sous-menu Importer, false pour Exporter
+     */
+    private static void remplirMenuEchange(BarreMenu.SousMenu sousMenu, Action[] communes, boolean imports) {
+        sousMenu.removeAll();
+        for(Action a : communes) {sousMenu.addElement(a);}
+        Onglet.OngletCours onglet = interfaceMathEOS==null ? null : interfaceMathEOS.getOngletCoursActif();
+        if(onglet instanceof matheos.texte.OngletTexte) {
+            matheos.texte.OngletTexte texte = (matheos.texte.OngletTexte) onglet;
+            java.util.List<Action> propres = imports ? texte.getFonctionsImport() : texte.getFonctionsExport();
+            if(!propres.isEmpty()) {sousMenu.addSeparator();}
+            for(Action a : propres) {sousMenu.addElement(a);}
+        }
     }
 
     /**
@@ -1377,6 +1409,8 @@ public final class IHM {
     private static final class ActionExport extends ActionComplete {
         private ActionExport() {
             super("export");
+            // "Exporter" est le titre du sous-menu : l'élément dit de quel format il s'agit
+            setName(Traducteur.traduire("export maths11"));
         }
         @Override
         public void actionPerformed(ActionEvent e) {
@@ -1488,12 +1522,37 @@ public final class IHM {
     private static final class ActionImport extends ActionComplete {
         private ActionImport() {
             super("import");
+            setName(Traducteur.traduire("import maths11"));
         }
         @Override
         public void actionPerformed(ActionEvent e) {
             importer(choixFichierImport());
         }
 
+    }
+
+    /** Markdown : remplace la page ouverte par le contenu d'un fichier .md. */
+    private static final class ActionMarkdownImport extends ActionComplete {
+        private ActionMarkdownImport() {
+            super("markdown import");
+        }
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            Onglet.OngletCours onglet = getOngletCoursActif();
+            if(onglet instanceof matheos.texte.OngletTexte) {((matheos.texte.OngletTexte) onglet).importerMarkdown();}
+        }
+    }
+
+    /** Markdown : enregistre la page ouverte dans un fichier .md. */
+    private static final class ActionMarkdownExport extends ActionComplete {
+        private ActionMarkdownExport() {
+            super("markdown export");
+        }
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            Onglet.OngletCours onglet = getOngletCoursActif();
+            if(onglet instanceof matheos.texte.OngletTexte) {((matheos.texte.OngletTexte) onglet).exporterMarkdown();}
+        }
     }
 
     private static ActionComplete.Toggle actionPresentation;

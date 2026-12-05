@@ -142,14 +142,15 @@ public class OngletCahierDeCours extends OngletTexte {
 
             //création
             if(activer) {
-                exporterCours = getBarreOutils().addBoutonOnRight(new ActionExporterCours());
+                // L'export de ce cahier est la fonction Fichier > Exporter > Fichier Maths11 (.mef), la même pour tous.
+                exporterCours = null;
             } else {
-                importerCours = getBarreOutils().addBoutonOnRight(new ActionImporterCours());
+                importerCours = addFonctionImport(new ActionImporterCours());
             }
             if(!outilsInitialises) {outilsInitialises = true;} else {
                 //nettoyage
                 if(activer) {
-                    getBarreOutils().removeComponent(importerCours);
+                    removeFonctionEchange(importerCours);
                     importerCours = null;
                 } else {
                     getBarreOutils().removeComponent(exporterCours);

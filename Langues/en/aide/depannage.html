@@ -16,6 +16,20 @@ and time: <code>pupil-20260914-103000.mts</code>.</p>
 your work, then open that copy with <i>File &gt; Change user...</i></p>
 <p>These copies pile up: you can delete the oldest ones from Windows Explorer.</p>
 
+<a name="elements"></a>
+<h2>"Page partly loaded"</h2>
+<p>When a page is opened, Maths11 rebuilds its headings, formulas, pictures and figures. If some of them cannot
+be displayed, it goes on with the others and says so in a single window, which counts them:</p>
+<ul>
+<li><b>Kept untouched</b>: the item is not displayed, but its content stays in the file. You can work and save
+without losing it; it will come back when Maths11 can read it again.</li>
+<li><b>Already empty</b>: the file only held an empty line at that place, after a save made by an earlier
+version while something was broken. That text is no longer in the file: look for an older copy in the
+<a href="#sauvegardes">automatic backups</a>.</li>
+<li><b>Impossible to put back</b>: do not save right away, close Maths11 without saving and
+<a href="#signaler">report the problem</a> with the journal attached.</li>
+</ul>
+
 <h2>The theme does not follow Windows</h2>
 <ul>
 <li>Check that the theme is set to <b>Automatic</b> and the colour to <b>The Windows one</b> in
@@ -36,6 +50,9 @@ opens the list of permissions.</p>
 <li>If Maths11 cannot start, a window says so and tells where to read the details. The messages and errors of each
 session are recorded in <code>Maths11\maths11.log</code>, in your Windows user folder; those of the previous
 session are kept in <code>maths11-precedent.log</code>.</li>
+<li>The message "ClassNotFoundException: org.w3c.dom.ls.DocumentLS" at start-up, and the headings replaced by
+empty lines in pages that contain formulas, came from a defect of Maths11 that has since been fixed: replace the
+whole Maths11 folder with the current version.</li>
 <li>The Maths11 folder must be complete: <code>Maths11.jar</code> and the <code>Langues</code>,
 <code>Themes</code>, <code>images</code> and <code>runtime</code> folders side by side. Extract the whole archive
 before starting.</li>
@@ -58,6 +75,7 @@ Maths11.</li>
 (process memory, battery).</li>
 </ul>
 
+<a name="signaler"></a>
 <h2>Reporting a problem</h2>
 <p>Describe what you were doing, attach the error log if you can, and open an issue on
 <a href="https://github.com/toto42perso-droid/Maths11/issues">github.com/toto42perso-droid/Maths11</a>

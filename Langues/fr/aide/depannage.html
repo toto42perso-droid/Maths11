@@ -16,6 +16,20 @@ la date et l'heure : <code>eleve-20260914-103000.mts</code>.</p>
 où vous rangez votre travail, puis ouvrez cette copie avec <i>Fichier &gt; Changer d'utilisateur...</i></p>
 <p>Ces copies s'accumulent : vous pouvez supprimer les plus anciennes depuis l'Explorateur de Windows.</p>
 
+<a name="elements"></a>
+<h2>« Page chargée en partie »</h2>
+<p>À l'ouverture d'une page, Maths11 reconstruit ses titres, formules, images et figures. S'il n'arrive pas à en
+afficher certains, il continue avec les autres et le dit dans une seule fenêtre, qui les compte :</p>
+<ul>
+<li><b>Gardés intacts</b> : l'élément n'est pas affiché, mais son contenu reste dans le fichier. Vous pouvez
+travailler et enregistrer sans le perdre ; il réapparaîtra quand Maths11 saura le relire.</li>
+<li><b>Déjà vides</b> : le fichier ne contenait plus qu'une ligne vide à cet endroit, à la suite d'un
+enregistrement fait par une version précédente pendant une panne. Ce texte n'est plus dans le fichier :
+cherchez une copie plus ancienne dans les <a href="#sauvegardes">sauvegardes automatiques</a>.</li>
+<li><b>Impossibles à replacer</b> : n'enregistrez pas tout de suite, fermez Maths11 sans enregistrer et
+<a href="#signaler">signalez le problème</a> en joignant le journal.</li>
+</ul>
+
 <h2>Le thème ne suit pas Windows</h2>
 <ul>
 <li>Vérifiez que le thème est sur <b>Automatique</b> et la couleur sur <b>Celle de Windows</b> dans
@@ -36,6 +50,9 @@ même</i>, ou lancez <code>run-windows.bat</code> : sa fenêtre noire se referme
 <li>Si Maths11 ne peut pas démarrer, une fenêtre le dit et indique où lire le détail. Les messages et les erreurs
 de chaque séance sont enregistrés dans <code>Maths11\maths11.log</code>, dans votre dossier d'utilisateur Windows ;
 ceux de la séance précédente sont gardés dans <code>maths11-precedent.log</code>.</li>
+<li>Le message « ClassNotFoundException : org.w3c.dom.ls.DocumentLS » au démarrage, et les titres remplacés
+par des lignes vides dans les pages contenant des formules, venaient d'un défaut de Maths11 corrigé depuis :
+remplacez tout le dossier de Maths11 par la version actuelle.</li>
 <li>Le dossier de Maths11 doit être complet : <code>Maths11.jar</code> et les dossiers <code>Langues</code>,
 <code>Themes</code>, <code>images</code> et <code>runtime</code> côte à côte. Extrayez toute l'archive avant de lancer.</li>
 <li>Les réglages sont rangés dans <code>Maths11\user.ini</code>, dans votre dossier d'utilisateur Windows
@@ -57,6 +74,7 @@ tableau <code>-mesures.csv</code>, un résumé <code>-resume.txt</code> et, s'il
 (mémoire du processus, batterie).</li>
 </ul>
 
+<a name="signaler"></a>
 <h2>Signaler un problème</h2>
 <p>Décrivez ce que vous faisiez, joignez si possible le journal d'erreurs, et ouvrez un ticket sur
 <a href="https://github.com/toto42perso-droid/Maths11/issues">github.com/toto42perso-droid/Maths11</a>

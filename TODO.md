@@ -2,6 +2,8 @@
 
 ## À faire ensuite
 
+- [ ] Relire sur un PC Windows 11 les sous-menus `Fichier > Importer` / `Exporter` dans les trois cahiers, avec un profil d'élève et un profil d'enseignant (devoir, corrigé).
+- [ ] Les titres déjà remplacés par une ligne vide dans un fichier ne peuvent pas être reconstitués : proposer d'ouvrir la copie datée la plus récente de `Documents\Autosave-Maths11` qui les contient encore.
 - [x] **Importer et enregistrer les profils avec les boîtes de dialogue natives de Windows** (Explorateur Windows : Ouvrir/Enregistrer sous), avec filtre `.mts` / `.bmc`.
 - [x] Permettre plusieurs cahiers indépendants par matière, avec gestion des chapitres (`Fichier > Mes cahiers...`).
 - [x] Proposer un thème clair et un thème sombre au style de Windows 11, avec un thème automatique qui suit le réglage de Windows.
@@ -25,6 +27,10 @@
 
 ## Corrigé dans cette passe
 
+- [x] Démarrage impossible (`ClassNotFoundException : org.w3c.dom.ls.DocumentLS`) et formules indessinables sous Java 17 : analyseurs XML de Java imposés, classes relues par `ChargeurMaths11`. Vérifié à chaque construction avec le jar et le Java livrés.
+- [x] Titres et sous-titres remplacés par des lignes vides dans les pages contenant des formules : le chargement continue après un élément illisible, le garde intact et le réécrit tel quel ; un seul message de bilan.
+- [x] Imports et exports réunis dans `Fichier > Importer` et `Fichier > Exporter`.
+- [x] Icônes inutilisées supprimées (93 fichiers) ; `IconesTest` empêche qu'il en revienne.
 - [x] Ne publier que des versions portables Windows.
 - [x] Inclure l'API et l'implémentation JAXB requises par Java 17 (MathEOS utilise `javax.xml.bind`).
 - [x] Ajouter un test qui échoue si JAXB ou son fournisseur ne peut pas s'initialiser.
